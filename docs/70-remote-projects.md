@@ -77,7 +77,7 @@ Macterm names a remote tab after the program that runs in it, shows the logo of 
 
 ## Project Insights on a host
 
-[Project Insights](/docs/project-insights) records a command in a remote project only if the shell on the host sends prompt marks (OSC 133). Macterm does not turn on shell integration on the host. If the shell sends no marks, Project Insights records nothing for that project. The tab names, the busy dots and the confirmation before you close a pane do not depend on marks: they still work.
+[Project Insights](/docs/project-insights) records a command in a remote project only if the shell on the host sends prompt marks (OSC 133). Macterm does not turn on shell integration on the host. If the shell sends no marks, Project Insights records nothing for that project. The tab names, the [status badges](/docs/configuration#tab-and-pane-status) and the confirmation before you close a pane do not depend on marks: they still work.
 
 If your shell on the host does not send the marks, add the lines below to the end of its rc file. Do not add them to a shell that already sends marks (fish 4 or later does): Macterm would see each mark twice. A prompt tool that rebuilds `PS1` at each prompt, such as Starship in bash, removes the marks from bash.
 
@@ -121,7 +121,7 @@ tabs:
 | Symptom | Fix |
 | --- | --- |
 | `macterm: cannot cd to …` | The directory does not exist on the host. The session starts in your home directory. |
-| An agent shows its logo but never its busy or done dot | The session of the tab started before Macterm began to tell the host that it runs in Ghostty. Agents need this before they report progress. Open a new tab or pane for the agent. |
+| An agent shows its logo but never a status badge | The session of the tab started before Macterm began to tell the host that it runs in Ghostty. Agents need this before they report progress. Open a new tab or pane for the agent. |
 
 ## Sessions from Macterm 1
 

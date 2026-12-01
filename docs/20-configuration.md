@@ -148,6 +148,26 @@ Macterm does not take a file type that another kind of app opens: HTML (a browse
 
 Set a color from the sidebar context menu of a project (**Color**) or in **Settings → Projects**. The color tints the sidebar icon of the project and the icons of its tabs. **Settings → Appearance → Auto-assign project colors** (off by default) gives each new project a color by itself.
 
+## Tab and pane status
+
+The icon of each tab in the sidebar shows what its program does. The icon is the one that you chose in **Settings → Appearance → Tab icon**, or the logo of the coding agent that runs in the tab. A badge in the bottom-right corner of the icon shows the status. A tab with nothing to report has no badge. The tab switcher shows the same badges.
+
+| Badge | Status |
+| --- | --- |
+| Spinner | A command or a program runs. An agent shows the spinner on its logo while it works. |
+| Green check mark | The command finished, and you did not look at the tab yet. |
+| Red cross | The program reported an error, and you did not look at the tab yet. |
+| Orange hand | The program waits for your permission to do an action. |
+| Orange question mark | The program asks you a question. |
+| Orange lock | The program waits for you to sign in. |
+| Orange exclamation point | The program waits for you, and gives no reason. |
+
+When a tab has more than one pane, the most urgent badge shows: a program that waits for you, then one that runs, then a failure, then a finished command. Put the pointer on a badge to see the status as text. The check mark and the cross go away when you look at the pane: when Macterm is active and its window shows the pane.
+
+A pane also shows its status as a pill in its top-right corner, with the badge of its tab. Put the pointer on the pill to see the message of the program and its progress in percent. The pill also opens for a short time when the status or the message changes, and when a program starts to wait for you. A command that runs and reports nothing shows the spinner on its tab only, with no pill.
+
+A program reports its status with OSC 7501, a sequence of Macterm, or with OSC 9;4, the progress sequence that Ghostty also reads. A command that reports nothing still gets the spinner while it runs and the check mark when it ends. The cross and the orange badges need a report.
+
 ## Animations
 
 Go to **Settings → Animations**. Smooth scrolling, snap to whole row and split animations are on. The cursor effects are off.
