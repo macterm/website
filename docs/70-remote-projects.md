@@ -121,7 +121,7 @@ tabs:
 | Symptom | Fix |
 | --- | --- |
 | `macterm: cannot cd to …` | The directory does not exist on the host. The session starts in your home directory. |
-| An agent shows its logo but never a status badge | The session of the tab started before Macterm began to tell the host that it runs in Ghostty. Agents need this before they report progress. Open a new tab or pane for the agent. |
+| An agent shows its logo, but never an orange badge or a message in its pill | The session of the tab started before Macterm began to tell the host that it runs in Ghostty. Agents need this before they report progress. Open a new tab or pane for the agent. |
 
 ## Sessions from Macterm 1
 

@@ -150,7 +150,7 @@ Set a color from the sidebar context menu of a project (**Color**) or in **Setti
 
 ## Tab and pane status
 
-The icon of each tab in the sidebar shows what its program does. The icon is the one that you chose in **Settings → Appearance → Tab icon**, or the logo of the coding agent that runs in the tab. A badge in the bottom-right corner of the icon shows the status. A tab with nothing to report has no badge. The tab switcher shows the same badges.
+The icon of each tab in the sidebar shows what its program does. The icon is the one that you chose in **Settings → Appearance → Tab icon**, or the logo of the coding agent that runs in the tab. A badge in the bottom-right corner of the icon shows the status. A tab with nothing to report has no badge. With the tab icon **None**, the badge shows alone. The tab switcher shows the same badges.
 
 | Badge | Status |
 | --- | --- |
@@ -162,11 +162,13 @@ The icon of each tab in the sidebar shows what its program does. The icon is the
 | Orange lock | The program waits for you to sign in. |
 | Orange exclamation point | The program waits for you, and gives no reason. |
 
-When a tab has more than one pane, the most urgent badge shows: a program that waits for you, then one that runs, then a failure, then a finished command. Put the pointer on a badge to see the status as text. The check mark and the cross go away when you look at the pane: when Macterm is active and its window shows the pane.
+When a tab has more than one pane, the most urgent badge shows. A program that waits for you comes first. Then a program that runs, then an error, then a finished command. Put the pointer on a badge to see the status as text.
 
-A pane also shows its status as a pill in its top-right corner, with the badge of its tab. Put the pointer on the pill to see the message of the program and its progress in percent. The pill also opens for a short time when the status or the message changes, and when a program starts to wait for you. A command that runs and reports nothing shows the spinner on its tab only, with no pill.
+The check mark and the cross go away when you look at the pane: you select its tab, focus it or type in it, or Macterm comes forward with the pane on the screen. They also go away when a new command starts. An orange badge stays until the program stops waiting.
 
-A program reports its status with OSC 7501, a sequence of Macterm, or with OSC 9;4, the progress sequence that Ghostty also reads. A command that reports nothing still gets the spinner while it runs and the check mark when it ends. The cross and the orange badges need a report.
+Each pane also shows its own badge as a pill in its top-right corner. Put the pointer on the pill to see its title. While a program runs or waits, the title is its message and its progress in percent. With no message, the title is the name of the status. The pill also opens for a short time when the status or the message changes, but not for a new percent. It opens when a program starts to wait for you. A command that runs and reports nothing shows the spinner on its tab only, with no pill.
+
+A program reports its status with OSC 7501, a sequence of Macterm. Macterm also reads OSC 9;4, the progress sequence that Ghostty reads. The orange badges need OSC 7501. The cross needs OSC 7501, or an OSC 9;4 error that ends the command. A command that exits with an error code and sends no report gets the check mark.
 
 ## Animations
 
