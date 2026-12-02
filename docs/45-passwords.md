@@ -20,6 +20,7 @@ Macterm offers to save only a password that it saw work:
 - Macterm never offers a one-time code. This includes verification codes, OTP, 2FA, authenticator prompts and token prompts.
 - If Macterm cannot tell in 12 seconds whether the password worked, it offers nothing.
 - If you run another command in the shell of the pane, the offer goes away. An offer that you do not answer expires after 15 minutes.
+- Macterm offers only a password that you typed or pasted. Text that `macterm pane run` or `macterm pane key` types gets no offer.
 
 ## Autofill
 
@@ -90,8 +91,6 @@ The bubble needs Macterm's server on the host. That server tells Macterm when th
 - **Your Mac cannot resolve the destination with `ssh -G`.** Macterm then cannot tell which host asks, so it offers nothing. The first password prompt right after a connection can also come before the resolution ends.
 
 An `ssh` command that you typed in a pane shows no bubble on any host. Macterm sees only the local ssh client, which reads your keys in raw mode. Macterm cannot see a password prompt on the far side of that ssh.
-
-Text that a program types with `macterm pane run` or `macterm pane key` shows no bubble. Only the keys that you type get a save offer.
 
 ## Where passwords are stored
 
