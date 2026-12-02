@@ -83,8 +83,8 @@ The grammar is `macterm <noun> <verb> [options]`. A noun with no verb means `lis
 | `api list [--json]` | Lists the methods of the server protocol that the CLI can call, with the protocol level that added each one. It needs no running server. See [The server protocol](#the-server-protocol). |
 | `api describe <method>` | Prints one method as JSON, with its arguments and its result as JSON Schema. It needs no running server. |
 | `api call <method> [--args JSON]` | Sends one request to the server and prints its result as JSON. `--args` is a JSON object, or `-` to read it from stdin. The default is `{}`. |
-| `mcp` | Runs the [MCP server](#mcp-server) for AI coding agents on stdin and stdout. It works with no running app. |
-| `skills` | Prints how to add the [MCP server](#mcp-server), which replaces the Macterm skills. It needs no running app. |
+| `mcp` | Runs the [MCP server](#mcp-server) for coding agents on stdin and stdout. It works with no running app. |
+| `skills` | Prints how to add the [MCP server](#mcp-server), which replaces the agent skills of Macterm. It needs no running app. |
 
 ## Tabs and projects
 
@@ -172,13 +172,13 @@ read-only           false
 
 ## MCP server
 
-`macterm mcp` is an [MCP](https://modelcontextprotocol.io) server for AI coding agents, for example Claude Code, Codex, Gemini CLI and OpenCode. The agent starts it and sends messages on stdin and stdout. It opens no network port.
+`macterm mcp` is an [MCP](https://modelcontextprotocol.io) server for coding agents, for example Claude Code, Codex, Gemini CLI and OpenCode. The agent starts it and talks to it on stdin and stdout. It opens no network port.
 
-Each tool is one method of [the server protocol](#the-server-protocol). The tools read and type into sessions, and change projects, tabs and panes. The name of a tool is the name of its method with `_` in place of `.`: the tool `session_send` is the method `session.send`. `macterm api describe <method>` shows the arguments of a tool.
+Each tool is one method of [the server protocol](#the-server-protocol). The tools read and type into sessions, and change projects, tabs, panes, windows, widgets and layouts. The name of a tool is the name of its method with `_` in place of `.`: the tool `session_send` is the method `session.send`. `macterm api describe session.send` shows the arguments of the tool `session_send`.
 
 To add the server to an agent, run the command for that agent:
 
-| Agent | Command |
+| Agent | Command or config |
 |---|---|
 | Claude Code | `claude mcp add --scope user macterm -- /Applications/Macterm.app/Contents/Resources/bin/macterm mcp` |
 | Codex | `codex mcp add macterm -- /Applications/Macterm.app/Contents/Resources/bin/macterm mcp` |
@@ -187,20 +187,20 @@ To add the server to an agent, run the command for that agent:
 
 For other agents (for example Cursor), add `/Applications/Macterm.app/Contents/Resources/bin/macterm mcp` to their MCP config as a stdio server. `macterm mcp --help` prints these commands.
 
-`macterm mcp` starts when Macterm is not running. Then a tool call fails, and the agent tells you to start Macterm. The next call finds the app. You do not have to start the agent again.
+`macterm mcp` also works while Macterm is not running. A tool call then fails, and the agent tells you to start Macterm. The next call finds the app. You do not need to start the agent again.
 
 The server has two resources for the file formats that an agent writes:
 
 - `macterm://formats/palette`: a palette file of an [extension](/docs/extensions).
 - `macterm://formats/layout`: a [layout file](/docs/declarative-layouts) of a project.
 
-Each resource is a JSON Schema with an example. Some agents read a resource only when you select it.
+Each resource is a JSON Schema with an example. An agent may read a resource only when you ask it to.
 
-An agent cannot type into a pane that reads a password, for example a `sudo` or `ssh` prompt. The tool call fails, and the agent asks you to type the password.
+The server refuses input from an agent to a pane that reads a password, for example a `sudo` or `ssh` prompt. The agent then asks you to type the password. The server does not see every prompt: a program that reads a password in raw mode is not refused.
 
-### The old skills
+### Agent skills
 
-The MCP server replaces the Macterm skills. If you installed them, remove them from the skills folder of your agent, then add the server. `macterm skills` now prints the commands above.
+The MCP server replaces the agent skills of Macterm. If you installed them, remove them from the skills folder of your agent, then add the server. `macterm skills` now prints a notice and the commands above. A later release removes `macterm skills`.
 
 ## Environment
 
