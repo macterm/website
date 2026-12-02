@@ -8,13 +8,14 @@ description: Control the running app (projects, tabs, panes and sessions) from s
 
 # The `macterm` CLI
 
-The `macterm` command controls the **running app**: projects, tabs, panes and their zmx sessions. It uses a local Unix socket.
+The `macterm` command controls the **running app**: projects, tabs, panes and their sessions. It uses a local Unix socket.
 
 Each shell that Macterm starts already has `macterm` in its `PATH`:
 
 ```console
 $ macterm status
-Macterm 1.4.0 (pid 4242) — active project: api
+Macterm 1.4.0 (pid 4242)
+Server 1.0.1+thdxg.3f9a (pid 5120)
 
 $ macterm tab new --run "npm run dev"
 tab:3  *  npm  1 pane
@@ -36,10 +37,11 @@ The grammar is `macterm <noun> <verb> [options]`. A noun with no verb means `lis
 
 | Command | Description |
 |---|---|
-| `status` | Shows the version, the pid and the active project. Exits with a non-zero code if no app is reachable. |
+| `status` | Shows two lines: the version and the pid of the app, then the build and the pid of the session server. When the server runs but the app does not, it shows the server line only and exits with `2`. It does not show a project: `window list` shows the project of each window. In `--json`, `version` and `pid` are the app's, and `server` has the `version` and the `pid` of the server. |
 | `project list` | Lists all projects with refs (`project:1`), the active marker and tab counts. On a terminal, the list shows as a tree. To a pipe, each project is one line, with the name of its parent (`-` at the top level). In `--json`, `parent` is that name (empty at the top level) and `parentID` is its UUID. |
 | `project create <path> [--name N] [--parent P] [--select]` | Adds a project for a local directory or a [remote spec](/docs/remote-projects). **It is not idempotent.** Each run adds a new project. `--parent` puts the new project inside the project P, as **New Project Inside** does. The default is the top level. P must be a project of the sidebar tree. `--name` defaults to the name of the directory. It cannot be empty and cannot contain a slash (`/`). `Pinned` is a reserved name. `--name Pinned` is refused, and a directory with the name Pinned is added as `Pinned 2`. |
 | `project select <name\|uuid\|index> [--window W]` | Makes a project active and shows its project screen, as a click on its sidebar row does. `pinned` selects the pinned tabs. |
+| `project move <project> [--to P] [--slot N]` | Moves a project, with the projects inside it, into the project P, or to the top level with `--to root`. The project goes to the end of P. `--slot` sets its final position among the projects of its parent, counted from 1. Give `--to`, `--slot`, or both. To move a project into a project with the name `root`, give its UUID or index. |
 | `project rename <project> <name>` | Renames a project. The name cannot contain a slash (`/`). `Pinned` is a reserved name. |
 | `project remove <project> [--force]` | Removes a project and every project inside it, and kills their sessions. Returns `busy` when a pane runs a program, unless you use `--force`. It does not touch your files. |
 | `tab list [--project P]` | Lists the tabs of a project (default: the active project). |
@@ -61,7 +63,7 @@ The grammar is `macterm <noun> <verb> [options]`. A noun with no verb means `lis
 | `widget remove <widget> [--force]` | Removes a widget and ends its shell. Returns `busy` when a program runs in it, unless you use `--force`. |
 | `palette list` | Lists the palettes of the installed [extensions](/docs/extensions), in `~/.config/macterm/extensions`. It reads them again each time. It shows the id (`<extension>/<file>`), the keybind, and the name of the palette or the error that stopped Macterm from reading the file. |
 | `pane list [--project P] [--tab T]` | Lists panes with refs, session names, cwd, foreground process and execution state. |
-| `pane inspect [target]` | Shows a snapshot of the terminal core of a pane. It needs a live surface. |
+| `pane inspect [target]` | Shows a snapshot of the terminal state of a pane. |
 | `pane dump [--scrollback] [target]` | Prints the terminal text of a pane. It prints text only, so you can use it in a pipeline. |
 | `pane split [--direction right\|left\|down\|up\|auto] [--run CMD] [--no-focus] [target]` | Splits a pane. The new pane gets the cwd of the pane. `auto` selects the longer axis. `--no-focus` keeps the current focus and zoom. |
 | `pane focus <target>` | Focuses a pane. It selects the tab, brings the window forward and restores keyboard focus. |
@@ -72,7 +74,7 @@ The grammar is `macterm <noun> <verb> [options]`. A noun with no verb means `lis
 | `pane zoom [target]` | Turns zoom on or off for a pane. |
 | `pane resize-split --axis horizontal\|vertical --ratio R [target]` | Sets the ratio (0.15 to 0.85) of the nearest split on that axis. |
 | `grid <RxC> [--run CMD] [target]` | Splits a pane into an equal grid of R×C panes (16 cells at most). `--run` starts CMD in every new pane. |
-| `session list` / `session info <name>` | Lists zmx sessions and shows which pane is connected to each one. |
+| `session list` / `session info <name>` | Lists sessions and shows which pane is connected to each one. |
 | `session kill <name>` | Kills a session. The shell of a connected pane exits. |
 | `layout apply [--project P] [--force]` | Changes the workspace to match the [layout file](/docs/declarative-layouts) of the project. Returns `busy` instead of closing panes. |
 | `layout save [--project P]` | Writes the live workspace to `~/.config/macterm/projects/<slug>.yaml`. |
@@ -86,8 +88,8 @@ A tab and a project have the same verbs where they do the same thing, as in [the
 
 | Verb | Tab | Project |
 |---|---|---|
-| Move into another project | `tab move <tab> --to-project <project>` | (none: use the sidebar or **Move Project into Project**) |
-| Change the order | `tab move <tab> <slot>` | (none: use the sidebar or **Move Project Up**, **Move Project Down**) |
+| Move into another project | `tab move <tab> --to-project <project>` | `project move <project> --to <project>` |
+| Change the order | `tab move <tab> <slot>` | `project move <project> --slot <slot>` |
 | Remove | `tab remove <tab>` (or `tab close`) | `project remove <project>` |
 | Make one | `tab new` | `project create <path>`, or `project create <path> --parent <project>` inside a project |
 
@@ -112,7 +114,7 @@ Projects and tabs accept a **name**, a **UUID** or the **index** from the list o
 
 Pane commands find their target in this order:
 
-1. `--session <name>`: the zmx session name. **It is stable across restarts.** Pane UUIDs change at every start, and session names do not. The CLI finds the session in the project that holds it, unless `--project` names a project.
+1. `--session <name>`: the session name. **It is stable across restarts.** Pane UUIDs change at every start, and session names do not. The CLI finds the session in the project that holds it, unless `--project` names a project.
 2. `--pane <uuid|index>`.
 3. `MACTERM_SESSION`: inside a pane. A bare `macterm pane split` therefore splits the pane that you are in. An explicit `--tab` turns this off.
 4. In all other cases, the focused pane of the active tab.
@@ -160,11 +162,9 @@ read-only           false
 
 `pane dump` prints the text of the viewport. `--scrollback` adds the full scrollback before it. It reads the own cells of the terminal, so it sees what a full-screen program draws.
 
-Both commands need a **live surface**. A pane that you never showed returns `no_surface`. Select its tab one time.
+Both commands read the session, not a window, so they work for a pane that you never showed, and for a pane whose shell exited. The app gives the cell size, the surface size, the content scale and `read-only`. When the app does not run, or no window shows the pane, `pane inspect` shows `-` for them.
 
 `read-only` is `true` while the pane is [read-only](/docs/configuration#read-only-panes). While Macterm runs, `pane run` and `pane key` then return `read_only` and type nothing. `pane key` refuses every key, also a key that is a Ghostty keybind.
-
-> The C ABI of libghostty does not give the cursor position, and it has no direct alt-screen query. `alt-screen` here is a guess. It shows `-` until the surface sends its first scrollbar update.
 
 ## Skills for coding agents
 
@@ -200,9 +200,9 @@ stdout has output only when a command succeeds. All other text goes to stderr.
 | --- | --- |
 | `0` | Success. |
 | `1` | The app returned an error. |
-| `2` | The CLI could not reach a running Macterm. stderr lists every socket path that it tried. |
+| `2` | The CLI could not reach a running Macterm: no server answered (stderr lists every socket path that it tried), or the app does not run. |
 
-To make a script wait until the app is ready, use this loop:
+`status` exits with `0` only when the app runs. To make a script wait until the app is ready, use this loop:
 
 ```sh
 until macterm status >/dev/null 2>&1; do sleep 0.2; done
