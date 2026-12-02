@@ -38,16 +38,17 @@ The grammar is `macterm <noun> <verb> [options]`. A noun with no verb means `lis
 |---|---|
 | `status` | Shows the version, the pid and the active project. Exits with a non-zero code if no app is reachable. |
 | `project list` | Lists all projects with refs (`project:1`), the active marker and tab counts. On a terminal, the list shows as a tree. To a pipe, each project is one line, with the name of its parent (`-` at the top level). In `--json`, `parent` is that name (empty at the top level) and `parentID` is its UUID. |
-| `project create <path> [--name N] [--select]` | Adds a project for a local directory or a [remote spec](/docs/remote-projects). **It is not idempotent.** Each run adds a new project. `--name` defaults to the name of the directory. It cannot be empty and cannot contain a slash (`/`). `Pinned` is a reserved name. `--name Pinned` is refused, and a directory with the name Pinned is added as `Pinned 2`. |
+| `project create <path> [--name N] [--parent P] [--select]` | Adds a project for a local directory or a [remote spec](/docs/remote-projects). **It is not idempotent.** Each run adds a new project. `--parent` puts the new project inside the project P, as **New Project Inside** does. The default is the top level. `--name` defaults to the name of the directory. It cannot be empty and cannot contain a slash (`/`). `Pinned` is a reserved name. `--name Pinned` is refused, and a directory with the name Pinned is added as `Pinned 2`. |
 | `project select <name\|uuid\|index> [--window W]` | Makes a project active and shows its project screen, as a click on its sidebar row does. `pinned` selects the pinned tabs. |
 | `project rename <project> <name>` | Renames a project. The name cannot contain a slash (`/`). `Pinned` is a reserved name. |
-| `project remove <project> [--force]` | Removes a project and kills its sessions. Returns `busy` when a pane runs a program, unless you use `--force`. It does not touch your files. |
+| `project remove <project> [--force]` | Removes a project and every project inside it, and kills their sessions. Returns `busy` when a pane runs a program, unless you use `--force`. It does not touch your files. |
 | `tab list [--project P]` | Lists the tabs of a project (default: the active project). |
 | `tab new [--project P] [--run CMD] [--no-focus]` | Makes a new tab. The tab becomes active unless you use `--no-focus`. `--run` types CMD into the new shell. |
 | `tab select <tab> [--window W]` | Makes a tab active (`tab:3`, an index, a UUID, or an exact title). |
-| `tab move <tab> <slot>` | Changes the order of a tab. `slot` is the **final** position, counted from 1. |
+| `tab move <tab> [slot] [--to-project P]` | Changes the order of a tab, moves it to another project, or both. `slot` is the **final** position, counted from 1. With `--to-project`, the tab goes to the end of the tabs of P, and `slot` is a position in P. Give `slot`, `--to-project`, or both. |
 | `tab rename <tab> [title] [--reset]` | Renames a tab, or restores the automatic title. |
-| `tab close <tab> [--force]` | Closes a tab and kills its sessions. Returns `busy` when a pane runs a program. If you close a pinned tab, its row and saved layout stay. |
+| `tab close <tab> [--force]` | Closes a tab and kills its sessions. Returns `busy` when a pane runs a program, unless you use `--force`. If you close a pinned tab, its row and saved layout stay. |
+| `tab remove <tab> [--force]` | The same as `tab close`. |
 | `window list` | Lists the open windows in the order of their creation (`window:1`). |
 | `window new` | Opens another window on the current project. |
 | `window focus <window>` | Brings a window to the front. |
@@ -78,6 +79,20 @@ The grammar is `macterm <noun> <verb> [options]`. A noun with no verb means `lis
 | `tutor [project\|pinned]` | Prints a short tutorial with your own keybinds. It needs a running app. |
 | `ssh <ssh args…>` | Runs ssh with the terminal integration of Macterm. It needs no running app. The flags are the flags of `ghostty +ssh`: `--terminfo=false`, `--forward-env=false`, `--cache=false` and `--verbose`. |
 | `skills [name] [--list]` | Prints [skills for coding agents](#skills-for-coding-agents): all of them after the install instructions, or one `SKILL.md` as it is. It needs no running app. |
+
+## Tabs and projects
+
+A tab and a project have the same verbs where they do the same thing, as in [the app](/docs/tabs-and-projects). Each old verb still works.
+
+| Verb | Tab | Project |
+|---|---|---|
+| Rename | `tab rename <tab> <title>` | `project rename <project> <name>` |
+| Move into another project | `tab move <tab> --to-project <project>` | (none: use the sidebar or **Move Project into Project**) |
+| Change the order | `tab move <tab> <slot>` | (none: use the sidebar or **Move Project Up**, **Move Project Down**) |
+| Remove | `tab remove <tab>` (or `tab close`) | `project remove <project>` |
+| Make one | `tab new` | `project create <path>`, or `project create <path> --parent <project>` inside a project |
+
+A tab move into a project that has no folder is refused.
 
 ## Starting a background terminal
 
