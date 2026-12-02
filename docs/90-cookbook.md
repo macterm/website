@@ -14,7 +14,7 @@ Here are three recipes to start with.
 
 - [**Navigating `nvim` and Macterm with the same keybinds**](https://github.com/macterm/macterm/discussions/217) One <kbd>ctrl</kbd>+<kbd>h/j/k/l</kbd> keybind moves between the splits of nvim and the panes of Macterm.
 - [**Driving an interactive program from a script**](https://github.com/macterm/macterm/discussions/218) Use `pane run`, `pane key` and `pane dump` with a REPL or a pager.
-- [**Giving a coding agent control of Macterm**](https://github.com/macterm/macterm/discussions/219) This is the original skill file that you can drop in. [`macterm skills`](/docs/cli#skills-for-coding-agents) now prints a fuller set.
+- [**Giving a coding agent control of Macterm**](https://github.com/macterm/macterm/discussions/219) Add the [MCP server](/docs/cli#mcp-server) to your agent. The agent can then run commands in panes and read what they show.
 
 ## Post your own
 

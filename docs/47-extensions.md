@@ -106,10 +106,6 @@ To add your extension, open a pull request with the folder. You do not need to c
 
 ## Writing one with a coding agent
 
-Macterm has a skill that teaches coding agents this format. Print it with this command:
+The [MCP server](/docs/cli#mcp-server) gives a coding agent the format of a palette file. Tell the agent to read the resource `macterm://formats/palette`. It is a JSON Schema with an example. After the agent writes a file, `macterm palette list` shows an error if Macterm cannot read it.
 
-```sh
-macterm skills macterm-palettes
-```
-
-See [skills for coding agents](/docs/cli#skills-for-coding-agents). The schema is at [`assets/palette.schema.json`](https://macterm.thdxg.dev/schemas/palette.schema.json) for editors that understand `yaml-language-server`. The comment at the top of the first example points an editor to it.
+The same schema is at [`palette.schema.json`](https://macterm.thdxg.dev/schemas/palette.schema.json) for editors that understand `yaml-language-server`. The comment at the top of the first example points an editor to it.
