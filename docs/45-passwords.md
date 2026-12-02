@@ -91,6 +91,8 @@ The bubble needs Macterm's server on the host. That server tells Macterm when th
 
 An `ssh` command that you typed in a pane shows no bubble on any host. Macterm sees only the local ssh client, which reads your keys in raw mode. Macterm cannot see a password prompt on the far side of that ssh.
 
+Text that a program types with `macterm pane run` or `macterm pane key` shows no bubble. Only the keys that you type get a save offer.
+
 ## Where passwords are stored
 
 Macterm stores passwords in your **login keychain** (`~/Library/Keychains/login.keychain-db`). This is the file-based keychain where most Mac apps keep their passwords. Each password is one generic-password item:
