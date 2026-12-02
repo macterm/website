@@ -131,6 +131,16 @@ macterm pane run --session macterm-api-8f327ce4a3f8 -- ls -la
 
 Before `--`, its own flags are read at any place (`--no-submit`, the target selectors, `--socket` and `--json`). Words with no leading dash are typed. So `macterm pane run ls` and `macterm pane run clear --session macterm-api-8f327ce4a3f8` need no `--`. Any other word that starts with `-` before `--` is an error, and nothing is typed. For example, `macterm pane run ls -la` fails. It prints the same command with its text after `--`. `--help` before `--` prints help.
 
+`pane run` and `pane key` also work for a pane of a [remote project](/docs/remote-projects), while Macterm is connected to its host. They use the ssh connection that Macterm uses for that host, and never log in. If the host is not connected, they type nothing and fail with this error:
+
+```text
+The host <host> is not connected. Open Macterm to connect it.
+```
+
+Open the project in Macterm, then run the command again. Other errors from a host also say what to do.
+
+Text that `pane run` or `pane key` types gets no **Save Password?** offer. See [Passwords](/docs/passwords#saving-a-password).
+
 ## Reading a pane
 
 ```console
@@ -152,7 +162,7 @@ read-only           false
 
 Both commands need a **live surface**. A pane that you never showed returns `no_surface`. Select its tab one time.
 
-`read-only` is `true` while the pane is [read-only](/docs/configuration#read-only-panes). Then `pane run` returns `read_only` and types nothing. `pane key` also returns `read_only` for a key that would go to the program. A Ghostty keybind still runs, because it is not input.
+`read-only` is `true` while the pane is [read-only](/docs/configuration#read-only-panes). While Macterm runs, `pane run` and `pane key` then return `read_only` and type nothing. `pane key` refuses every key, also a key that is a Ghostty keybind.
 
 > The C ABI of libghostty does not give the cursor position, and it has no direct alt-screen query. `alt-screen` here is a guess. It shows `-` until the surface sends its first scrollbar update.
 

@@ -103,7 +103,7 @@ A Ghostty `toggle_readonly` keybind also works. Do not set both, because then tw
 
 A read-only pane shows a **Read-Only** pill in its top-right corner, first in the row of pane pills. Click the pill to turn read-only off.
 
-The mode also stops password autofill. `macterm pane run` and `macterm pane key` return the error `read_only` and type nothing. A Ghostty keybind still runs. See [Reading a pane](/docs/cli#reading-a-pane).
+The mode also stops password autofill. `macterm pane run` and `macterm pane key` return the error `read_only` and type nothing. This includes a key that is a Ghostty keybind. See [Reading a pane](/docs/cli#reading-a-pane).
 
 ## Zoom the picture of a pane
 

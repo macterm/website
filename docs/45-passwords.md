@@ -20,6 +20,7 @@ Macterm offers to save only a password that it saw work:
 - Macterm never offers a one-time code. This includes verification codes, OTP, 2FA, authenticator prompts and token prompts.
 - If Macterm cannot tell in 12 seconds whether the password worked, it offers nothing.
 - If you run another command in the shell of the pane, the offer goes away. An offer that you do not answer expires after 15 minutes.
+- Macterm offers only a password that you typed or pasted. Text that `macterm pane run` or `macterm pane key` types gets no offer.
 
 ## Autofill
 
