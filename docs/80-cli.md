@@ -38,9 +38,9 @@ The grammar is `macterm <noun> <verb> [options]`. A noun with no verb means `lis
 | Command | Description |
 |---|---|
 | `status` | Shows the app (`Macterm <version> (pid N)`) and the session server (`Server <version> (pid N)`), one line each. If the app does not run, it shows the server line only and exits with `2`. To see the project of each window, use `window list`. In `--json`, `version` and `pid` are the app's, and `server` has the `version` and the `pid` of the server. With no app, `--json` has only `server`. |
-| `project list` | Lists all projects with refs (`project:1`), the active marker and tab counts. On a terminal, the list shows as a tree. To a pipe, each project is one line, with the name of its parent (`-` at the top level). The name of a parent inside another project is its path of names from the top level, for example `Work > api`. In `--json`, `parent` is that path (empty at the top level) and `parentID` is the UUID of the parent. |
+| `project list` | Lists all projects with refs (`project:1`), the active marker and tab counts. On a terminal, the list shows as a tree. To a pipe, each project is one line, with the name of its parent (`-` at the top level). If the parent is inside another project, its name is the path of names from the top level, for example `Work > api`. In `--json`, `parent` is that path (empty at the top level) and `parentID` is the UUID of the parent. |
 | `project create <path> [--name N] [--parent P] [--select]` | Adds a project for a local directory or a [remote spec](/docs/remote-projects). **It is not idempotent.** Each run adds a new project. `--parent` puts the new project inside the project P, as **New Project Inside** does. The default is the top level. P must be a project of the sidebar tree. `--name` defaults to the name of the directory. It cannot be empty and cannot contain a slash (`/`). `Pinned` is a reserved name. `--name Pinned` is refused, and a directory with the name Pinned is added as `Pinned 2`. |
-| `project select <name\|uuid\|index> [--window W]` | Makes a project active and shows its project screen, as a click on its sidebar row does. `pinned` selects the pinned tabs. |
+| `project select <project> [--window W]` | Makes a project active and shows its project screen, as a click on its sidebar row does. `pinned` selects the pinned tabs. |
 | `project move <project> [--to P] [--slot N]` | Moves a project, with the projects inside it. `--to P` moves it into the project P, at the end. `--to root` moves it to the top level. `--slot N` puts it at position N among the projects of its parent, counted from 1. With `--to`, N is a position in P. Give `--to`, `--slot`, or both. P must be a project of the sidebar tree, and cannot be the project or a project inside it. For a project with the name `root`, give its UUID or index. |
 | `project rename <project> <name>` | Renames a project. The name cannot contain a slash (`/`). `Pinned` is a reserved name. |
 | `project remove <project> [--force]` | Removes a project and every project inside it, and kills their sessions. Returns `busy` when a pane runs a program, unless you use `--force`. It does not touch your files. |
@@ -192,7 +192,7 @@ Macterm exports these variables into every shell that it starts:
 | Variable | Meaning |
 | --- | --- |
 | `MACTERM_RUNTIME_DIR` | The folder of the session server and its socket. The CLI uses it to find the server. |
-| `MACTERM_SOCKET` | The path of `control.sock`, the frozen v1 socket of the app. The CLI does not use it. See [The v1 socket](#the-v1-socket). |
+| `MACTERM_SOCKET` | The path of `control.sock`, the frozen v1 socket of the app. The CLI uses it only for `macterm askpass`. See [The v1 socket](#the-v1-socket). |
 | `MACTERM_SESSION` | The own session name of the pane, for self-targeting. |
 | `PATH` | Macterm adds the `Resources/bin` of the bundle at the start. |
 
@@ -202,7 +202,7 @@ The CLI talks to the session server of Macterm, not to the app. The server relay
 
 1. `--socket <path>`: this socket only.
 2. `MACTERM_RUNTIME_DIR`: the socket `.server` in this folder. Macterm sets it in every pane.
-3. The folder of each build of Macterm, the release build first: `$TMPDIR/macterm/.server`, then `$TMPDIR/macterm-debug/.server`. When `XDG_RUNTIME_DIR` is set, it replaces `$TMPDIR`.
+3. The folder of each build of Macterm, the release build first: `$TMPDIR/macterm/.server`, then `$TMPDIR/macterm-debug/.server`. When `XDG_RUNTIME_DIR` is set, it replaces `$TMPDIR`. When neither is set, the folders are `~/.local/state/macterm/run` and `~/.local/state/macterm-debug/run`.
 
 The first server that answers is the target. If that server refuses the CLI, the CLI stops. It does not try the next socket.
 
@@ -215,6 +215,7 @@ stdout has output only when a command succeeds. All other text goes to stderr.
 | `0` | Success. |
 | `1` | The server or the app returned an error. |
 | `2` | No server answered, or the server runs and the app does not. If no server answered, stderr lists every socket path that the CLI tried. |
+| `64` | The command line is not correct (a usage error). |
 
 `status` exits with `0` only when the app runs. To make a script wait until the app is ready, use this loop:
 
@@ -253,7 +254,7 @@ The arguments and the result use the keys of the protocol (snake_case).
 
 ## The v1 socket
 
-The app also keeps `~/Library/Application Support/Macterm/control.sock`, the socket of Macterm v1. It is frozen: it gets no new commands. The CLI does not use it. `macterm askpass` and scripts that speak the v1 protocol do. For a new script, use the CLI or `macterm api call`.
+The app also keeps `~/Library/Application Support/Macterm/control.sock`, the socket of Macterm v1. It is frozen: it gets no new commands. The CLI uses it only for `macterm askpass`. Scripts that speak the v1 protocol also use it. For a new script, use the CLI or `macterm api call`.
 
 Use one request for each connection. Write one JSON line that ends with a newline. Close the write end of your connection. Read one line back.
 
@@ -267,10 +268,10 @@ Use one request for each connection. Write one JSON line that ends with a newlin
 {"v":3,"id":"<echoed>","ok":true,"data":{"panes":[{"id":"…","session":"macterm-api-1a2b3c4d5e6f","index":2}]}}
 ```
 
-A failure looks like `{"ok":false,"error":{"code":"…","message":"…","action":"…"}}`. The codes are `starting`, `unknown_command`, `bad_request`, `not_found`, `ambiguous`, `busy`, `no_surface`, `read_only`, `unsupported_version` and `internal`. Both sides ignore unknown fields.
+A failure looks like `{"ok":false,"error":{"code":"…","message":"…","action":"…"}}`. The codes are `starting`, `unknown_command`, `bad_request`, `not_found`, `ambiguous`, `busy`, `no_surface`, `read_only`, `unsupported_version`, `denied`, `cancelled` and `internal`. Both sides ignore unknown fields.
 
 ```sh
 echo '{"v":1,"id":"x","command":"status"}' | nc -U ~/Library/Application\ Support/Macterm/control.sock
 ```
 
-`control.sock` has the same file modes as the socket of the server.
+`control.sock` has mode `0600` in a directory with mode `0700`.
