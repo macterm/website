@@ -15,7 +15,7 @@ Each shell that Macterm starts already has `macterm` in its `PATH`:
 ```console
 $ macterm status
 Macterm 1.4.0 (pid 4242)
-Server 1.0.1+thdxg.3f9a (pid 5120)
+Server 1.0.1+thdxg.3f9a61c0e2b4d857 (pid 5120)
 
 $ macterm tab new --run "npm run dev"
 tab:3  *  npm  1 pane
@@ -37,11 +37,11 @@ The grammar is `macterm <noun> <verb> [options]`. A noun with no verb means `lis
 
 | Command | Description |
 |---|---|
-| `status` | Shows two lines: the version and the pid of the app, then the build and the pid of the session server. When the server runs but the app does not, it shows the server line only and exits with `2`. It does not show a project: `window list` shows the project of each window. In `--json`, `version` and `pid` are the app's, and `server` has the `version` and the `pid` of the server. |
+| `status` | Shows the app (`Macterm <version> (pid N)`) and the session server (`Server <version> (pid N)`), one line each. If the app does not run, it shows the server line only and exits with `2`. To see the project of each window, use `window list`. In `--json`, `version` and `pid` are the app's, and `server` has the `version` and the `pid` of the server. With no app, `--json` has only `server`. |
 | `project list` | Lists all projects with refs (`project:1`), the active marker and tab counts. On a terminal, the list shows as a tree. To a pipe, each project is one line, with the name of its parent (`-` at the top level). In `--json`, `parent` is that name (empty at the top level) and `parentID` is its UUID. |
 | `project create <path> [--name N] [--parent P] [--select]` | Adds a project for a local directory or a [remote spec](/docs/remote-projects). **It is not idempotent.** Each run adds a new project. `--parent` puts the new project inside the project P, as **New Project Inside** does. The default is the top level. P must be a project of the sidebar tree. `--name` defaults to the name of the directory. It cannot be empty and cannot contain a slash (`/`). `Pinned` is a reserved name. `--name Pinned` is refused, and a directory with the name Pinned is added as `Pinned 2`. |
 | `project select <name\|uuid\|index> [--window W]` | Makes a project active and shows its project screen, as a click on its sidebar row does. `pinned` selects the pinned tabs. |
-| `project move <project> [--to P] [--slot N]` | Moves a project, with the projects inside it, into the project P, or to the top level with `--to root`. The project goes to the end of P. `--slot` sets its final position among the projects of its parent, counted from 1. Give `--to`, `--slot`, or both. To move a project into a project with the name `root`, give its UUID or index. |
+| `project move <project> [--to P] [--slot N]` | Moves a project, with the projects inside it. `--to P` moves it into the project P, at the end. `--to root` moves it to the top level. `--slot N` puts it at position N among the projects of its parent, counted from 1. With `--to`, N is a position in P. Give `--to`, `--slot`, or both. P must be a project of the sidebar tree, and cannot be the project or a project inside it. For a project with the name `root`, give its UUID or index. |
 | `project rename <project> <name>` | Renames a project. The name cannot contain a slash (`/`). `Pinned` is a reserved name. |
 | `project remove <project> [--force]` | Removes a project and every project inside it, and kills their sessions. Returns `busy` when a pane runs a program, unless you use `--force`. It does not touch your files. |
 | `tab list [--project P]` | Lists the tabs of a project (default: the active project). |
@@ -162,7 +162,7 @@ read-only           false
 
 `pane dump` prints the text of the viewport. `--scrollback` adds the full scrollback before it. It reads the own cells of the terminal, so it sees what a full-screen program draws.
 
-Both commands read the session, not a window, so they work for a pane that you never showed, and for a pane whose shell exited. The app gives the cell size, the surface size, the content scale and `read-only`. When the app does not run, or no window shows the pane, `pane inspect` shows `-` for them.
+`pane dump` and `pane inspect` read the session, not a window. They work for a pane that no window shows. The app gives the cell size, the surface size, the content scale and `read-only`. If the app does not run, or no window shows the pane, `pane inspect` shows `-` for these four.
 
 `read-only` is `true` while the pane is [read-only](/docs/configuration#read-only-panes). While Macterm runs, `pane run` and `pane key` then return `read_only` and type nothing. `pane key` refuses every key, also a key that is a Ghostty keybind.
 
@@ -199,8 +199,8 @@ stdout has output only when a command succeeds. All other text goes to stderr.
 | Code | Meaning |
 | --- | --- |
 | `0` | Success. |
-| `1` | The app returned an error. |
-| `2` | The CLI could not reach a running Macterm: no server answered (stderr lists every socket path that it tried), or the app does not run. |
+| `1` | The server or the app returned an error. |
+| `2` | No server answered, or the server runs and the app does not. If no server answered, stderr lists every socket path that the CLI tried. |
 
 `status` exits with `0` only when the app runs. To make a script wait until the app is ready, use this loop:
 
