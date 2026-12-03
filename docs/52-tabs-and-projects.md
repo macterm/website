@@ -48,7 +48,7 @@ When you press a key or click in a pane, Macterm selects only the row of the sho
 
 ## Moving into another project
 
-**Move Tab to Project** and **Move Project into Project** open a list of projects in the palette. Each project shows its path of names (`Work/api`). Type a name or a path to filter the list. Select a project and press <kbd>↩</kbd>.
+**Move Tab to Project** and **Move Project into Project** open a list of projects in the palette. Each project shows its path of names, with › between the names (Work › api). Type a name or a path to filter the list. Select a project and press <kbd>↩</kbd>.
 
 - The list does not show the project that the row is in now.
 - The list shows only projects of the sidebar tree. Pinned and Scratch Tabs are never in it. To move a tab there, use **Pin Tab**, or **Move to Scratch Tabs** in the right-click menu of the tab.

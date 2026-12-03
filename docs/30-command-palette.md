@@ -12,7 +12,7 @@ Press <kbd>⌘P</kbd>. One list searches everything:
 
 - **Palettes**: the screens below. This is the first section after your recent projects. A row with an icon and a chevron opens a screen in the same place.
 - **Commands**: split, close and focus panes. Create, rename, pin and switch tabs. Show or hide parts of the window. Each row shows its current keybind.
-- **Projects**: go to any project. With nothing typed, the recent projects are first. Under a project inside another project, the palette shows the names of the projects above it (`Work/api`). Under a project at the top level, it shows the folder. A search also finds a project by those names. Rename, move or remove the current project with its commands (see [tabs and projects](/docs/tabs-and-projects)).
+- **Projects**: go to any project. With nothing typed, the recent projects are first. Under a project inside another project, the palette shows the path of the project that holds it, with › between the names (Work › api). Under a project at the top level, it shows the folder. A search also finds a project by its path. Type `>` between the names, with or without the spaces, or type no separator (`work>api`, `workapi`). Rename, move or remove the current project with its commands (see [tabs and projects](/docs/tabs-and-projects)).
 
 **To change the tree of projects and tabs from the keyboard**, use these commands. They are also in the **Project** menu.
 
@@ -21,7 +21,7 @@ Press <kbd>⌘P</kbd>. One list searches everything:
 - **Move Project into Project** moves the project of that tab, or the project of the project screen.
 - **Move Out of Project** moves the current project one level up, after its old parent. It shows only for a project inside another project.
 
-The two moves into a project show a list of the projects that can take the tab or project, each with its path of names (`Work/api`). Type a name or a path to filter the list. Select a project and press <kbd>↩</kbd>. When you select more than one row in the sidebar, these commands move the selected rows. See [tabs and projects](/docs/tabs-and-projects).
+The two moves into a project show a list of the projects that can take the tab or project, each with its path of names (Work › api). Type a name or a path to filter the list. Select a project and press <kbd>↩</kbd>. When you select more than one row in the sidebar, these commands move the selected rows. See [tabs and projects](/docs/tabs-and-projects).
 
 **To change the folder of the current project**, run **Change Project Directory** (also in the Project menu). Its screen has a **Current Pane's Directory** row, with the folder of the focused pane under it. Press <kbd>↩</kbd> to use that folder. The row is not there when the pane is in the project's folder. You can also type a path. The screen completes folder names, as path mode does: <kbd>⇥</kbd> or a click puts a completion in the field. Press <kbd>↩</kbd> to use the path in the field, or select a completion row with the arrow keys and press <kbd>↩</kbd>. Open panes stay where they are. A new tab that starts in the project folder starts in the new folder. A remote project does not have this command.
 
