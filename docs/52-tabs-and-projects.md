@@ -30,7 +30,17 @@ The menu bar has some of them:
 
 Only the three keys in the table have a default. <kbd>⌘W</kbd> closes the pane, not the tab. To set a key for an action, go to Settings → Keymaps.
 
-Each palette row shows the name of the tab or project that it changes. A search for an old title, such as **Rename Current Tab**, still finds the row.
+Each palette row shows the tab or project that it changes. A project shows as its path (see [Project names](#project-names)). A search for an old title, such as **Rename Current Tab**, still finds the row.
+
+## Project names
+
+A project name cannot contain `>`. It can contain a slash. `Pinned`, `Scratch Tabs` and `scratch` are reserved names, in uppercase or lowercase. Macterm refuses a name that you type with one of these problems.
+
+When Macterm shows a project as text, it shows the path of names from the top level, with `›` between the names: `Work › api`. The palette rows, the project screen, the Project Insights header, the **Remove Project** question and the quit list show this path. A palette row of a nested project shows its name, and the path of its parent under the name. The sidebar and Settings → Projects show the name only, because the tree shows the parents.
+
+To type a path in the palette or in the [CLI](/docs/cli), use `>`. `Work>api` and `Work > api` are the same path. A palette search finds `Work › api` from `work>api`, `work api` or `workapi`. The CLI prints the path with `>`.
+
+When you add a folder and do not type a name, the project gets the name of the folder. Macterm changes each `>` in that name to `-`. A folder with a reserved name, such as `Pinned`, gets ` 2` after the name: `Pinned 2`. When Macterm starts, it changes each `>` in a name from an older version to `-`.
 
 ## What an action acts on
 
