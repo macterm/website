@@ -32,6 +32,16 @@ Only the three keys in the table have a default. <kbd>⌘W</kbd> closes the pane
 
 Each palette row shows the name of the tab or project that it changes. A search for an old title, such as **Rename Current Tab**, still finds the row.
 
+## Project names
+
+A project name cannot contain `>`. It can contain a slash. `Pinned` is a reserved name.
+
+When Macterm shows a project as text, it shows the path of names from the top level, with › between the names: `Work › api`. The palette, the project screen, the Project Insights header and the question of **Remove Project** show this path. The sidebar and Settings → Projects show the name only, because the tree shows the parents.
+
+To type a path, use `>`: `Work>api` and `Work > api` are the same path. A palette search finds `Work › api` from `work>api`, `work api` or `workapi`. The [CLI](/docs/cli) prints and reads the path with `>`.
+
+When you add a folder whose name has `>`, the name of the project has `-` in place of each `>`. A project name with `>` from an older version of Macterm changes in the same way.
+
 ## What an action acts on
 
 An action acts on its **target**. Macterm finds the target in this order:
