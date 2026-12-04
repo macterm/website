@@ -156,7 +156,7 @@ The icon of each tab in the sidebar shows what its program does. The icon is the
 | --- | --- |
 | Spinner | A command or a program runs. An agent shows the spinner on its logo while it works. |
 | Green check mark | The command finished, and you did not look at the tab yet. |
-| Red cross | The program reported an error, and you did not look at the tab yet. |
+| Red cross | The command failed or the program reported an error, and you did not look at the tab yet. |
 | Orange hand | The program waits for your permission to do an action. |
 | Orange question mark | The program asks you a question. |
 | Orange lock | The program waits for you to sign in. |
@@ -168,7 +168,17 @@ The check mark and the cross go away when you look at the pane: you select its t
 
 Each pane also shows its own badge as a pill in its top-right corner. Put the pointer on the pill to see its title. While a program runs or waits, the title is its message and its progress in percent. With no message, the title is the name of the status. The pill also opens for a short time when the status or the message changes, but not for a new percent. It opens when a program starts to wait for you. A command that runs and reports nothing shows the spinner on its tab only, with no pill.
 
-A program reports its status with OSC 7501, a sequence of Macterm. Macterm also reads OSC 9;4, the progress sequence that Ghostty reads. The orange badges need OSC 7501. The cross needs OSC 7501, or an OSC 9;4 error that ends the command. A command that exits with an error code and sends no report gets the check mark.
+A program reports its status with OSC 7501, a sequence of Macterm. Macterm also reads OSC 9;4, the progress sequence that Ghostty reads. The orange badges need OSC 7501. The cross also shows for an OSC 9;4 error that ends the command.
+
+A command that exits with an error code gets the cross when the shell sends its exit code in its prompt marks (OSC 133). A command that you stop with Ctrl-C, Ctrl-\ or Ctrl-Z gets the check mark, because you stopped it. The shells give these results:
+
+| Shell | Error code | Ctrl-C, Ctrl-\, Ctrl-Z |
+| --- | --- | --- |
+| zsh, fish, bash 5 (Homebrew) | Cross | Check mark |
+| nushell | Cross (use `^false`, not `false`, to test it: `false` in nushell is a value) | Ctrl-Z: check mark. Ctrl-C and Ctrl-\: cross for an external command, because nushell reports the signal as a negative exit code. |
+| `/bin/bash` of macOS (bash 3.2) | No badge for a short command, check mark for a long one | Check mark |
+
+The `/bin/bash` of macOS sends no prompt marks, because Ghostty cannot load its shell integration into the bash of Apple. Macterm then sees only that a program was in front, not its exit code. Install a newer bash (for example with Homebrew) to get the cross.
 
 ## Animations
 
