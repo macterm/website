@@ -168,17 +168,18 @@ The check mark and the cross go away when you look at the pane: you select its t
 
 Each pane also shows its own badge as a pill in its top-right corner. Put the pointer on the pill to see its title. While a program runs or waits, the title is its message and its progress in percent. With no message, the title is the name of the status. The pill also opens for a short time when the status or the message changes, but not for a new percent. It opens when a program starts to wait for you. A command that runs and reports nothing shows the spinner on its tab only, with no pill.
 
-A program reports its status with OSC 7501, a sequence of Macterm. Macterm also reads OSC 9;4, the progress sequence that Ghostty reads. The orange badges need OSC 7501. The cross also shows for an OSC 9;4 error that ends the command.
+A program reports its status with OSC 7501, a sequence of Macterm. Macterm also reads OSC 9;4, the progress sequence that Ghostty reads. The orange badges need OSC 7501. The cross needs OSC 7501, an OSC 9;4 error that ends the command, or an error code from the shell.
 
-A command that exits with an error code gets the cross when the shell sends its exit code in its prompt marks (OSC 133). A command that you stop with Ctrl-C, Ctrl-\ or Ctrl-Z gets the check mark, because you stopped it. The shells give these results:
+The shell sends the error code of a command in its prompt marks (OSC 133). A command that you stop with Ctrl-C, Ctrl-\ or Ctrl-Z is not an error: it gets the check mark. nushell is different, as the table shows.
 
-| Shell | Error code | Ctrl-C, Ctrl-\, Ctrl-Z |
-| --- | --- | --- |
-| zsh, fish, bash 5 (Homebrew) | Cross | Check mark |
-| nushell | Cross (use `^false`, not `false`, to test it: `false` in nushell is a value) | Ctrl-Z: check mark. Ctrl-C and Ctrl-\: cross for an external command, because nushell reports the signal as a negative exit code. |
-| `/bin/bash` of macOS (bash 3.2) | No badge for a short command, check mark for a long one | Check mark |
+| Shell | Error code | Ctrl-C or Ctrl-\ | Ctrl-Z |
+| --- | --- | --- | --- |
+| zsh, fish, bash 5 | Cross | Check mark | Check mark |
+| nushell, external command | Cross | Cross | Check mark |
+| nushell, builtin command | Cross | Cross | Cross |
+| `/bin/bash` of macOS | No cross | Check mark | Check mark |
 
-The `/bin/bash` of macOS sends no prompt marks, because Ghostty cannot load its shell integration into the bash of Apple. Macterm then sees only that a program was in front, not its exit code. Install a newer bash (for example with Homebrew) to get the cross.
+The `/bin/bash` of macOS (bash 3.2) sends no prompt marks, so Macterm never shows the cross for it.
 
 ## Animations
 
