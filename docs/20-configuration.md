@@ -177,9 +177,9 @@ The shell sends the error code of a command in its prompt marks (OSC 133). A com
 | zsh, fish, bash 5 | Cross | Check mark | Check mark |
 | nushell, external command | Cross | Cross | Check mark |
 | nushell, builtin command | Cross | Cross | Cross |
-| `/bin/bash` of macOS | No cross | Check mark | Check mark |
+| `/bin/bash` of macOS | No cross | No cross | No cross |
 
-The `/bin/bash` of macOS (bash 3.2) sends no prompt marks, so Macterm never shows the cross for it.
+The `/bin/bash` of macOS (bash 3.2) sends no prompt marks, so Macterm never shows the cross for it. A command that runs for a moment or longer can get the check mark.
 
 ## Animations
 
