@@ -156,7 +156,7 @@ The icon of each tab in the sidebar shows what its program does. The icon is the
 | --- | --- |
 | Spinner | A command or a program runs. An agent shows the spinner on its logo while it works. |
 | Green check mark | The command finished, and you did not look at the tab yet. |
-| Red cross | The program reported an error, and you did not look at the tab yet. |
+| Red cross | The command failed or the program reported an error, and you did not look at the tab yet. |
 | Orange hand | The program waits for your permission to do an action. |
 | Orange question mark | The program asks you a question. |
 | Orange lock | The program waits for you to sign in. |
@@ -168,7 +168,18 @@ The check mark and the cross go away when you look at the pane: you select its t
 
 Each pane also shows its own badge as a pill in its top-right corner. Put the pointer on the pill to see its title. While a program runs or waits, the title is its message and its progress in percent. With no message, the title is the name of the status. The pill also opens for a short time when the status or the message changes, but not for a new percent. It opens when a program starts to wait for you. A command that runs and reports nothing shows the spinner on its tab only, with no pill.
 
-A program reports its status with OSC 7501, a sequence of Macterm. Macterm also reads OSC 9;4, the progress sequence that Ghostty reads. The orange badges need OSC 7501. The cross needs OSC 7501, or an OSC 9;4 error that ends the command. A command that exits with an error code and sends no report gets the check mark.
+A program reports its status with OSC 7501, a sequence of Macterm. Macterm also reads OSC 9;4, the progress sequence that Ghostty reads. The orange badges need OSC 7501. The cross needs OSC 7501, an OSC 9;4 error that ends the command, or an error code from the shell.
+
+The shell sends the error code of a command in its prompt marks (OSC 133). A command that you stop with Ctrl-C, Ctrl-\ or Ctrl-Z is not an error: it gets the check mark. nushell is different, as the table shows.
+
+| Shell | Error code | Ctrl-C or Ctrl-\ | Ctrl-Z |
+| --- | --- | --- | --- |
+| zsh, fish, bash 5 | Cross | Check mark | Check mark |
+| nushell, external command | Cross | Cross | Check mark |
+| nushell, builtin command | Cross | Cross | Cross |
+| `/bin/bash` of macOS | No cross | No cross | No cross |
+
+The `/bin/bash` of macOS (bash 3.2) sends no prompt marks, so Macterm never shows the cross for it. A command that runs for a moment or longer can get the check mark.
 
 ## Animations
 
