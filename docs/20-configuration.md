@@ -170,12 +170,12 @@ Each pane also shows its own badge as a pill in its top-right corner. Put the po
 
 A program reports its status with OSC 7501, a sequence of Macterm. Macterm also reads OSC 9;4, the progress sequence that Ghostty reads. The orange badges need OSC 7501. The cross needs OSC 7501, an OSC 9;4 error that ends the command, or an error code from the shell.
 
-The shell sends the error code of a command in its prompt marks (OSC 133). A command that you stop with Ctrl-C, Ctrl-\ or Ctrl-Z is not an error: it gets the check mark. nushell is different, as the table shows.
+The shell sends the error code of a command in its prompt marks (OSC 133). A command that you stop with Ctrl-C, Ctrl-\ or Ctrl-Z is not an error: it gets the check mark. A builtin command of nushell is different, as the table shows.
 
 | Shell | Error code | Ctrl-C or Ctrl-\ | Ctrl-Z |
 | --- | --- | --- | --- |
 | zsh, fish, bash 5 | Cross | Check mark | Check mark |
-| nushell, external command | Cross | Cross | Check mark |
+| nushell, external command | Cross | Check mark | Check mark |
 | nushell, builtin command | Cross | Cross | Cross |
 | `/bin/bash` of macOS | No cross | No cross | No cross |
 
