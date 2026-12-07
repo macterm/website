@@ -207,6 +207,7 @@ Macterm does not check the rows of a listing one by one. Put `when:` on the item
 - **While a listing runs**, the screen shows a spinner. If a listing takes more than 30 seconds, Macterm stops it, and it stops everything that the listing started. If you leave the screen, Macterm also stops the listing.
 - **If a listing fails**, the screen says why. It shows the error output of the command. A listing fails in three cases. The command is not found. The command exits with a non-zero code. The output has the wrong shape. If a program that the palette `requires` is missing, the screen names that program. For example: *This palette needs kubectl, which is not on your PATH.* To run the listing again, select **Retry** or press <kbd>⌘R</kbd>.
 - **A file that Macterm cannot read** keeps its row, with a warning glyph before the chevron. When you enter the row, it shows the error and names the node and the key, for example `pods: enter: no node named pod`. A key that Macterm does not know is also an error (`pods: mathc: no such key`). A misspelling therefore cannot do nothing in silence. Fix the file and press <kbd>⌘R</kbd>. Settings → Extensions shows the same warning on the card of the extension.
+- **An icon that is not an SF Symbol** on your Mac does not stop the palette. The palette works, but the icon is empty. Settings → Extensions shows the problem on the card of the extension, for example `palettes/pods.yaml: root item 1 (Pods): icon: shippingbx is not an SF Symbol on this Mac`. A symbol that a newer macOS added is also missing on an older Mac.
 
 To check every file from a terminal, run:
 
@@ -214,4 +215,4 @@ To check every file from a terminal, run:
 macterm palette list
 ```
 
-The command prints the id of each palette, its keybind, and its name or the error that stopped Macterm from reading it. See [the CLI](/docs/cli).
+The command prints the id of each palette, its keybind, and its name or the error that stopped Macterm from reading it. Under a palette that reads, it prints each problem on a line that starts with `problem:`. See [the CLI](/docs/cli).
