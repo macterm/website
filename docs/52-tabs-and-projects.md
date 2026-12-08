@@ -22,6 +22,11 @@ The sidebar is one tree. A project can contain tabs and other projects. A tab is
 
 All of these actions are in the command palette (<kbd>⌘P</kbd>). The right-click menu of a sidebar row has the actions for that row.
 
+Two keys work on the selected rows of the sidebar, when the sidebar has the focus:
+
+- <kbd>↩</kbd> renames the selected tab or project. It does nothing when more than one row is selected.
+- <kbd>⌘⌫</kbd> removes the selected rows, as **Close Tab**, **Remove Project** or **Remove 3 Items** in the right-click menu does.
+
 The menu bar has some of them:
 
 - The **Project** menu has **Rename Project…**, **Move Tab to Project**, **Move Project into Project**, **Move Out of Project** and **Remove Project**.
@@ -76,7 +81,7 @@ When the target is more than one row, the title of an action says the count: **C
 - The list of a move to a project shows only the projects that all of the rows can go to. If there is no such project, the palette does not show the action.
 - A tab or a project that is inside a selected project moves with that project. The count in the title does not include it.
 - A set has no **Rename** and no action for one row only, such as **Pin Tab** or **Separate All Panes**.
-- A set of tabs and projects has only two actions. **Move 3 Items to Project** is in the palette and in the right-click menu. **Remove 3 Items** is only in the right-click menu of the sidebar.
+- A set of tabs and projects has only two actions. **Move 3 Items to Project** is in the palette and in the right-click menu. **Remove 3 Items** is only in the right-click menu of the sidebar, and on <kbd>⌘⌫</kbd>.
 
 ## Close Tab and Remove Project
 
