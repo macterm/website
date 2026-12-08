@@ -168,7 +168,7 @@ The check mark and the cross go away when you look at the pane: you select its t
 
 Each pane also shows its own badge as a pill in its top-right corner. Put the pointer on the pill to see its title. While a program runs or waits, the title is its message and its progress in percent. With no message, the title is the name of the status. The pill also opens for a short time when the status or the message changes, but not for a new percent. It opens when a program starts to wait for you. A command that runs and reports nothing shows the spinner on its tab only, with no pill.
 
-A program reports its status with OSC 7501, a sequence of Macterm. Macterm also reads OSC 9;4, the progress sequence that Ghostty reads. The orange badges need OSC 7501. The cross needs OSC 7501, an OSC 9;4 error that ends the command, or an error code from the shell.
+A program reports its status with OSC 7501 (see [Report the status of your program](#report-the-status-of-your-program)). Macterm also reads OSC 9;4, the progress sequence that Ghostty reads. The orange badges need OSC 7501. The cross needs OSC 7501, an OSC 9;4 error that ends the command, or an error code from the shell.
 
 The shell sends the error code of a command in its prompt marks (OSC 133). A command that you stop with Ctrl-C, Ctrl-\ or Ctrl-Z is not an error: it gets the check mark. A builtin command of nushell is different, as the table shows.
 
@@ -180,6 +180,35 @@ The shell sends the error code of a command in its prompt marks (OSC 133). A com
 | `/bin/bash` of macOS | No cross | No cross | No cross |
 
 The `/bin/bash` of macOS (bash 3.2) sends no prompt marks, so Macterm never shows the cross for it. A command that runs for a moment or longer can get the check mark.
+
+### Report the status of your program
+
+OSC 7501 is a program status protocol from the Ghostty project. The [OSC 7501 specification](https://gist.github.com/mitchellh/7acae3abd8355c1c00287d67e96c913a) gives the syntax and the limits. The specification is new and can change. Macterm shows the status as the badges above.
+
+A report is `ESC ] 7501 ;` (no spaces), a list of `key=value` pairs with a colon between them, and `BEL` or `ESC \`. Macterm uses these keys:
+
+| Key | Value |
+| --- | --- |
+| `state` | `idle`, `working`, `done`, `blocked`, `error` or `clear`. `idle` shows no badge. |
+| `kind` | With `blocked` only: `permission`, `question` or `auth`. It selects the orange badge. |
+| `progress` | With `working` and `blocked` only: a percent from 0 to 100. |
+| `msg` | The message in base64. The pill shows it while the state is `working` or `blocked`. |
+| `id` | The status record that the report is about. With no `id`, the report is about the root record (the program itself). |
+
+Macterm ignores a report that breaks a rule of the specification, with no error. A new report replaces the whole record, so send each key again in each report. When a pane has more than one record, its badge shows the most urgent one: `blocked`, then `working`, then `error`, then `done`. A pane keeps 64 records at most.
+
+To remove a record, send `state=clear` with its `id`. This also removes the records under it (`deploy/eu` is under `deploy`). `state=clear` with no `id` removes all the records of the pane. Before your program ends, send `done`, `error` or `clear`. Macterm removes the `working`, `blocked` and `idle` records at the next shell prompt and when the shell exits. A shell with no prompt marks (OSC 133) does not remove them at the prompt. The `done` and `error` records stay until the program replaces or clears them, but their badges go when you look at the pane.
+
+This example shows a build that runs and then finishes:
+
+```bash
+msg=$(printf '%s' 'Compiling' | base64 | tr -d '\n')
+printf '\033]7501;state=working:progress=40:msg=%s\a' "$msg"
+sleep 2
+printf '\033]7501;state=done\a'
+```
+
+To find out if the terminal reads OSC 7501, send the support query `ESC ] 7501 ; ? BEL`. The reply comes on the standard input of the program (see the specification).
 
 ## Animations
 
