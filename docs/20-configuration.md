@@ -183,34 +183,32 @@ The `/bin/bash` of macOS (bash 3.2) sends no prompt marks, so Macterm never show
 
 ### Report the status of your program
 
-OSC 7501 is the program status protocol of Ghostty. Its specification is in [this gist](https://gist.github.com/mitchellh/7acae3abd8355c1c00287d67e96c913a) (Ghostty [pull request 14560](https://github.com/ghostty-org/ghostty/pull/14560)). The specification is new and can change. Macterm shows it as the badges above.
+OSC 7501 is a program status protocol from the Ghostty project. The [OSC 7501 specification](https://gist.github.com/mitchellh/7acae3abd8355c1c00287d67e96c913a) gives the syntax and the limits. The specification is new and can change. Macterm shows the status as the badges above.
 
-A program sends `ESC ] 7501 ;` and then a list of `key=value` pairs with a colon between them. `BEL` or `ESC \` ends the sequence. The `state` key is necessary. The other keys are optional.
+A report is `ESC ] 7501 ;` (no spaces), a list of `key=value` pairs with a colon between them, and `BEL` or `ESC \`. Macterm uses these keys:
 
 | Key | Value |
 | --- | --- |
-| `state` | `idle`, `working`, `done`, `blocked`, `error` or `clear`. |
-| `kind` | With `blocked` only: `permission` (orange hand), `question` (orange question mark) or `auth` (orange lock). With no `kind`, the badge is the orange exclamation point. |
-| `progress` | With `working` and `blocked` only: a percent from 0 to 100. The pill shows it after the message. |
-| `msg` | The message that the pill shows, in base64. |
-| `id` | The record that the report is about. With no `id`, the report is about the record with no id. |
+| `state` | `idle`, `working`, `done`, `blocked`, `error` or `clear`. `idle` shows no badge. |
+| `kind` | With `blocked` only: `permission`, `question` or `auth`. It selects the orange badge. |
+| `progress` | With `working` and `blocked` only: a percent from 0 to 100. |
+| `msg` | The message in base64. The pill shows it while the state is `working` or `blocked`. |
+| `id` | The status record that the report is about. With no `id`, the report is about the root record (the program itself). |
 
-Macterm keeps one record for each `id` in a pane. A new report replaces all of the record, so send each key again in each report. An id with a `/` is under the record before the `/`: `deploy/eu` is under `deploy`.
+Macterm ignores a report that breaks a rule of the specification, with no error. A new report replaces the whole record, so send each key again in each report. When a pane has more than one record, its badge shows the most urgent one: `blocked`, then `working`, then `error`, then `done`. A pane keeps 64 records at most.
 
-To remove a record, send `state=clear` with its `id`. This also removes the records under it. `state=clear` with no `id` removes all the records of the pane. Macterm also removes records by itself:
+To remove a record, send `state=clear` with its `id`. This also removes the records under it (`deploy/eu` is under `deploy`). `state=clear` with no `id` removes all the records of the pane. Before your program ends, send `done`, `error` or `clear`. Macterm removes the `working`, `blocked` and `idle` records at the next shell prompt and when the shell exits. A shell with no prompt marks (OSC 133) does not remove them at the prompt. The `done` and `error` records stay until the program replaces or clears them, but their badges go when you look at the pane.
 
-- At the next shell prompt and when the shell exits, the `working`, `blocked` and `idle` records go. The `done` and `error` records stay until the program replaces or clears them.
-- A full reset of the terminal removes all the records.
+This example shows a build that runs and then finishes:
 
-This shell example shows a build that runs and then finishes:
-
-```sh
-printf '\e]7501;state=working:progress=40:msg=%s\a' "$(printf 'Compiling' | base64)"
+```bash
+msg=$(printf '%s' 'Compiling' | base64 | tr -d '\n')
+printf '\033]7501;state=working:progress=40:msg=%s\a' "$msg"
 sleep 2
-printf '\e]7501;state=done\a'
+printf '\033]7501;state=done\a'
 ```
 
-To find out if the terminal reads OSC 7501, a program sends `ESC ] 7501 ; ? BEL`. Macterm replies with a sequence that starts with `ESC ] 7501 ;`. A terminal with no reply does not read it.
+To find out if the terminal reads OSC 7501, send the support query `ESC ] 7501 ; ? BEL`. The reply comes on the standard input of the program (see the specification).
 
 ## Animations
 
