@@ -22,6 +22,8 @@ The sidebar is one tree. A project can contain tabs and other projects. A tab is
 
 All of these actions are in the command palette (<kbd>⌘P</kbd>). The right-click menu of a sidebar row has the actions for that row.
 
+When you click a row of the sidebar, or move to a row with the arrow keys, the sidebar keeps the keyboard focus. The tab that you select shows, but it does not take the focus. To type in the tab, click its pane.
+
 Two keys work on the selected rows of the sidebar, when the sidebar has the focus:
 
 - <kbd>↩</kbd> renames the selected tab or project. It does nothing when more than one row is selected.
