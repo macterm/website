@@ -135,7 +135,7 @@ worktrees:
 
 **A `cwd:` is a directory on your Mac**, where every listing runs. In a [remote project](/docs/remote-projects), Macterm does not open a terminal for a `cwd:` action, and shows a message.
 
-**In a [remote project](/docs/remote-projects), Macterm types a `run:` command at the shell prompt of the host**, as you wrote it. ssh does not carry an environment to the host. The own shell of the host runs the command. It does not run in `sh`, and a shebang has no meaning there. The command enters the history of that shell. **The exported variables and `MACTERM_PROJECT_*` are not set.** A palette for remote projects therefore cannot pass a selection to `run:` through `"$VAR"`.
+**In a [remote project](/docs/remote-projects), Macterm does not run a `run:` command**, and shows a message. The same is true for a split next to a pinned tab of a remote project. Every listing and `when:` check runs on your Mac, and ssh does not carry the exported variables to the host. `copy:` and `open:` actions work in a remote project.
 
 ### Alt actions
 
