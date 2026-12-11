@@ -78,7 +78,7 @@ If the file is missing or has a different size, Macterm shows the default icon. 
 
 ## Widgets
 
-A widget shows the rows of one listing of a palette, and runs its command again at an interval. You see the rows without opening the palette. These widgets are not [desktop widgets](/docs/desktop-widgets).
+A widget names one listing of a palette and an interval. It is for the rows that you want to see without opening the palette. These widgets are not [desktop widgets](/docs/desktop-widgets).
 
 > This version of Macterm reads and checks `widgets:`, but it does not show widgets yet.
 
@@ -91,9 +91,11 @@ Each entry of `widgets:` has these keys:
 | `node` | The node of the palette that lists the rows. It must have `list:`. The default is the root of the palette. |
 | `every` | How often the command runs again, in seconds (`60s`) or minutes (`5m`). The default is `60s`. The shortest is `15s`. |
 
-A widget runs its node alone. It gets no `export:` of a node above it. If a node uses a variable that a parent node exports, make a node for the widget that works alone. The [`detail:` and `state:`](/docs/extension-palettes#detail-and-state) keys of a listing give a row short text and a dot at its trailing edge. The palette and the widget show them in the same way.
+A widget runs its node alone. It gets no `export:` of a node above it. If a node uses a variable that a parent node exports, make a node for the widget that works alone.
 
-Widgets are for local projects. A [remote project](/docs/remote-projects) shows no widgets.
+To give each row short text and a colored dot, add [`detail:` and `state:`](/docs/extension-palettes#detail-and-state) to the listing.
+
+Widgets are for local projects. A [remote project](/docs/remote-projects) shows no widgets yet.
 
 ### A widget example
 
@@ -127,8 +129,6 @@ nodes:
     alt: { cwd: ., in: split }
 ```
 
-`worktrees` is the root of the palette, so you can leave out `node:`. `60s` is the default, so you can also leave out `every:`.
-
 ### Widget errors
 
 An error in `widgets:` is a problem of the extension. Settings → Extensions shows it on the card of the extension. The palettes of the extension still work. An extension in the Macterm repository with one of these errors cannot be installed.
@@ -139,7 +139,7 @@ An error in `widgets:` is a problem of the extension. Settings → Extensions sh
 | `extension.yaml: widgets[0]: node "all" is not in palette "worktrees"` | The palette has no node with this name. |
 | `extension.yaml: widgets[0]: node "worktrees" has no list:` | The node has only written `items:`. A widget needs a listing. |
 | `extension.yaml: widgets[0]: every: 5s is shorter than 15s` | The interval is too short. |
-| `extension.yaml: widgets[0]: every: 1h is not a time such as 60s or 5m` | Write the interval in seconds or minutes. |
+| `extension.yaml: widgets[0]: every: 1h is not a time such as 60s or 5m` | The interval must be a whole number of seconds (`s`) or minutes (`m`). |
 | `extension.yaml: widgets[0]: name: is empty` | The widget has no title. |
 | `extension.yaml: widgets[0]: layout: no such key` | The entry has a key that Macterm does not know. |
 

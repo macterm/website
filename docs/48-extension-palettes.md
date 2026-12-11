@@ -108,7 +108,7 @@ A listing can give each row two more things at its trailing edge:
 - **`detail:`** is short text, for example the status of a container. It stays on one line. When the row is too narrow, the title wraps or is cut, and the detail keeps its width.
 - **`state:`** is a small dot: `ok` is green, `warning` is yellow and `error` is red. These are the system colors of macOS. The colors of your terminal theme do not change them.
 
-Each is a path or literal text, as for `subtitle:`. A literal `state:` must be `ok`, `warning` or `error`. Any other literal is an error of the file (`containers: state: must be ok, warning or error, or a path into the row`). When a path gives a different value for a row, that row has no dot, and the listing does not fail.
+Each is a path or literal text, as for `subtitle:`. A literal `state:` must be `ok`, `warning` or `error`. Any other literal is an error of the file (`containers: state: must be ok, warning or error, or a path into the row`). When a path gives a value other than `ok`, `warning` or `error`, that row has no dot. The listing does not fail.
 
 Only a listing has them. A node with only written `items:` cannot have `detail:` or `state:`, and a menu item has neither.
 
@@ -116,7 +116,8 @@ This listing shows the status of each running container as the detail. A contain
 
 ```yaml
 containers:
-  list: docker ps --format json | jq -c '. + {Dot: (if .State == "running" then "ok" else "warning" end)}'
+  list: |
+    docker ps --format json | jq -c '. + {Dot: (if .State == "running" then "ok" else "warning" end)}'
   title: .Names
   subtitle: .Image
   detail: .Status
@@ -124,8 +125,6 @@ containers:
   export: { CONTAINER: .ID }
   action: { run: docker logs -f "$CONTAINER", in: split }
 ```
-
-The [widgets](/docs/extensions#widgets) of an extension show the detail and the dot in the same way as the palette.
 
 ## Exports
 
