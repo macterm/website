@@ -1,0 +1,17 @@
+// Fallback deploy of the site to Cloudflare Workers, for when the homelab
+// cluster is off. Build first (`bun run build`), then from this folder:
+//   bunx wrangler deploy
+// The custom domain is attached separately at cutover time.
+{
+  "name": "macterm-website",
+  "main": "./worker.js",
+  "compatibility_date": "2026-12-11",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": true
+  }
+}
