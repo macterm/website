@@ -131,3 +131,27 @@ jobs:
         run: |
           skopeo inspect --raw \
             "docker://$REGISTRY/$IMAGE_NAME:${{ steps.meta.outputs.version }}" | jq .
+
+      # ── Cloudflare Worker (cloudflare/) ─────────────────────────────────
+      # The same site, deployed to a Cloudflare Worker that serves it when the
+      # homelab cluster is off. It runs after the image is pushed, so a
+      # Cloudflare failure never holds up the cluster's image. Built on the
+      # host: lastmod.mjs and releases.mjs already wrote generated/ above, and
+      # the checkout of macterm/macterm is in ./macterm.
+      - name: Set Up Bun
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: oven-sh/setup-bun@v2
+
+      - name: Build for Cloudflare
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+
+      - name: Deploy to Cloudflare
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        working-directory: cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: bunx wrangler@4 deploy
