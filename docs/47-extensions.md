@@ -74,6 +74,8 @@ icon: icon.png
 
 The file must be a PNG of exactly 128×128 pixels. Macterm draws it as a template image, as it draws an SF Symbol. The alpha channel is the shape, and the color comes from the theme. Thus, use a single shape on a transparent background. Colors in the file are not shown.
 
+The nodes, items and listing rows of a palette can show PNG files of the extension folder too, with the same rule. See [Icons](/docs/extension-palettes#icons).
+
 If the file is missing or has a different size, Macterm shows the default icon. The card of the extension in Settings → Extensions then shows a warning with the reason. An extension in the Macterm repository with such an icon cannot be installed. When you change the file, Macterm shows the new icon the next time that you open the palette.
 
 ## Panels

@@ -36,7 +36,7 @@ menu:
     - { title: Fetch, icon: arrow.down.circle, action: { run: git fetch --all --prune } }
 ```
 
-Each item takes `title` (required), `subtitle`, `icon`, `export`, `enter` or `action`, and optionally `alt` and `when`. Every value in a menu item is literal.
+Each item takes `title` (required), `subtitle`, `icon`, `export`, `enter` or `action`, and optionally `alt` and `when`. Every value in a menu item is literal. A node can also have an `icon`, which each of its items shows when the item has no icon of its own. See [Icons](#icons).
 
 **A listing** has `list:`. This is a command whose output becomes the rows:
 
@@ -59,7 +59,7 @@ pods:
 | `subtitle` | The second line of each row. |
 | `detail` | Short text at the trailing edge of each row. See [Detail and state](#detail-and-state). |
 | `state` | A dot at the trailing edge of each row: `ok`, `warning` or `error`. See [Detail and state](#detail-and-state). |
-| `icon` | An SF Symbol for every row, or a path to one. |
+| `icon` | The icon of every row: an SF Symbol, a PNG file in the extension folder, or a path to one of these in the row. See [Icons](#icons). |
 | `match` | What the search looks in. The default is the title and the subtitle. Add the fields that people search by, for example an app label. |
 | `export` | Variables that each row sets for the screens below it. |
 | `enter` / `action` | What every row does when you select it: open that node, or run the action. |
@@ -126,6 +126,31 @@ containers:
   export: { CONTAINER: .ID }
   action: { run: docker logs -f "$CONTAINER", in: split }
 ```
+
+### Icons
+
+An `icon` of a node or an item, and the `icon` of a listing, is one of these:
+
+- The name of an [SF Symbol](https://developer.apple.com/sf-symbols/), for example `arrow.down.circle`.
+- The path of a PNG file in the extension folder, for example `icons/repo.png`. A value that ends in `.png` is a file. The rule is the same as for the icon file of the extension (see [Icon files](/docs/extensions#icon-files)): a PNG of exactly 128×128 pixels, with the shape in the alpha channel. Macterm draws it in the color of the row text, as it draws an SF Symbol. Colors in the file are not shown.
+
+In a listing, the `icon` can be a path into the row. Then each row can show a different icon. Thus, the icon can show the state of a row. In this listing, the command gives each pull request the path of the file for its state:
+
+```yaml
+pulls:
+  list: |
+    gh pr list --state all --json number,title,state,isDraft |
+      jq -c '.[] | . + {icon: (if .isDraft then "icons/pr-draft.png" else "icons/pr-\(.state | ascii_downcase).png" end)}'
+  title: .title
+  detail: .state
+  icon: .icon
+  export: { NUMBER: .number }
+  action: { run: gh pr view --web "$NUMBER" }
+```
+
+The extension folder then has `icons/pr-open.png`, `icons/pr-draft.png`, `icons/pr-merged.png` and `icons/pr-closed.png`.
+
+A row whose icon file is missing, or is not a PNG of 128×128 pixels, shows no icon. Macterm does not show a different icon in its place.
 
 ### Search with the typed text
 
@@ -266,7 +291,7 @@ Macterm does not check the rows of a listing one by one. Put `when:` on the item
 - **While a listing runs**, the screen shows a spinner. If a listing takes more than 30 seconds, Macterm stops it, and it stops everything that the listing started. If you leave the screen, Macterm also stops the listing.
 - **If a listing fails**, the screen says why. It shows the error output of the command. A listing fails in three cases. The command is not found. The command exits with a non-zero code. The output has the wrong shape. If a program that the palette `requires` is missing, the screen names that program. For example: *This palette needs kubectl, which is not on your PATH.* To run the listing again, select **Retry** or press <kbd>⌘R</kbd>.
 - **A file that Macterm cannot read** keeps its row, with a warning glyph before the chevron. When you enter the row, it shows the error and names the node and the key, for example `pods: enter: no node named pod`. A key that Macterm does not know is also an error (`pods: mathc: no such key`). A misspelling therefore cannot do nothing in silence. Fix the file and press <kbd>⌘R</kbd>. Settings → Extensions shows the same warning on the card of the extension.
-- **An icon that is not an SF Symbol** on your Mac does not stop the palette. The palette works, but the icon is empty. Settings → Extensions shows the problem on the card of the extension, for example `palettes/pods.yaml: root item 1 (Pods): icon: shippingbx is not an SF Symbol on this Mac`. A symbol that a newer macOS added is also missing on an older Mac.
+- **An icon that Macterm cannot show** does not stop the palette. This is a name that is not an SF Symbol on your Mac, or an icon file that is missing, outside the extension folder, or not a PNG of 128×128 pixels. The palette works, but the icon is empty. Settings → Extensions shows the problem on the card of the extension, for example `palettes/pods.yaml: root item 1 (Pods): icon: shippingbx is not an SF Symbol on this Mac` or `palettes/pulls.yaml: root: icon: no file icons/repo.png`. A symbol that a newer macOS added is also missing on an older Mac. Macterm cannot check a path into the row before the listing runs, so a bad file in a row gives no problem.
 
 To check every file from a terminal, run:
 
