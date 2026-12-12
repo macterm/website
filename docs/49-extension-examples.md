@@ -56,4 +56,5 @@ Each extension in **Settings → Extensions** is also an example. Their files ar
 
 - [**Kubernetes**](https://github.com/macterm/macterm/blob/main/extensions/kubernetes/palettes/kubernetes.yaml) has namespaces, pods, deployments, services and contexts, on several screens. A `when:` check mutes the rows while the cluster does not answer. **Pods**, **Deployments** and **Services** each open from the first screen and from a namespace. Each listing passes `-A` or `-n "$NAMESPACE"`, and it does not paste the namespace into the command.
 - [**Git**](https://github.com/macterm/macterm/tree/main/extensions/git) has two palettes, for branches and for worktrees. A `cwd:` action opens a worktree in a new tab.
+- [**GitHub**](https://github.com/macterm/macterm/tree/main/extensions/github) lists issues and pull requests. With `query: true`, a listing asks GitHub to search for the text that you type, so it finds an older item by its number or title.
 - [**Claude Code**](https://github.com/macterm/macterm/tree/main/extensions/claude-code) puts fixed rows above a listing of sessions.
