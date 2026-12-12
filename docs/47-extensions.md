@@ -101,7 +101,7 @@ Panels are for local projects. A [remote project](/docs/remote-projects) shows n
 
 ### A panel example
 
-This makes a **Worktrees** extension with a panel. Make the folder `~/.config/macterm/extensions/worktrees/`, and put `panels:` in its `extension.yaml`:
+This makes a **Worktrees** extension with a panel. Make the folder `~/.config/macterm/extensions/worktrees/`, and make its `extension.yaml` with `panels:`:
 
 ```yaml title="~/.config/macterm/extensions/worktrees/extension.yaml"
 # yaml-language-server: $schema=https://macterm.thdxg.dev/schemas/extension.schema.json
@@ -119,7 +119,7 @@ Then put its palette in `palettes/worktrees.yaml`. Its `worktrees` node lists ea
 
 ```yaml title="~/.config/macterm/extensions/worktrees/palettes/worktrees.yaml"
 # yaml-language-server: $schema=https://macterm.thdxg.dev/schemas/palette.schema.json
-name: Git Worktrees
+name: Worktrees
 description: Open a worktree of the repository
 requires: [git]
 when: { run: git rev-parse --git-dir, unavailable: Not a git repository }
