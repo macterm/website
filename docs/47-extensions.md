@@ -92,6 +92,7 @@ Each entry of `panels:` has these keys:
 | `palette` | Required. The palette that has the listing: the name of its file in `palettes/`, without `.yaml`. |
 | `node` | The node of the palette that lists the rows. It must have `list:`. The default is the root of the palette. |
 | `every` | How often the command runs again, in seconds (`60s`) or minutes (`5m`). The default is `60s`. The shortest is `15s`. |
+| `template` | How the panel shows the rows: `list` (each row as in the palette) or `stats` (each row as a number with a label). The default is `list`. See [Stats](#stats). |
 
 A panel runs its node alone. It gets no `export:` of a node above it. If a node uses a variable that a parent node exports, make a node for the panel that works alone.
 
@@ -131,6 +132,47 @@ nodes:
     alt: { cwd: ., in: split }
 ```
 
+### Stats
+
+A stats panel shows each row as a number with a label. The `detail:` of the row is the number, in large type. The `title:` of the row is the label under it. The `state:` dot of the row shows after the label. The node of a stats panel must have `detail:`.
+
+The command gives the number. Macterm does not count the rows. Thus the number must be exact: a count of a list that the command cuts is wrong (`gh pr list` lists 30 pull requests by default).
+
+A small panel shows the first stat, a medium panel shows two, and a large panel shows four. A row with no `detail:` value shows no stat. Click the panel to open the palette at its node.
+
+This makes a **Branch** extension with a stats panel. It shows how many commits the current branch is ahead of and behind its upstream branch:
+
+```yaml title="~/.config/macterm/extensions/branch/extension.yaml"
+# yaml-language-server: $schema=https://macterm.thdxg.dev/schemas/extension.schema.json
+name: Branch
+description: Show how far the branch is from its upstream branch
+icon: arrow.up.arrow.down
+panels:
+  - name: Upstream
+    palette: upstream
+    template: stats
+    size: medium
+```
+
+```yaml title="~/.config/macterm/extensions/branch/palettes/upstream.yaml"
+# yaml-language-server: $schema=https://macterm.thdxg.dev/schemas/palette.schema.json
+name: Upstream
+description: Count the commits ahead of and behind the upstream branch
+requires: [git]
+when:
+  run: git rev-parse --abbrev-ref @{upstream}
+  unavailable: The branch has no upstream branch
+root: counts
+nodes:
+  counts:
+    list: |
+      printf '{"label":"Ahead","count":%s}\n' "$(git rev-list --count @{upstream}..HEAD)"
+      printf '{"label":"Behind","count":%s}\n' "$(git rev-list --count HEAD..@{upstream})"
+    title: .label
+    detail: .count
+    action: { copy: .count }
+```
+
 ### Panel errors
 
 An error in `panels:` is a problem of the extension. Settings → Extensions shows it on the card of the extension. The palettes of the extension still work. An extension in the Macterm repository with one of these errors cannot be installed.
@@ -140,6 +182,8 @@ An error in `panels:` is a problem of the extension. Settings → Extensions sho
 | `extension.yaml: panels[0]: no palette "worktree" in this extension` | No file in `palettes/` has this name. |
 | `extension.yaml: panels[0]: node "all" is not in palette "worktrees"` | The palette has no node with this name. |
 | `extension.yaml: panels[0]: node "worktrees" has no list:` | The node has only written `items:`. A panel needs a listing. |
+| `extension.yaml: panels[0]: node "counts" has no detail: for the number of a stat` | A stats panel needs `detail:` on its node. The `detail:` of a row is the number of its stat. |
+| `extension.yaml: panels[0]: template: must be list or stats` | Macterm knows only these two templates. |
 | `extension.yaml: panels[0]: every: 5s is shorter than 15s` | The interval is too short. |
 | `extension.yaml: panels[0]: every: 1h is not a time such as 60s or 5m` | The interval must be a whole number of seconds (`s`) or minutes (`m`). |
 | `extension.yaml: panels[0]: name: is empty` | The panel has no title. |
