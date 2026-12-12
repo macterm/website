@@ -80,7 +80,7 @@ If the file is missing or has a different size, Macterm shows the default icon. 
 
 A panel names one listing of a palette and an interval. It is for the rows that you want to see without opening the palette.
 
-> This version of Macterm reads and checks `panels:`, but it does not show panels yet.
+Macterm shows each panel as a card on the project screen.
 
 Each entry of `panels:` has these keys:
 
