@@ -60,6 +60,7 @@ The [palette reference](/docs/extension-palettes) tells what each key of this fi
 | `description` | Required. One line on its card that says what the extension is for. |
 | `icon` | The icon of its card and of the row and the pill of each of its palettes. Give the name of an [SF Symbol](https://developer.apple.com/sf-symbols/), or the path of a PNG file in the extension folder, for example `icon.png`. See [Icon files](#icon-files). The default is `puzzlepiece.extension`. |
 | `authors` | The GitHub usernames of the people who maintain it. An extension in the Macterm repository must have them. An extension that you write for yourself does not need them. |
+| `panels` | The listings of its palettes that are also panels. See [Panels](#panels). |
 
 ### Icon files
 
@@ -74,6 +75,77 @@ icon: icon.png
 The file must be a PNG of exactly 128×128 pixels. Macterm draws it as a template image, as it draws an SF Symbol. The alpha channel is the shape, and the color comes from the theme. Thus, use a single shape on a transparent background. Colors in the file are not shown.
 
 If the file is missing or has a different size, Macterm shows the default icon. The card of the extension in Settings → Extensions then shows a warning with the reason. An extension in the Macterm repository with such an icon cannot be installed. When you change the file, Macterm shows the new icon the next time that you open the palette.
+
+## Panels
+
+A panel names one listing of a palette and an interval. It is for the rows that you want to see without opening the palette.
+
+Macterm shows each panel as a card on the project screen.
+
+Each entry of `panels:` has these keys:
+
+| Key | |
+| --- | --- |
+| `name` | Required. The title of the panel. |
+| `palette` | Required. The palette that has the listing: the name of its file in `palettes/`, without `.yaml`. |
+| `node` | The node of the palette that lists the rows. It must have `list:`. The default is the root of the palette. |
+| `every` | How often the command runs again, in seconds (`60s`) or minutes (`5m`). The default is `60s`. The shortest is `15s`. |
+
+A panel runs its node alone. It gets no `export:` of a node above it. If a node uses a variable that a parent node exports, make a node for the panel that works alone.
+
+To give each row short text and a colored dot, add [`detail:` and `state:`](/docs/extension-palettes#detail-and-state) to the listing.
+
+Panels are for local projects. A [remote project](/docs/remote-projects) shows no panels yet.
+
+### A panel example
+
+This adds a **Worktrees** panel to the Git extension of [a first extension](#a-first-extension). Add `panels:` to `extension.yaml`:
+
+```yaml title="~/.config/macterm/extensions/git/extension.yaml"
+# yaml-language-server: $schema=https://macterm.thdxg.dev/schemas/extension.schema.json
+name: Git
+description: Switch to, log or diff the branches of the project, and open its worktrees
+icon: arrow.triangle.branch
+panels:
+  - name: Worktrees
+    palette: worktrees
+    node: worktrees
+    every: 60s
+```
+
+Then put a second palette in `palettes/worktrees.yaml`. Its `worktrees` node lists each worktree of the repository. A row opens the worktree in a new tab, and <kbd>⌥↩</kbd> opens it in a split:
+
+```yaml
+# yaml-language-server: $schema=https://macterm.thdxg.dev/schemas/palette.schema.json
+name: Git Worktrees
+description: Open a worktree of the repository
+requires: [git]
+when: { run: git rev-parse --git-dir, unavailable: Not a git repository }
+root: worktrees
+nodes:
+  worktrees:
+    list: git worktree list --porcelain | sed -n 's/^worktree //p'
+    action: { cwd: . }
+    alt: { cwd: ., in: split }
+```
+
+### Panel errors
+
+An error in `panels:` is a problem of the extension. Settings → Extensions shows it on the card of the extension. The palettes of the extension still work. An extension in the Macterm repository with one of these errors cannot be installed.
+
+| Error | Cause |
+| --- | --- |
+| `extension.yaml: panels[0]: no palette "worktree" in this extension` | No file in `palettes/` has this name. |
+| `extension.yaml: panels[0]: node "all" is not in palette "worktrees"` | The palette has no node with this name. |
+| `extension.yaml: panels[0]: node "worktrees" has no list:` | The node has only written `items:`. A panel needs a listing. |
+| `extension.yaml: panels[0]: every: 5s is shorter than 15s` | The interval is too short. |
+| `extension.yaml: panels[0]: every: 1h is not a time such as 60s or 5m` | The interval must be a whole number of seconds (`s`) or minutes (`m`). |
+| `extension.yaml: panels[0]: name: is empty` | The panel has no title. |
+| `extension.yaml: panels[0]: layout: no such key` | The entry has a key that Macterm does not know. |
+
+`panels[0]` is the first entry, `panels[1]` the second, and so on.
+
+An older version of Macterm does not know `panels:`. It shows `extension.yaml: panels: no such key` for an extension that has panels.
 
 ## Keybinds and Settings
 

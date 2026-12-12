@@ -57,6 +57,8 @@ pods:
 | `rows` | When the output is one JSON object, the path to its array of rows. |
 | `title` | The title of each row. The default is `.`, the whole row. Macterm leaves out a row with an empty title. |
 | `subtitle` | The second line of each row. |
+| `detail` | Short text at the trailing edge of each row. See [Detail and state](#detail-and-state). |
+| `state` | A dot at the trailing edge of each row: `ok`, `warning` or `error`. See [Detail and state](#detail-and-state). |
 | `icon` | An SF Symbol for every row, or a path to one. |
 | `match` | What the search looks in. The default is the title and the subtitle. Add the fields that people search by, for example an app label. |
 | `export` | Variables that each row sets for the screens below it. |
@@ -98,6 +100,31 @@ The output of a listing can be one of these:
 - Plain lines, one row each. This applies when the output does not start with `[` or `{`.
 
 Use the JSON output of a tool when you can. Do not cut up its text. JSON gives you named fields for `title`, `subtitle` and `match`.
+
+### Detail and state
+
+A listing can give each row two more things at its trailing edge:
+
+- **`detail:`** is short text, for example the status of a container. It stays on one line. When the row is too narrow, the title wraps or is cut, and the detail keeps its width.
+- **`state:`** is a small dot: `ok` is green, `warning` is yellow and `error` is red. These are the system colors of macOS. The colors of your terminal theme do not change them.
+
+Each is a path or literal text, as for `subtitle:`. A literal `state:` must be `ok`, `warning` or `error`. Any other literal is an error of the file (`containers: state: must be ok, warning or error, or a path into the row`). When a path gives a value other than `ok`, `warning` or `error`, that row has no dot. The listing does not fail.
+
+Only a listing has them. A node with only written `items:` cannot have `detail:` or `state:`, and a menu item has neither.
+
+This listing shows the status of each running container as the detail. A container that is not running (for example, one that restarts) gets a yellow dot:
+
+```yaml
+containers:
+  list: |
+    docker ps --format json | jq -c '. + {Dot: (if .State == "running" then "ok" else "warning" end)}'
+  title: .Names
+  subtitle: .Image
+  detail: .Status
+  state: .Dot
+  export: { CONTAINER: .ID }
+  action: { run: docker logs -f "$CONTAINER", in: split }
+```
 
 ## Exports
 
