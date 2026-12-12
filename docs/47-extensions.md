@@ -66,7 +66,7 @@ The [palette reference](/docs/extension-palettes) tells what each key of this fi
 
 An extension can bundle its own icon in place of an SF Symbol. Put a PNG file in the extension folder, and give its path in `icon`:
 
-```yaml title="~/.config/macterm/extensions/git/extension.yaml"
+```yaml
 name: Git
 description: Switch to, log or diff the branches of the project
 icon: icon.png
@@ -101,12 +101,12 @@ Panels are for local projects. A [remote project](/docs/remote-projects) shows n
 
 ### A panel example
 
-This adds a **Worktrees** panel to the Git extension of [a first extension](#a-first-extension). Add `panels:` to `extension.yaml`:
+This makes a **Worktrees** extension with a panel. Make the folder `~/.config/macterm/extensions/worktrees/`, and make its `extension.yaml` with `panels:`:
 
-```yaml title="~/.config/macterm/extensions/git/extension.yaml"
+```yaml title="~/.config/macterm/extensions/worktrees/extension.yaml"
 # yaml-language-server: $schema=https://macterm.thdxg.dev/schemas/extension.schema.json
-name: Git
-description: Switch to, log or diff the branches of the project, and open its worktrees
+name: Worktrees
+description: Open the worktrees of the repository
 icon: arrow.triangle.branch
 panels:
   - name: Worktrees
@@ -115,11 +115,11 @@ panels:
     every: 60s
 ```
 
-Then put a second palette in `palettes/worktrees.yaml`. Its `worktrees` node lists each worktree of the repository. A row opens the worktree in a new tab, and <kbd>⌥↩</kbd> opens it in a split:
+Then put its palette in `palettes/worktrees.yaml`. Its `worktrees` node lists each worktree of the repository. A row opens the worktree in a new tab, and <kbd>⌥↩</kbd> opens it in a split:
 
-```yaml
+```yaml title="~/.config/macterm/extensions/worktrees/palettes/worktrees.yaml"
 # yaml-language-server: $schema=https://macterm.thdxg.dev/schemas/palette.schema.json
-name: Git Worktrees
+name: Worktrees
 description: Open a worktree of the repository
 requires: [git]
 when: { run: git rev-parse --git-dir, unavailable: Not a git repository }
