@@ -28,9 +28,14 @@ const DROP_UPSTREAM = [
   "x-github-edge-region",
 ];
 
+// The repository/branch that scripts/publish-appcast.sh in macterm/macterm
+// writes (FEED_REPOSITORY/FEED_BRANCH). check-feed.mjs fails the build when
+// this line disagrees with the publisher, as the Caddyfile's rewrite does.
+const FEED_SOURCE = "macterm/appcast/main";
+
 async function feed(request, url) {
   const upstream = new URL(
-    `https://raw.githubusercontent.com/macterm/macterm/appcast${url.pathname}${url.search}`,
+    `https://raw.githubusercontent.com/${FEED_SOURCE}${url.pathname}${url.search}`,
   );
   const headers = new Headers();
   for (const h of ["if-none-match", "if-modified-since", "range"]) {

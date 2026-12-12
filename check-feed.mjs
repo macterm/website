@@ -58,6 +58,13 @@ expect(
   caddyfile.includes(`rewrite /${feedRepo}/${branch}{uri}`),
   `Caddyfile: the proxy does not rewrite to /${feedRepo}/${branch}{uri}`
 );
+// The Cloudflare Worker (cloudflare/worker.js) serves the site when the cluster
+// is off and proxies the same two paths, so it has to follow the same branch.
+const worker = read(SITE_DIR, "cloudflare/worker.js");
+expect(
+  worker.includes(`const FEED_SOURCE = "${feedRepo}/${branch}";`),
+  `cloudflare/worker.js: FEED_SOURCE is not "${feedRepo}/${branch}"`
+);
 
 if (failures.length) {
   console.error("check-feed: the site and the app disagree about the update feed:");
