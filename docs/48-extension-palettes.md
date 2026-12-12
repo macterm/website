@@ -64,6 +64,7 @@ pods:
 | `export` | Variables that each row sets for the screens below it. |
 | `enter` / `action` | What every row does when you select it: open that node, or run the action. |
 | `alt` | What every row does on <kbd>⌥↩</kbd> or <kbd>⌥</kbd>-click instead. See [Alt actions](#alt-actions). |
+| `query` | `true` to run the command again with the text that you type. See [Search with the typed text](#search-with-the-typed-text). The default is `false`. |
 | `placeholder` | The placeholder of the search field on this screen. Any node can have one. |
 
 Every row has exactly one of `enter:` or `action:`.
@@ -126,9 +127,39 @@ containers:
   action: { run: docker logs -f "$CONTAINER", in: split }
 ```
 
+### Search with the typed text
+
+The search of a screen looks only in the rows that the listing gave. Some commands cannot list every item, for example the issues or pull requests of a large repository. For such a listing, set `query: true`. The command then also runs with the text that you type, so it can search for that text.
+
+- **The text is in `MACTERM_QUERY`.** Macterm removes the spaces at the start and the end. A run for no text gets an empty `MACTERM_QUERY`: the first run, <kbd>⌘R</kbd>, and a [panel](/docs/extensions#panels). Read the variable as `"$MACTERM_QUERY"`, as for an export.
+- **The run starts after a short pause in typing** (0.3 seconds). When you change the text before a run ends, Macterm stops that run, and its rows never show.
+- **The rows stay while the run is not finished.** The search looks in them while you type. The screen shows a spinner only when no row matches or when the run takes more than one second.
+- **The rows of the run join the rows of the first run.** The search looks in all of them. A row that is the same in both runs shows one time.
+- **The rows of the run that the search does not match come last**, in the order of the command. The command can therefore find an item by text that `match:` does not read.
+- **An empty field shows the rows of the first run again**, with no new run.
+- **If the run fails**, the screen shows the error above the rows. <kbd>⌘R</kbd> or other text runs it again.
+
+This listing shows the open pull requests of the repository. For text that you type, it asks GitHub to search for it. GitHub's search also finds a pull request by its number, with or without `#`:
+
+```yaml
+pulls:
+  query: true
+  list: |
+    set --
+    [ -z "$MACTERM_QUERY" ] || set -- --search "$MACTERM_QUERY"
+    gh pr list "$@" --limit 50 --json number,title,author,url --jq '.[] | {number, url, title: "#\(.number) \(.title)", author: .author.login}'
+  title: .title
+  subtitle: .author
+  export: { NUMBER: .number }
+  action: { run: gh pr checkout "$NUMBER", in: split }
+  alt: { title: Open in Browser, open: .url }
+```
+
+When the field is empty, the command has no `--search` option, so `gh` lists the first 50 open pull requests.
+
 ## Exports
 
-`export:` sets environment variables for every command below the row. These are the listing of the next screen, and each action further down. The values pass down through every screen. A lower screen can overwrite a value. A name must be a name that `sh` can read (letters, digits and `_`, and it does not start with a digit). It must not be a name that Macterm sets itself (`MACTERM_PROJECT_DIR`, `MACTERM_PROJECT_NAME`, `MACTERM_EXTENSION_DIR`).
+`export:` sets environment variables for every command below the row. These are the listing of the next screen, and each action further down. The values pass down through every screen. A lower screen can overwrite a value. A name must be a name that `sh` can read (letters, digits and `_`, and it does not start with a digit). It must not be a name that Macterm sets itself (`MACTERM_PROJECT_DIR`, `MACTERM_PROJECT_NAME`, `MACTERM_EXTENSION_DIR`, `MACTERM_QUERY`, `MACTERM_PALETTE_COMMAND`, `MACTERM_PALETTE_REQUIRES`).
 
 Read an exported value as a variable, such as `"$BRANCH"`. **Macterm never pastes a value into the text of a command**. The name of a branch, a pod or a file can have spaces or quotes. These characters cannot break the command. They cannot run as code.
 
@@ -200,6 +231,7 @@ Every command also gets these variables:
 - `MACTERM_PROJECT_DIR`: the directory of the active project. It is not set for a remote project or a pinned tab.
 - `MACTERM_PROJECT_NAME`: the name of the project.
 - `MACTERM_EXTENSION_DIR`: the folder of the extension that has the palette. A command can use it to run a script that is in that folder.
+- `MACTERM_QUERY`: the text that you typed. It is empty on a run for no text. Only a listing with `query: true` gets it. See [Search with the typed text](#search-with-the-typed-text).
 - Every value that is exported above it.
 
 **Text that your shell prints at startup goes into the rows**. A greeting or a notice from your shell config becomes the first row of each listing. Keep the startup of non-interactive shells quiet.
