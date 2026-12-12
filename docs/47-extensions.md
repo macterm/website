@@ -138,36 +138,33 @@ A stats panel shows each row as a number with a label. The `detail:` of the row 
 
 The command gives the number. Macterm does not count the rows. Thus the number must be exact: a count of a list that the command cuts is wrong (`gh pr list` lists 30 pull requests by default).
 
-A small panel shows the first stat, a medium panel shows two, and a large panel shows four. A row with no `detail:` value shows no stat. Click the panel to open the palette at its node.
+A small panel shows the first stat. A medium or a large panel shows the first two, side by side. When the window is narrow and the panels are one under the other, a small panel also shows two. A row with no `detail:` value shows no stat, and a panel with no stat does not show. Click the panel to open the palette at its node.
 
-This makes a **Branch** extension with a stats panel. It shows how many commits the current branch is ahead of and behind its upstream branch:
+This makes a **Notes** extension with a stats panel. It counts the `TODO` and `FIXME` notes in the files of the repository:
 
-```yaml title="~/.config/macterm/extensions/branch/extension.yaml"
+```yaml title="~/.config/macterm/extensions/notes/extension.yaml"
 # yaml-language-server: $schema=https://macterm.thdxg.dev/schemas/extension.schema.json
-name: Branch
-description: Show how far the branch is from its upstream branch
-icon: arrow.up.arrow.down
+name: Notes
+description: Count the TODO and FIXME notes of the repository
+icon: checklist
 panels:
-  - name: Upstream
-    palette: upstream
+  - name: Notes
+    palette: notes
     template: stats
-    size: medium
 ```
 
-```yaml title="~/.config/macterm/extensions/branch/palettes/upstream.yaml"
+```yaml title="~/.config/macterm/extensions/notes/palettes/notes.yaml"
 # yaml-language-server: $schema=https://macterm.thdxg.dev/schemas/palette.schema.json
-name: Upstream
-description: Count the commits ahead of and behind the upstream branch
+name: Notes
+description: Count the TODO and FIXME notes of the repository
 requires: [git]
-when:
-  run: git rev-parse --abbrev-ref @{upstream}
-  unavailable: The branch has no upstream branch
+when: { run: git rev-parse --git-dir, unavailable: Not a git repository }
 root: counts
 nodes:
   counts:
     list: |
-      printf '{"label":"Ahead","count":%s}\n' "$(git rev-list --count @{upstream}..HEAD)"
-      printf '{"label":"Behind","count":%s}\n' "$(git rev-list --count HEAD..@{upstream})"
+      printf '{"label":"TODO","count":%s}\n' "$(git grep -I -o -w TODO | wc -l | tr -d ' ')"
+      printf '{"label":"FIXME","count":%s}\n' "$(git grep -I -o -w FIXME | wc -l | tr -d ' ')"
     title: .label
     detail: .count
     action: { copy: .count }
