@@ -129,12 +129,12 @@ containers:
 
 ### Icons
 
-An `icon` of a node or an item, and the `icon` of a listing, is one of these:
+The `icon` of a node, an item or a listing is one of these:
 
 - The name of an [SF Symbol](https://developer.apple.com/sf-symbols/), for example `arrow.down.circle`.
-- The path of a PNG file in the extension folder, for example `icons/repo.png`. A value that ends in `.png` is a file. The rule is the same as for the icon file of the extension (see [Icon files](/docs/extensions#icon-files)): a PNG of exactly 128×128 pixels, with the shape in the alpha channel. Macterm draws it in the color of the row text, as it draws an SF Symbol. Colors in the file are not shown.
+- The path of a PNG file in the extension folder, for example `icons/repo.png`. A value that ends in `.png` is a file. The rule is the same as for the icon file of the extension (see [Icon files](/docs/extensions#icon-files)). The file must be a PNG of exactly 128×128 pixels, with the shape in the alpha channel. Macterm draws it in the color of the row text, as it draws an SF Symbol. Colors in the file are not shown.
 
-In a listing, the `icon` can be a path into the row. Then each row can show a different icon. Thus, the icon can show the state of a row. In this listing, the command gives each pull request the path of the file for its state:
+In a listing, the `icon` can be a path into the row. Then each row can show a different icon, for example one for the state of the row. In this listing, the command gives each pull request the path of the file for its state:
 
 ```yaml
 pulls:
@@ -150,7 +150,7 @@ pulls:
 
 The extension folder then has `icons/pr-open.png`, `icons/pr-draft.png`, `icons/pr-merged.png` and `icons/pr-closed.png`.
 
-A row whose icon file is missing, or is not a PNG of 128×128 pixels, shows no icon. Macterm does not show a different icon in its place.
+A row whose icon file is missing, or is not a PNG of 128×128 pixels, shows no icon. Macterm does not show a different icon in its place. When such a row opens a screen, the pill of that screen also has no icon.
 
 ### Search with the typed text
 
@@ -291,7 +291,7 @@ Macterm does not check the rows of a listing one by one. Put `when:` on the item
 - **While a listing runs**, the screen shows a spinner. If a listing takes more than 30 seconds, Macterm stops it, and it stops everything that the listing started. If you leave the screen, Macterm also stops the listing.
 - **If a listing fails**, the screen says why. It shows the error output of the command. A listing fails in three cases. The command is not found. The command exits with a non-zero code. The output has the wrong shape. If a program that the palette `requires` is missing, the screen names that program. For example: *This palette needs kubectl, which is not on your PATH.* To run the listing again, select **Retry** or press <kbd>⌘R</kbd>.
 - **A file that Macterm cannot read** keeps its row, with a warning glyph before the chevron. When you enter the row, it shows the error and names the node and the key, for example `pods: enter: no node named pod`. A key that Macterm does not know is also an error (`pods: mathc: no such key`). A misspelling therefore cannot do nothing in silence. Fix the file and press <kbd>⌘R</kbd>. Settings → Extensions shows the same warning on the card of the extension.
-- **An icon that Macterm cannot show** does not stop the palette. This is a name that is not an SF Symbol on your Mac, or an icon file that is missing, outside the extension folder, or not a PNG of 128×128 pixels. The palette works, but the icon is empty. Settings → Extensions shows the problem on the card of the extension, for example `palettes/pods.yaml: root item 1 (Pods): icon: shippingbx is not an SF Symbol on this Mac` or `palettes/pulls.yaml: root: icon: no file icons/repo.png`. A symbol that a newer macOS added is also missing on an older Mac. Macterm cannot check a path into the row before the listing runs, so a bad file in a row gives no problem.
+- **An icon that Macterm cannot show** does not stop the palette. This is a name that is not an SF Symbol on your Mac, or an icon file that is missing, outside the extension folder, or not a PNG of 128×128 pixels. The palette works, but the icon is empty. Settings → Extensions shows the problem on the card of the extension, for example `palettes/pods.yaml: root item 1 (Pods): icon: shippingbx is not an SF Symbol on this Mac` or `palettes/pulls.yaml: root: icon: no file icons/repo.png`. A symbol that a newer macOS added is also missing on an older Mac. Macterm does not check a path into the row. A bad file in a row gives no problem, and the row shows no icon.
 
 To check every file from a terminal, run:
 
