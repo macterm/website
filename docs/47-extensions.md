@@ -84,7 +84,7 @@ A panel names one listing of a palette and an interval. It is for the rows that 
 
 Macterm shows each panel as a card on the project screen.
 
-A click on a row of a panel does what the row does in the palette. When the row opens a screen, the palette shows it under the palette and the list of the panel, so that you can go back to them. A click on the title of a panel opens its palette at the root, where you can search all of the palette.
+A click on a row of a panel does what the row does in the palette. When the row opens a screen, Back goes to the list of the panel, then to the first screen of the palette. A click on the title of a panel opens its palette at the root, where you can search all of the palette.
 
 Each entry of `panels:` has these keys:
 
