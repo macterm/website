@@ -82,9 +82,9 @@ If the file is missing or has a different size, Macterm shows the default icon. 
 
 A panel names one listing of a palette and an interval. It is for the rows that you want to see without opening the palette.
 
-A click on a row of a panel does what the row does in the palette. A click on the title of a panel opens its palette at the root, where you can search all of the palette.
-
 Macterm shows each panel as a card on the project screen.
+
+A click on a row of a panel does what the row does in the palette. A click on the title of a panel opens its palette at the root, where you can search all of the palette.
 
 Each entry of `panels:` has these keys:
 
