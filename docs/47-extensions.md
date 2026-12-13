@@ -82,6 +82,8 @@ If the file is missing or has a different size, Macterm shows the default icon. 
 
 A panel names one listing of a palette and an interval. It is for the rows that you want to see without opening the palette.
 
+A click on a row of a panel does what the row does in the palette. A click on the title of a panel opens its palette at the root, where you can search all of the palette.
+
 Macterm shows each panel as a card on the project screen.
 
 Each entry of `panels:` has these keys:
@@ -138,7 +140,7 @@ A stats panel shows each row as a number with a label. The `detail:` of the row 
 
 The command gives the number. Macterm does not count the rows. Thus the number must be exact: a count of a list that the command cuts is wrong (`gh pr list` lists 30 pull requests by default).
 
-A small panel shows the first stat. A medium or a large panel shows the first two, side by side. When the window is narrow and the panels are one under the other, a small panel also shows two. A row with no `detail:` value shows no stat, and a panel with no stat does not show. Click the panel to open the palette at its node.
+A small panel shows the first stat. A medium or a large panel shows the first two, side by side. When the window is narrow and the panels are one under the other, a small panel also shows two. A row with no `detail:` value shows no stat, and a panel with no stat does not show. Click the stats to open the palette at the node of the panel.
 
 This makes a **Notes** extension with a stats panel. It counts the `TODO` and `FIXME` notes in the files of the repository:
 
