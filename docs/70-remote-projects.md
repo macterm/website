@@ -127,9 +127,9 @@ tabs:
 
 ### Background SSH connections
 
-The setting **Background SSH connections** is gone. Macterm 2 does not need it, because it makes no separate SSH connection in the background. The panes, the tab names, the close warnings and the Git state of Project Insights all use the one connection to the host, and none of the background reads logs in.
+The setting **Background SSH connections** is gone. Macterm 2 makes no separate SSH connection in the background. The panes, the tab names, the close warnings and the Git state of Project Insights all use the one connection to the host. A background read never logs in.
 
-If your SSH key asks for Touch ID or another action at each login, expect one request for each login to a host, not one for each pane. After a connection drops, Macterm can log in again by itself, and an SSH agent can then ask you. To log in again only when you press a key in a pane, turn off **Settings → General → Remote Projects → Reconnect panes after a dropped connection**.
+If your SSH key asks for Touch ID at each login, one login is enough for all panes of a host. After a connection drops, Macterm tries to log in again by itself. If a try fails, it tries again, at most about once a minute after the first tries. Each try is a new login, so your SSH agent can ask you each time. To log in again only when you press a key in a pane, turn off **Settings → General → Remote Projects → Reconnect panes after a dropped connection**.
 
 ### Old sessions
 

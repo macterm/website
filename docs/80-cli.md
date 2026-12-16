@@ -301,10 +301,10 @@ echo '{"run":"btop","direction":"down"}' | macterm api call pane.new --args -
 | `palette.list` | `palette.list` |
 | `tutor.render` | `tutor.render` |
 
-For the other commands (`project.list`, `project.rename`, `project.remove`, `tab.list`, `tab.move`, `tab.rename`, `tab.close`, `pane.list`, `pane.close`, `pane.zoom` and `pane.resize-split`), use the CLI verb with the same name, for example `macterm pane list --json`. The server has methods with some of these names, but they take ids, and those that close a tab or a pane do not check for a running program. `pane.mirror` and its verb are gone.
+For the other commands (`project.list`, `project.rename`, `project.remove`, `tab.list`, `tab.move`, `tab.rename`, `tab.close`, `pane.list`, `pane.close`, `pane.zoom` and `pane.resize-split`), use the CLI verb with the same name, for example `macterm pane list --json`. The server has methods with some of these names, but they take ids. Its `project.remove`, `tab.close` and `pane.close` do not check for a running program. `pane.mirror` and its verb are gone.
 
 The arguments and the results are not those of Macterm 1, also where the name is the same. `macterm api describe <method>` shows them. These are the main differences:
 
-- `window.select` takes the id of a project and of a tab, and `pane.reveal` takes the id of a pane. `project list`, `tab list` and `pane list` give the ids with `--json`.
-- The `session.*` methods take the name of a session as `id`. `pane list` shows the session of each pane.
-- `tab.new`, `pane.new` and `grid` take a name, an index or a UUID, as before. `grid` takes `rows` and `columns`.
+- `window.select` takes the id of a project, and also the id of a tab to select one. `pane.reveal` takes the id of a pane. `project list`, `tab list` and `pane list` give the ids with `--json`.
+- The `session.*` methods take the name of a session as `id`. `pane list` shows the session of each pane. The command of `session.send` is `text`, and the key of `session.key` is `chord`.
+- `tab.new`, `pane.new` and `grid` find a project by its name, index or UUID, as before. `pane.new` and `grid` also take a tab, a pane or a session. `grid` takes `rows` and `columns`.
