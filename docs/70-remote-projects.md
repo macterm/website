@@ -32,7 +32,7 @@ Host devbox
 
 ## Creating one
 
-Choose **New Remote Project** in the command palette (<kbd>⌘P</kbd>), or right-click an empty area of the sidebar and select **New Project → Remote Machine…**. The palette opens on two steps:
+Open **New Project** (<kbd>⌘O</kbd>) and choose **New Remote Project**, or right-click an empty area of the sidebar and select **New Project → Remote Machine…**. The palette opens on two steps:
 
 1. **Host.** The palette lists each `Host` of your `~/.ssh/config`, with its `HostName` and `User`. Macterm follows `Include` lines. It does not list a pattern with a wildcard (`Host *`), and it does not read `Match` blocks. To use a host that is not in the list, type `user@host` (or `user@host:folder`) and select its row. It is the first row when no host of the list matches.
 2. **Folder.** Type the folder on the host. It starts with `~` or `/`, for example `~/dev/api` or `/srv/app`. The field starts on `~`. When the connection to the host is up, the rows are the folders on the host, the same as for a local path. Press <kbd>Return</kbd> or click a row to add that folder as a project. Press <kbd>Tab</kbd> to go into the selected folder.
