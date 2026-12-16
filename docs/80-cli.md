@@ -209,7 +209,6 @@ Macterm exports these variables into every shell that it starts:
 | Variable | Meaning |
 | --- | --- |
 | `MACTERM_RUNTIME_DIR` | The folder of the session server and its socket. The CLI uses it to find the server. |
-| `MACTERM_SOCKET` | The path of `control.sock`, the frozen v1 socket of the app. The CLI uses it only for `macterm askpass`. See [The v1 socket](#the-v1-socket). |
 | `MACTERM_SESSION` | The own session name of the pane, for self-targeting. |
 | `PATH` | Macterm adds the `Resources/bin` of the bundle at the start. |
 
@@ -269,26 +268,43 @@ The arguments and the result use the keys of the protocol (snake_case).
 
 > The socket of the server has mode `0600` in a directory with mode `0700`. The CLI refuses a socket that another user owns. Only the same user can use it. There is no token authentication.
 
-## The v1 socket
+## Scripts from Macterm 1
 
-The app also keeps `~/Library/Application Support/Macterm/control.sock`, the socket of Macterm v1. It is frozen: it gets no new commands. The CLI uses it only for `macterm askpass`. Scripts that speak the v1 protocol also use it. For a new script, use the CLI or `macterm api call`.
+Macterm 1 had a socket of its own, `~/Library/Application Support/Macterm/control.sock`, and set `MACTERM_SOCKET` to its path in every pane. Both are gone. The `macterm` verbs do not use them, and accept the same names, indexes and UUIDs as before.
 
-Use one request for each connection. Write one JSON line that ends with a newline. Close the write end of your connection. Read one line back.
-
-```json title="request"
-{"v":1,"id":"<any-string>","command":"pane.split","args":{"direction":"down","run":"btop"}}
-```
-
-`v` is the **minimum protocol version that the request needs**. It is not the version of the client. Ordinary commands use `1`. `"focus":false` needs `"v":2`. The app rejects a request version that it does not support before it does the command.
-
-```json title="response"
-{"v":3,"id":"<echoed>","ok":true,"data":{"panes":[{"id":"…","session":"macterm-api-1a2b3c4d5e6f","index":2}]}}
-```
-
-A failure looks like `{"ok":false,"error":{"code":"…","message":"…","action":"…"}}`. The codes are `starting`, `unknown_command`, `bad_request`, `not_found`, `ambiguous`, `busy`, `no_surface`, `read_only`, `unsupported_version`, `denied`, `cancelled` and `internal`. Both sides ignore unknown fields.
+A script that sent JSON to the socket (for example, with `nc -U`) must use the CLI. Where you can, use the verb. To send JSON, use `macterm api call` with the method from the table:
 
 ```sh
-echo '{"v":1,"id":"x","command":"status"}' | nc -U ~/Library/Application\ Support/Macterm/control.sock
+macterm api describe session.send
+macterm api call session.send --args '{"id":"macterm-api-1a2b3c4d5e6f","text":"npm test"}'
+echo '{"run":"btop","direction":"down"}' | macterm api call pane.new --args -
 ```
 
-`control.sock` has mode `0600` in a directory with mode `0700`.
+| Macterm 1 command | `macterm api call` method |
+| --- | --- |
+| `status` | `app.info` |
+| `project.create` | `project.new` |
+| `project.select` | `window.select` |
+| `tab.new` | `tab.new` |
+| `tab.select` | `window.select`, with `tab` |
+| `window.list`, `window.new`, `window.focus`, `window.close` | The same names |
+| `pane.split` | `pane.new` |
+| `pane.focus` | `pane.reveal` |
+| `pane.run` | `session.send` |
+| `pane.key` | `session.key` |
+| `pane.dump` | `session.history` |
+| `pane.inspect` | `session.inspect` |
+| `grid` | `grid` |
+| `session.list`, `session.info`, `session.kill` | The same names |
+| `layout.apply`, `layout.save` | The same names |
+| `widget.list`, `widget.new`, `widget.set`, `widget.edit`, `widget.done`, `widget.remove` | The same names |
+| `palette.list` | `palette.list` |
+| `tutor.render` | `tutor.render` |
+
+For the other commands (`project.list`, `project.rename`, `project.remove`, `tab.list`, `tab.move`, `tab.rename`, `tab.close`, `pane.list`, `pane.close`, `pane.zoom` and `pane.resize-split`), use the CLI verb with the same name, for example `macterm pane list --json`. The server has methods with some of these names, but they take ids, and those that close a tab or a pane do not check for a running program. `pane.mirror` and its verb are gone.
+
+The arguments and the results are not those of Macterm 1, also where the name is the same. `macterm api describe <method>` shows them. These are the main differences:
+
+- `window.select` takes the id of a project and of a tab, and `pane.reveal` takes the id of a pane. `project list`, `tab list` and `pane list` give the ids with `--json`.
+- The `session.*` methods take the name of a session as `id`. `pane list` shows the session of each pane.
+- `tab.new`, `pane.new` and `grid` take a name, an index or a UUID, as before. `grid` takes `rows` and `columns`.

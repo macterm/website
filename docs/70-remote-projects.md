@@ -123,7 +123,15 @@ tabs:
 | `macterm: cannot cd to …` | The directory does not exist on the host. The session starts in your home directory. |
 | An agent shows its logo, but never an orange badge or a message in its pill | The session of the tab started before Macterm began to tell the host that it runs in Ghostty. Agents need this before they report progress. Open a new tab or pane for the agent. |
 
-## Sessions from Macterm 1
+## Changes from Macterm 1
+
+### Background SSH connections
+
+The setting **Background SSH connections** is gone. Macterm 2 does not need it, because it makes no separate SSH connection in the background. The panes, the tab names, the close warnings and the Git state of Project Insights all use the one connection to the host, and none of the background reads logs in.
+
+If your SSH key asks for Touch ID or another action at each login, expect one request for each login to a host, not one for each pane. After a connection drops, Macterm can log in again by itself, and an SSH agent can then ask you. To log in again only when you press a key in a pane, turn off **Settings → General → Remote Projects → Reconnect panes after a dropped connection**.
+
+### Old sessions
 
 Macterm 1 ran a zmx session on the host for each pane. Macterm 2 does not use them: at the first start, each remote pane starts a new session in the project directory. The old sessions keep running on the host. To see and end them, run `zmx ls` and `zmx kill` on the host.
 
