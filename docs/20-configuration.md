@@ -77,7 +77,7 @@ Macterm draws the window chrome itself. It ignores or forces these keys:
 
 ## Clipboard
 
-These Ghostty keys decide when Macterm asks you about the clipboard. The dialog shows the text.
+These Ghostty keys decide when Macterm asks you about the clipboard. The dialog shows the whole text.
 
 | Key | Effect |
 | --- | --- |
@@ -98,7 +98,7 @@ These Ghostty keys control the notifications of local and remote panes. Macterm 
 | `notify-on-command-finish-action` | `notify` shows a notification. `bell` makes the sound of `bell-features`. Put `no-` before a name to turn it off. Ghostty has `bell` on by default, so write `no-bell,notify` (the Macterm default) to get only the notification. |
 | `notify-on-command-finish-after` | The shortest run time that counts. The default is `5s`. |
 
-A program never shows a notification while you look at its pane. For finished commands, the shell must have [shell integration](https://ghostty.org/docs/features/shell-integration).
+Macterm does not show the notification of a program (OSC 9 and OSC 777) while its pane is focused. For finished commands, the shell must have [shell integration](https://ghostty.org/docs/features/shell-integration).
 
 ## Macterm settings
 
