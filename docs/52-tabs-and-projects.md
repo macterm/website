@@ -100,10 +100,10 @@ Macterm can close a scratch tab that you do not use. This is off by default. To 
 
 - A tab is in use while a window shows it or while a program runs in it. The time starts when you go to another tab, or when the program ends.
 - These actions on a tab that does not show start its time again: a new name, a split, a drag to a new place, and text or a key from the CLI.
-- A tab with a running program stays open, and Macterm does not ask about it. A background job of an idle shell (`make &`) is not a running program here.
+- A tab with a running program stays open, and Macterm does not ask about it. A background job of an idle shell (`make &`) is not a running program here, so it ends with the tab.
 - The time continues while the Mac sleeps and while Macterm does not run. At the next start, Macterm closes the tabs whose time passed.
 - When you turn the setting on, the time of each tab starts at that moment. When you change to a shorter time, a tab that was unused for that time closes at once.
-- If Macterm cannot tell what runs in a pane, the tab stays open. This is so for a remote pane with no connection, and for a remote host without the Macterm server.
+- If Macterm cannot tell what runs in a pane, the tab stays open. This is so for a remote pane with no connection, and for a remote host without the Macterm server. After a start of Macterm, a remote pane connects when you show Scratch Tabs.
 
 A tab that closes in this way does not come back. Its sessions end. Only scratch tabs close: move a tab into a project or pin it to keep it.
 
