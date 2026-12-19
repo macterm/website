@@ -43,13 +43,13 @@ The grammar is `macterm <noun> <verb> [options]`. A noun with no verb means `lis
 | `project select <project> [--window W]` | Makes a project active and shows its project screen, as a click on its sidebar row does. `pinned` selects the pinned tabs. A project inside another project has a path of names: `macterm project select "Work>api"`. `Work > api` is the same path. Put a path in quotes, because a shell reads `>` as a redirect. Every project option (`--project`, `--parent`, `--to-project`, `--to`) takes a path too. |
 | `project move <project> [--to P] [--slot N]` | Moves a project, with the projects inside it. `--to P` moves it into the project P, at the end. `--to root` moves it to the top level. `--slot N` puts it at position N among the projects of its parent, counted from 1. With `--to`, N is a position in P. Give `--to`, `--slot`, or both. P must be a project of the sidebar tree, and cannot be the project or a project inside it. For a project with the name `root`, give its UUID or index. |
 | `project rename <project> <name>` | Renames a project. The name follows the [rules of a project name](/docs/tabs-and-projects#project-names). |
-| `project remove <project> [--force]` | Removes a project and every project inside it, and kills their sessions. Returns `busy` when a pane runs a program, unless you use `--force`. It does not touch your files. |
+| `project remove <project> [--force]` | Removes a project and every project inside it, and kills their sessions. Can return [`busy`](#when-a-close-answers-busy) when a pane runs a program. It does not touch your files. |
 | `tab list [--project P]` | Lists the tabs of a project (default: the active project). |
 | `tab new [--project P] [--run CMD] [--no-focus]` | Makes a new tab. The tab becomes active unless you use `--no-focus`. `--run` types CMD into the new shell. |
 | `tab select <tab> [--window W]` | Makes a tab active (`tab:3`, an index, a UUID, or an exact title). |
 | `tab move <tab> [slot] [--to-project P]` | Changes the order of a tab, moves it to another project, or both. `slot` is the **final** position, counted from 1. With `--to-project`, the tab goes to the end of the tabs of P, and `slot` is a position in P. P must be a project of the sidebar tree. Give `slot`, `--to-project`, or both. |
 | `tab rename <tab> [title] [--reset]` | Renames a tab, or restores the automatic title. |
-| `tab close <tab> [--force]` | Closes a tab and kills its sessions. Returns `busy` when a pane runs a program, unless you use `--force`. If you close a pinned tab, its row and saved layout stay. |
+| `tab close <tab> [--force]` | Closes a tab and kills its sessions. Can return [`busy`](#when-a-close-answers-busy) when a pane runs a program. If you close a pinned tab, its row and saved layout stay. |
 | `tab remove <tab> [--force]` | The same as `tab close`. |
 | `window list` | Lists the open windows in the order of their creation (`window:1`). |
 | `window new` | Opens another window on the current project. |
@@ -60,7 +60,7 @@ The grammar is `macterm <noun> <verb> [options]`. A noun with no verb means `lis
 | `widget set <widget> --size S` | Changes the size of a widget. It snaps to the grid. |
 | `widget edit <widget>` | Unlocks a widget for typing, moving and resizing. Returns `busy` while you edit another widget. |
 | `widget done` | Locks the widget that you edit. |
-| `widget remove <widget> [--force]` | Removes a widget and ends its shell. Returns `busy` when a program runs in it, unless you use `--force`. |
+| `widget remove <widget> [--force]` | Removes a widget and ends its shell. Can return [`busy`](#when-a-close-answers-busy) when a program runs in it. |
 | `palette list` | Lists the palettes of the installed [extensions](/docs/extensions), in `~/.config/macterm/extensions`. It reads them again each time. It shows the id (`<extension>/<file>`), the keybind, and the name of the palette or the error that stopped Macterm from reading the file. Each problem of a palette that reads, such as an icon that is not an SF Symbol or an icon file that is missing, is a line of its own under the palette. |
 | `pane list [--project P] [--tab T]` | Lists panes with refs, session names, cwd, foreground process and execution state. |
 | `pane inspect [target]` | Shows a snapshot of the terminal state of a pane. |
@@ -68,7 +68,7 @@ The grammar is `macterm <noun> <verb> [options]`. A noun with no verb means `lis
 | `pane split [--direction right\|left\|down\|up\|auto] [--run CMD] [--no-focus] [target]` | Splits a pane. The new pane gets the cwd of the pane. `auto` selects the longer axis. `--no-focus` keeps the current focus and zoom. |
 | `pane focus <target>` | Focuses a pane. It selects the tab, brings the window forward and restores keyboard focus. |
 | `pane focus --direction left\|down\|up\|right [target]` | Focuses the nearest pane in that direction. At the outermost edge, it does nothing and gives no error. |
-| `pane close (--pane P \| --session S) [--force]` | Closes a pane. It always needs an explicit target. |
+| `pane close (--pane P \| --session S) [--force]` | Closes a pane. It always needs an explicit target. Can return [`busy`](#when-a-close-answers-busy) when a program runs in it. |
 | `pane run [--no-submit] [target] -- <command…>` | Types a command and a newline into a live pane. `--no-submit` leaves the text at the shell prompt. See [Typing into a pane](#typing-into-a-pane). |
 | `pane key <chord> [target]` | Sends one key press (`a`, `ctrl+c`, `escape`, `up`). |
 | `pane zoom [target]` | Turns zoom on or off for a pane. |
@@ -98,6 +98,16 @@ A tab and a project have the same verbs where they do the same thing, as in [the
 | Make one | `tab new` | `project create <path>`, or `project create <path> --parent <project>` inside a project |
 
 A project option accepts a name, a path of names, a UUID or an index. A path of names starts at the top level and has `>` between the names, for example `"Work > api"` or `"Work>api"`. Put the path in quotes, because the shell reads `>` as a redirect. If two projects have the same name, for example two nested projects, use the path or the UUID.
+
+### When a close answers `busy`
+
+A close and a remove kill the programs that run in the panes. While Macterm runs, [`confirm-close-surface`](/docs/configuration#keys-with-no-settings-equivalent) in your Ghostty config decides if the CLI refuses:
+
+- `false` (the Macterm default): the command closes the pane at once.
+- `true`: the command returns `busy` when a program runs there.
+- `always`: the command always returns `busy`.
+
+If the app does not run, the command returns `busy` when a program runs there. `--force` closes the pane in all cases. `needs confirm quit` in `pane inspect` shows if a close of the pane returns `busy`. `layout apply` does not use this key: without `--force`, it never closes a pane.
 
 ## Starting a background terminal
 

@@ -10,7 +10,7 @@ description: Terminal sessions keep running when you quit Macterm, because each 
 
 The shell of each pane runs in a bundled `zmx` session. When you quit Macterm, it disconnects the panes and asks no confirmation. When you start Macterm again, it connects every pane to its session. Each pane keeps its scrollback and its running programs.
 
-When you **close** a pane, a tab or a project, its shell ends. If a program is running, Macterm asks you first.
+When you **close** a pane, a tab or a project, its shell ends, and so does a program that runs in it. Macterm does not ask you first. To get a question when a program is running, set [`confirm-close-surface = true`](/docs/configuration#keys-with-no-settings-equivalent) in your Ghostty config.
 
 To list the live sessions, run this command in any pane:
 

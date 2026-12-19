@@ -41,8 +41,13 @@ Macterm has its own defaults for a few keys. Macterm loads them before your conf
 | `tab-inherit-working-directory` | `false`. New tabs start at the project root. |
 | `macos-secure-input-indication` | `false`. The password bubble marks a password prompt instead. |
 | `background-opacity-cells` | `true`. The backgrounds that a program paints follow the window opacity. |
+| `notify-on-command-finish` | `unfocused`. A finished command shows a notification when its pane is not focused. See [Notifications](#notifications). |
+| `notify-on-command-finish-action` | `no-bell,notify`. A finished command rings no bell. |
+| `scrollback-limit-bytes` | `unlimited`. A pane keeps all its output, so its memory grows with the output. Set a number of bytes to limit it. When you start Macterm again, a pane has the last 10,000 lines. |
+| `clipboard-paste-protection` | `false`. Macterm pastes text with no question. See [Clipboard](#clipboard). |
+| `confirm-close-surface` | `false`. Macterm closes a pane with no question, also when a program runs in it. |
 
-The full list is `defaults` in [`MactermConfig.swift`](https://github.com/macterm/macterm/blob/main/Macterm/Config/MactermConfig.swift).
+The file also lists `desktop-notifications = true`, which is the Ghostty default. The full list is `defaults` in [`MactermConfig.swift`](https://github.com/macterm/macterm/blob/main/Macterm/Config/MactermConfig.swift).
 
 ## Keys Macterm overrides
 
@@ -66,9 +71,34 @@ Macterm draws the window chrome itself. It ignores or forces these keys:
 | `tab-inherit-working-directory` | `false` (the Macterm default) starts new tabs at the project root. `true` uses the directory of the focused pane. |
 | `split-inherit-working-directory` | The same, for splits. |
 | `focus-follows-mouse` | `true` focuses the pane under the pointer in the active window, as a click on the pane does. It never takes focus from the command palette, the search bar or a rename field. |
-| `confirm-close-surface` | `true` (default) asks before a close or a quit ends a running program. `false` never asks. `always` asks at every close. It applies to local and remote panes, and to the `busy` error of the CLI. Set `confirm-close-surface = false` to turn the warning off. |
+| `confirm-close-surface` | `false` (the Macterm default) never asks. `true` asks before a close ends a running program. `always` asks at every close. It applies to local and remote panes, and to the `busy` error of the CLI. Set `confirm-close-surface = true` to turn the warning on. |
 | `macos-shortcuts` | Controls access to [Shortcuts](/docs/shortcuts): `ask` (default), `allow` or `deny`. |
 | `macos-hidden = always` | Runs Macterm with no Dock icon, no menu bar, and no <kbd>⌘</kbd><kbd>⇥</kbd> entry. See below. |
+
+## Clipboard
+
+These Ghostty keys decide when Macterm asks you about the clipboard. The dialog shows the whole text.
+
+| Key | Effect |
+| --- | --- |
+| `clipboard-paste-protection` | `false` (the Macterm default) pastes text with no question. `true` asks before a paste that can run a command, for example a text with more than one line in a program that has no bracketed paste. |
+| `clipboard-read` | `ask` (default) asks when a program in a pane wants to read your clipboard (OSC 52 and the kitty clipboard protocol), also on a remote host. `allow` never asks. `deny` refuses each read. |
+| `clipboard-write` | `allow` (default) lets a program replace your clipboard. `ask` asks first. `deny` refuses each write. |
+
+While a dialog is open, Macterm refuses each other clipboard request.
+
+## Notifications
+
+These Ghostty keys control the notifications of local and remote panes. Macterm applies a change when you reload the config.
+
+| Key | Effect |
+| --- | --- |
+| `desktop-notifications` | `true` (default) lets a program in a pane show a notification (OSC 9 and OSC 777). |
+| `notify-on-command-finish` | `unfocused` (the Macterm default) tells you when a command finishes in a pane that is not focused. `always` includes the focused pane. `never` tells you nothing. |
+| `notify-on-command-finish-action` | `notify` shows a notification. `bell` makes the sound of `bell-features`. Put `no-` before a name to turn it off. Ghostty has `bell` on by default, so write `no-bell,notify` (the Macterm default) to get only the notification. |
+| `notify-on-command-finish-after` | The shortest run time that counts. The default is `5s`. |
+
+Macterm does not show the notification of a program (OSC 9 and OSC 777) while its pane is focused. For finished commands, the shell must have [shell integration](https://ghostty.org/docs/features/shell-integration).
 
 ## Macterm settings
 
