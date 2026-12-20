@@ -30,7 +30,7 @@ Open **Shortcuts**, create a shortcut, and search the action list for `Macterm`.
 | --- | --- |
 | **New Tab** | Opens a tab in a project that you select. It returns the tab for a later step. The optional **Command** runs in the new shell. |
 | **Focus Tab** | Selects a tab and brings its window forward. |
-| **Close Tab** | Closes a tab and ends its sessions. If a pane has a running program, the action fails with an error. It never shows a dialog. |
+| **Close Tab** | Closes a tab and ends its sessions. If a pane has a running program and `confirm-close-surface = true` is in your Ghostty config, the action fails with an error. It never shows a dialog. |
 
 The command of **New Tab** goes through your login shell, like the `run:` of a layout. Write it so that your shell can parse it.
 
