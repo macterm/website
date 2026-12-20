@@ -60,7 +60,7 @@ Macterm draws the window chrome itself. It ignores or forces these keys:
 | titlebar, window-decoration, split-divider and quick-terminal keys | Settings |
 | `bell-features = title`, `border` | Not implemented |
 | `macos-non-native-fullscreen` | Not implemented. Full screen is always native. |
-| `macos-icon`, `macos-custom-icon` | Not implemented. The Dock shows the [adaptive icon](/docs/finder-and-dock#adaptive-icon) or the usual icon. |
+| `macos-icon`, `macos-custom-icon` | Not implemented. The Dock shows the icon of its [color theme](/docs/finder-and-dock#app-icon). |
 
 `background-opacity-cells` works as in Ghostty (Macterm sets it to `true` by default). All other keys work as the upstream docs describe them. This includes `bell-features = system`, `audio` and `attention` (`attention` puts a badge on the Dock icon with the number of tabs that wait for you), `mouse-scroll-multiplier` and `custom-shader`.
 

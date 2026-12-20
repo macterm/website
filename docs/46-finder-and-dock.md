@@ -3,12 +3,12 @@ slug: finder-and-dock
 title: Finder and the Dock
 nav: Finder and the Dock
 group: Everyday use
-description: Open a folder as a Macterm project from Finder, the Dock or the command line. Use the Dock menu of Macterm, and the Dock icon that takes the colors of your theme.
+description: Open a folder as a Macterm project from Finder, the Dock or the command line. Use the Dock menu of Macterm, and the color theme of its Dock icon.
 -->
 
 # Finder and the Dock
 
-Macterm opens folders from many places. Its Dock icon has its own menu, and it takes the colors of your terminal theme.
+Macterm opens folders from many places. Its Dock icon has its own menu and a color theme.
 
 ## Open a folder as a project
 
@@ -26,9 +26,22 @@ A file that you open with **Open With**, drop on the Dock icon, or pass to `open
 
 Right-click the Macterm Dock icon to see **New Window**, **New Tab**, **New Project…** and **Toggle Quick Terminal**. **New Tab** and **New Project…** first bring a terminal window forward. This includes a window that you closed. **New Project…** opens the New Project screen of the [command palette](/docs/command-palette).
 
-## Adaptive icon
+## App icon
 
-On macOS 26 and later, the Dock icon shows the colors of your terminal theme. The icon keeps its Liquid Glass. The app switcher (<kbd>⌘</kbd><kbd>⇥</kbd>) shows the same icon. When you change the theme and reload the config, or when macOS changes between light and dark, the icon changes too.
+The Dock icon has a color theme. The app switcher (<kbd>⌘</kbd><kbd>⇥</kbd>) shows the same icon. To select a theme, go to **Settings → Appearance → App Icon → Color theme**, and click its picture:
+
+- **Original**: the usual icon of Macterm.
+- **Black**: a black frame and screen, with a white cross. On macOS 26 and later, its dark version is a little darker.
+- **White**: a white frame, a light gray screen and a dark cross. It stays white in dark mode.
+- **From Your Theme** (the default): the colors of your terminal theme. On macOS 26 and later only.
+
+Before macOS 26, the list has no From Your Theme, and Macterm shows Original in its place. Black and White then show their light versions.
+
+Above the row, a preview shows the icon that the Dock shows now. When the Dock follows the light and dark appearance of macOS, the preview shows both icons.
+
+### From Your Theme
+
+The Dock icon shows the colors of your terminal theme. The icon keeps its Liquid Glass. When you change the theme and reload the config, or when macOS changes between light and dark, the icon changes too.
 
 The frames keep their silver and dark colors in every theme. The cross, the characters and the screen get colors of the theme. The grays are `palette = 15`, `7`, `8` and `0`:
 
@@ -40,14 +53,15 @@ The frames keep their silver and dark colors in every theme. The cross, the char
 
 The icon was drawn in eyesclosed, the default theme of Macterm. With eyesclosed, the Dock icon has the same colors as the usual icon of Macterm.
 
-To turn it off, go to **Settings → Appearance → App Icon** and clear **Adaptive icon**.
+To show the usual icon, select **Original**.
 
-Above the toggle, a preview shows the icon that the Dock shows now. When the Dock follows the light and dark appearance of macOS, the preview shows both icons. A theme with a light and a dark side (`theme = light:…,dark:…`) shows only the icon of the side in use. In the Clear or Tinted icon style, the setting has no effect, and its description says so. macOS then adds its style to the Dock icon, so the Dock icon can look different from the preview. When the theme has no gray to paint the icon with, a line under the toggle tells you why.
+A theme with a light and a dark side (`theme = light:…,dark:…`) shows only the icon of the side in use in the preview. When the theme has no gray to paint the icon with, the Dock shows Original, and a line under the row tells you why.
 
-The Dock icon does not change in these conditions:
+Macterm draws this icon with a part of macOS that Apple does not document. If a macOS update changes that part, Macterm shows Original and continues to work.
 
-- The icon style of macOS is Clear or Tinted (**System Settings → Appearance → Icon & widget style**). macOS then draws the icon in that style.
-- Macterm is not running. Finder, Launchpad and the Dock then show the icon in its usual colors.
-- The palette has no gray that is different from `background`. The Dock then shows the icon in its usual colors.
+### When the Dock shows the usual icon
 
-Macterm draws the icon with a part of macOS that Apple does not document. If a macOS update changes that part, Macterm shows the usual icon and continues to work.
+For every color theme, the Dock shows the usual icon in these conditions:
+
+- The icon style of macOS is Clear or Tinted (**System Settings → Appearance → Icon & widget style**). macOS then draws the icon in that style. The description of the setting says so. The Dock icon can then look different from the preview.
+- Macterm is not running. Finder, Launchpad and the Dock then show the usual icon.
