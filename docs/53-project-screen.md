@@ -20,7 +20,7 @@ There is one arrangement of panels for all projects. A remote project and a proj
 
 The grid has at most 4 columns. A small panel is one column wide, a medium or a large panel is two columns wide, and the Project and Shortcuts panels are four columns wide. The grid is in the center of the screen. A wider window does not add columns.
 
-Each panel has a grid cell: the cell of its top-left corner. In a narrower window, the grid has fewer columns. A panel that does not fit at its cell moves to the first free cell, from the top left. The arrangement keeps the cell of the panel, so a wider window shows the panel at its cell again. When the window has space for fewer than 2 columns, the panels show one under the other, each at the full width.
+Each panel has a grid cell: the cell of its top-left corner. In a narrower window, the grid has fewer columns. A panel that does not fit at its cell moves to the first free cell, from the top left. The arrangement keeps the cell of the panel, so a wider window shows the panel at its cell again. When the window has space for fewer than 2 columns, the panels show one under the other, each at the full width. The Shortcuts panel then shows one keybind in each line.
 
 A row with no panel does not show. When you remove the last panel of a row, the rows below it move up.
 
@@ -30,7 +30,7 @@ To start, click **Customize** at the bottom right of the project screen. You can
 
 While you edit, each panel has an outline, and its buttons and rows do not run. You can:
 
-- **Move a panel.** Drag it to a different cell. The panel goes to the nearest free cell, and two panels never overlap. A dashed outline shows where it goes. You can also use **Move Up**, **Move Down**, **Move Left** or **Move Right** in the context menu of the panel.
+- **Move a panel.** Drag it to a different cell. The panel goes to the nearest free cell, and two panels never overlap. While you drag, the panel snaps from cell to cell. You can also use **Move Up**, **Move Down**, **Move Left** or **Move Right** in the context menu of the panel.
 - **Resize a panel.** Select a size in the context menu of the panel: **Small**, **Medium** or **Large**. The menu shows only the sizes that the panel has and that fit in the window. If the new size does not fit at the cell of the panel, the panel moves to the nearest free cell.
 - **Remove a panel.** Click the remove button (−) at the top-left corner of the panel. You can also use **Remove Panel** in the context menu of the panel. When you do not edit, **Remove Panel** saves the change at once.
 - **Add a panel.** Click the add button (+) at the bottom right. The panel gallery opens. Its sidebar shows **Macterm** and each extension that has panels for the project screen. Each panel that is not on the screen shows as a preview, with a size menu and **Add**. This includes a panel that you removed. A new panel goes to the first free cell, from the top left. For a remote project and a project with no folder, the gallery shows only the panels of Macterm.
