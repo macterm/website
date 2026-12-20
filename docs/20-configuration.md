@@ -35,7 +35,7 @@ Set these in **Settings → Appearance → Terminal**. They win over your Ghostt
 - While you move through a theme menu with the pointer or the arrow keys, the panes and the window show the highlighted theme. Click a theme to keep it. When you move off the menu or close it with no choice, Macterm goes back to your theme.
 - **Font size**, **Horizontal padding** and **Vertical padding**, in points. A pane whose font size you changed with a key (<kbd>⌘</kbd><kbd>+</kbd>) keeps that size.
 
-The default of each theme is `eyesclosed`, the font size is 16 and the padding is 12. The first time that you start this version, Macterm copies the theme, the font size and the padding of your Ghostty config into these settings, so the look stays the same. A padding with two values (`window-padding-x = 2,8`) is not copied. Other color keys of your config, such as `background` or `palette`, still apply over the theme.
+The default of each theme is `eyesclosed`, the font size is 16 and the padding is 12. The first time that you start this version, Macterm copies the theme, the font size and the padding of your Ghostty config into these settings, so the look stays the same. Macterm does not copy a font size or a padding from a file that a `config-file` line includes, or a padding with two values (`window-padding-x = 2,8`). Other color keys of your config, such as `background` or `palette`, still apply over the theme.
 
 ## Defaults that differ from Ghostty
 
