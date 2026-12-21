@@ -60,6 +60,13 @@
       const link = e.target.closest("a[href^='#']");
       if (link) setOpen(false);
     });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.dataset.menu === "open") {
+        e.preventDefault();
+        setOpen(false);
+        btn.focus();
+      }
+    });
   });
 })();
 
@@ -333,6 +340,94 @@ const smoothPane = (pane, home, endless, drift = 0) => {
     if (i === current) return;
     if (current >= 0) links[current].removeAttribute("aria-current");
     links[i].setAttribute("aria-current", "page");
+    current = i;
+    reveal(links[i]);
+  };
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(mark);
+  };
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
+  window.addEventListener("hashchange", schedule);
+  mark();
+})();
+
+// --- Docs table of contents: highlight the active heading on scroll. ---
+// Mirrors changelogIndex's scroll-padding-top threshold pattern, marking the
+// active heading with aria-current="location" in both the desktop right rail
+// (.ec-docs-toc) and inline disclosure (.ec-docs-toc-inline).
+(function docsToc() {
+  const aside = document.querySelector(".ec-docs-toc");
+  if (!aside) return;
+  const links = [...aside.querySelectorAll("a[href^='#']")];
+  const heads = links.map((a) => document.getElementById(a.hash.slice(1)));
+  if (!links.length || heads.includes(null)) return;
+
+  const inline = document.querySelector(".ec-docs-toc-inline");
+  const inlineLinks = inline ? [...inline.querySelectorAll("a[href^='#']")] : [];
+  const root = document.documentElement;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let current = -1;
+  let frame = 0;
+
+  const pick = () => {
+    const line = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + 8;
+    let i = 0;
+    for (let j = 0; j < heads.length && heads[j].getBoundingClientRect().top <= line; j++) i = j;
+    if (window.scrollY >= root.scrollHeight - window.innerHeight - 1) {
+      const target = heads.findIndex((h) => "#" + h.id === location.hash);
+      const top = target < 0 ? -1 : heads[target].getBoundingClientRect().top;
+      if (top >= 0 && top < window.innerHeight) i = target;
+    }
+    return i;
+  };
+
+  const reveal = (link) => {
+    if (!aside.getClientRects().length) return;
+    const box = aside.getBoundingClientRect();
+    const r = link.getBoundingClientRect();
+    const margin = 24;
+    if (r.top < box.top + margin) aside.scrollTop -= box.top + margin - r.top;
+    else if (r.bottom > box.bottom - margin) aside.scrollTop += r.bottom - (box.bottom - margin);
+  };
+
+  let gliding = -1;
+  let glideEnd = 0;
+  const land = () => {
+    clearTimeout(glideEnd);
+    gliding = -1;
+    schedule();
+  };
+
+  const bindLinks = (list, closeDetails) => {
+    list.forEach((link, i) => {
+      link.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        history.pushState(null, "", link.hash);
+        if (closeDetails && inline) inline.open = false;
+        gliding = still.matches ? -1 : i;
+        heads[i].scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" });
+        clearTimeout(glideEnd);
+        glideEnd = setTimeout(land, 1500);
+        schedule();
+      });
+    });
+  };
+  bindLinks(links, false);
+  bindLinks(inlineLinks, true);
+  window.addEventListener("scrollend", land);
+
+  const mark = () => {
+    frame = 0;
+    const i = gliding >= 0 ? gliding : pick();
+    if (i === current) return;
+    if (current >= 0) {
+      links[current].removeAttribute("aria-current");
+      if (inlineLinks[current]) inlineLinks[current].removeAttribute("aria-current");
+    }
+    links[i].setAttribute("aria-current", "location");
+    if (inlineLinks[i]) inlineLinks[i].setAttribute("aria-current", "location");
     current = i;
     reveal(links[i]);
   };
