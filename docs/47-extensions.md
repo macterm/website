@@ -3,12 +3,12 @@ slug: extensions
 title: Extensions
 nav: Extensions
 group: Extensions
-description: Add screens to the command palette and panels to the project screen with extensions. Install them from the Macterm repository or write your own in YAML. The output of a command becomes rows that you can search. Each row opens another screen or runs a command.
+description: Add screens to the command palette and cards to the project screen with extensions. Install them from the Macterm repository or write your own in YAML. The output of a command becomes rows that you can search. Each row opens another screen or runs a command.
 -->
 
 # Extensions
 
-An extension adds to what Macterm can do. Today, an extension adds screens to the [command palette](/docs/command-palette): Git branches and worktrees, Docker containers, SSH hosts, Kubernetes pods, and anything that a command can list. It can also add [panels](#panels) to the project screen, which show the rows of a list without the palette. Install an extension from **Settings → Extensions** (see [sharing an extension](#sharing-an-extension)), or write your own. Each extension brings one or more palettes. Each palette appears in the **Palettes** section of the command palette, with a chevron. When you select it, its screen opens in the same place.
+An extension adds to what Macterm can do. Today, an extension adds screens to the [command palette](/docs/command-palette): Git branches and worktrees, Docker containers, SSH hosts, Kubernetes pods, and anything that a command can list. It can also add [cards](#cards) to the project screen, which show the rows of a list without the palette. Install an extension from **Settings → Extensions** (see [sharing an extension](#sharing-an-extension)), or write your own. Each extension brings one or more palettes. Each palette appears in the **Palettes** section of the command palette, with a chevron. When you select it, its screen opens in the same place.
 
 An extension is a folder in `~/.config/macterm/extensions/`. The folder has an `extension.yaml` file and a `palettes/` folder with one YAML file for each palette. Macterm reads the folder again each time that the palette opens. When you save a file, that is all that you do. You do not reload or restart anything.
 
@@ -56,11 +56,11 @@ The [palette reference](/docs/extension-palettes) tells what each key of this fi
 
 | Key | |
 | --- | --- |
-| `name` | Required. The name on the card of the extension in Settings → Extensions. |
+| `name` | Required. The name of the extension in Settings → Extensions. |
 | `description` | Required. One line on its card that says what the extension is for. |
 | `icon` | The icon of its card and of the row and the pill of each of its palettes. Give the name of an [SF Symbol](https://developer.apple.com/sf-symbols/), or the path of a PNG file in the extension folder, for example `icon.png`. See [Icon files](#icon-files). The default is `puzzlepiece.extension`. |
 | `authors` | The GitHub usernames of the people who maintain it. An extension in the Macterm repository must have them. An extension that you write for yourself does not need them. |
-| `panels` | The listings of its palettes that are also panels. See [Panels](#panels). |
+| `cards` | The listings of its palettes that are also cards. See [Cards](#cards). |
 
 ### Icon files
 
@@ -76,42 +76,42 @@ The file must be a PNG of exactly 128×128 pixels. Macterm draws it as a templat
 
 The nodes, items and listing rows of a palette can show PNG files of the extension folder too, with the same rule. See [Icons](/docs/extension-palettes#icons).
 
-If the file is missing or has a different size, Macterm shows the default icon. The card of the extension in Settings → Extensions then shows a warning with the reason. An extension in the Macterm repository with such an icon cannot be installed. When you change the file, Macterm shows the new icon the next time that you open the palette.
+If the file is missing or has a different size, Macterm shows the default icon. Settings → Extensions then shows a warning on the extension with the reason. An extension in the Macterm repository with such an icon cannot be installed. When you change the file, Macterm shows the new icon the next time that you open the palette.
 
-## Panels
+## Cards
 
-A panel names one listing of a palette and an interval. It is for the rows that you want to see without opening the palette.
+A card names one listing of a palette and an interval. It is for the rows that you want to see without opening the palette.
 
-Macterm shows each panel as a card on the [project screen](/docs/project-screen). There you can move, resize, remove and add panels.
+Macterm shows each card on the [project screen](/docs/project-screen). There you can move, resize, remove and add cards.
 
-A click on a row of a panel does what the row does in the palette. When the row opens a screen, Back goes to the list of the panel, then to the first screen of the palette. A click on the title of a panel opens its palette at the root, where you can search all of the palette.
+A click on a row of a card does what the row does in the palette. When the row opens a screen, Back goes to the list of the card, then to the first screen of the palette. A click on the title of a card opens its palette at the root, where you can search all of the palette.
 
-Each entry of `panels:` has these keys:
+Each entry of `cards:` has these keys:
 
 | Key | |
 | --- | --- |
-| `name` | Required. The title of the panel. |
+| `name` | Required. The title of the card. |
 | `palette` | Required. The palette that has the listing: the name of its file in `palettes/`, without `.yaml`. |
 | `node` | The node of the palette that lists the rows. It must have `list:`. The default is the root of the palette. |
 | `every` | How often the command runs again, in seconds (`60s`) or minutes (`5m`). The default is `60s`. The shortest is `15s`. |
-| `template` | How the panel shows the rows: `list` (each row as in the palette) or `stats` (each row as a number with a label). The default is `list`. See [Stats](#stats). |
+| `template` | How the card shows the rows: `list` (each row as in the palette) or `stats` (each row as a number with a label). The default is `list`. See [Stats](#stats). |
 
-A panel runs its node alone. It gets no `export:` of a node above it. If a node uses a variable that a parent node exports, make a node for the panel that works alone.
+A card runs its node alone. It gets no `export:` of a node above it. If a node uses a variable that a parent node exports, make a node for the card that works alone.
 
 To give each row short text and a colored dot, add [`detail:` and `state:`](/docs/extension-palettes#detail-and-state) to the listing.
 
-Panels are for local projects. A [remote project](/docs/remote-projects) shows no panels yet.
+Cards are for local projects. A [remote project](/docs/remote-projects) shows no cards yet.
 
-### A panel example
+### A card example
 
-This makes a **Worktrees** extension with a panel. Make the folder `~/.config/macterm/extensions/worktrees/`, and make its `extension.yaml` with `panels:`:
+This makes a **Worktrees** extension with a card. Make the folder `~/.config/macterm/extensions/worktrees/`, and make its `extension.yaml` with `cards:`:
 
 ```yaml title="~/.config/macterm/extensions/worktrees/extension.yaml"
 # yaml-language-server: $schema=https://macterm.thdxg.dev/schemas/extension.schema.json
 name: Worktrees
 description: Open the worktrees of the repository
 icon: arrow.triangle.branch
-panels:
+cards:
   - name: Worktrees
     palette: worktrees
     node: worktrees
@@ -136,20 +136,20 @@ nodes:
 
 ### Stats
 
-A stats panel shows each row as a number with a label. The `detail:` of the row is the number, in large type. The `title:` of the row is the label under it. The `state:` dot of the row shows after the label. The node of a stats panel must have `detail:`.
+A stats card shows each row as a number with a label. The `detail:` of the row is the number, in large type. The `title:` of the row is the label under it. The `state:` dot of the row shows after the label. The node of a stats card must have `detail:`.
 
 The command gives the number. Macterm does not count the rows. Thus the number must be exact: a count of a list that the command cuts is wrong (`gh pr list` lists 30 pull requests by default).
 
-A small panel shows the first stat. A medium or a large panel shows the first two, side by side. When the window is narrow and the panels are one under the other, a small panel also shows two. A row with no `detail:` value shows no stat, and a panel with no stat does not show. Click the stats to open the palette at the node of the panel.
+A small card shows the first stat. A medium or a large card shows the first two, side by side. When the window is narrow and the cards are one under the other, a small card also shows two. A row with no `detail:` value shows no stat, and a card with no stat does not show. Click the stats to open the palette at the node of the card.
 
-This makes a **Notes** extension with a stats panel. It counts the `TODO` and `FIXME` notes in the files of the repository:
+This makes a **Notes** extension with a stats card. It counts the `TODO` and `FIXME` notes in the files of the repository:
 
 ```yaml title="~/.config/macterm/extensions/notes/extension.yaml"
 # yaml-language-server: $schema=https://macterm.thdxg.dev/schemas/extension.schema.json
 name: Notes
 description: Count the TODO and FIXME notes of the repository
 icon: checklist
-panels:
+cards:
   - name: Notes
     palette: notes
     template: stats
@@ -172,25 +172,25 @@ nodes:
     action: { copy: .count }
 ```
 
-### Panel errors
+### Card errors
 
-An error in `panels:` is a problem of the extension. Settings → Extensions shows it on the card of the extension. The palettes of the extension still work. An extension in the Macterm repository with one of these errors cannot be installed.
+An error in `cards:` is a problem of the extension. Settings → Extensions shows it on the extension. The palettes of the extension still work. An extension in the Macterm repository with one of these errors cannot be installed.
 
 | Error | Cause |
 | --- | --- |
-| `extension.yaml: panels[0]: no palette "worktree" in this extension` | No file in `palettes/` has this name. |
-| `extension.yaml: panels[0]: node "all" is not in palette "worktrees"` | The palette has no node with this name. |
-| `extension.yaml: panels[0]: node "worktrees" has no list:` | The node has only written `items:`. A panel needs a listing. |
-| `extension.yaml: panels[0]: node "counts" has no detail: for the number of a stat` | A stats panel needs `detail:` on its node. The `detail:` of a row is the number of its stat. |
-| `extension.yaml: panels[0]: template: must be list or stats` | Macterm knows only these two templates. |
-| `extension.yaml: panels[0]: every: 5s is shorter than 15s` | The interval is too short. |
-| `extension.yaml: panels[0]: every: 1h is not a time such as 60s or 5m` | The interval must be a whole number of seconds (`s`) or minutes (`m`). |
-| `extension.yaml: panels[0]: name: is empty` | The panel has no title. |
-| `extension.yaml: panels[0]: layout: no such key` | The entry has a key that Macterm does not know. |
+| `extension.yaml: cards[0]: no palette "worktree" in this extension` | No file in `palettes/` has this name. |
+| `extension.yaml: cards[0]: node "all" is not in palette "worktrees"` | The palette has no node with this name. |
+| `extension.yaml: cards[0]: node "worktrees" has no list:` | The node has only written `items:`. A card needs a listing. |
+| `extension.yaml: cards[0]: node "counts" has no detail: for the number of a stat` | A stats card needs `detail:` on its node. The `detail:` of a row is the number of its stat. |
+| `extension.yaml: cards[0]: template: must be list or stats` | Macterm knows only these two templates. |
+| `extension.yaml: cards[0]: every: 5s is shorter than 15s` | The interval is too short. |
+| `extension.yaml: cards[0]: every: 1h is not a time such as 60s or 5m` | The interval must be a whole number of seconds (`s`) or minutes (`m`). |
+| `extension.yaml: cards[0]: name: is empty` | The card has no title. |
+| `extension.yaml: cards[0]: layout: no such key` | The entry has a key that Macterm does not know. |
 
-`panels[0]` is the first entry, `panels[1]` the second, and so on.
+`cards[0]` is the first entry, `cards[1]` the second, and so on.
 
-An older version of Macterm does not know `panels:`. It shows `extension.yaml: panels: no such key` for an extension that has panels.
+An older version of Macterm does not know `cards:`. It shows `extension.yaml: cards: no such key` for an extension that has cards.
 
 ## Keybinds and Settings
 
