@@ -74,6 +74,7 @@ The grammar is `macterm <noun> <verb> [options]`. A noun with no verb means `lis
 | `pane zoom [target]` | Turns zoom on or off for a pane. |
 | `pane resize-split --axis horizontal\|vertical --ratio R [target]` | Sets the ratio (0.15 to 0.85) of the nearest split on that axis. |
 | `grid <RxC> [--run CMD] [target]` | Splits a pane into an equal grid of R×C panes (16 cells at most). `--run` starts CMD in every new pane. |
+| `preview open <file> [--direction right\|left\|down\|up\|auto] [--no-focus] [target]` | Shows a Markdown file of this Mac in a preview pane beside the target pane, and prints the row of the pane. If a pane of the tab shows the file already, that pane gets the focus. See [Markdown preview](/docs/markdown-preview#from-the-cli). |
 | `session list` / `session info <name>` | Lists sessions and shows which pane is connected to each one. |
 | `session kill <name>` | Kills a session. The shell of a connected pane exits. |
 | `layout apply [--project P] [--force]` | Changes the workspace to match the [layout file](/docs/declarative-layouts) of the project. Returns `busy` instead of closing panes. |

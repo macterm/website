@@ -25,6 +25,16 @@ tabs:
 
 Each tab is a leaf pane (`cwd`, `run` and `shell`) or a `split`. A `split` has a `direction`, a `ratio`, and the children `first` and `second`. A bare `{}` is a plain shell.
 
+A leaf pane with `markdown` shows a Markdown file in a [preview pane](/docs/markdown-preview), in place of a shell. The path is relative to the project folder, as `cwd` is. `~` and absolute paths also work. Such a pane cannot have `cwd`, `run` or `shell`. When you apply the layout, a pane that shows the same file stays open.
+
+```yaml
+tabs:
+  - split:
+      direction: horizontal
+      first:  { run: "hx docs/plan.md" }
+      second: { markdown: "docs/plan.md" }
+```
+
 ## Applying and saving
 
 | Command palette | Effect |

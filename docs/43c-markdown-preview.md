@@ -1,0 +1,119 @@
+<!-- page:
+slug: markdown-preview
+title: Markdown preview
+nav: Markdown preview
+group: Everyday use
+description: Show a Markdown file in a pane, with its images, videos, tables and code. Open it from the command palette, Finder or the CLI.
+-->
+
+# Markdown preview
+
+A preview pane shows a Markdown file (`.md` or `.markdown`) with its headings, lists, tables, links, code, images and videos. It uses the text styles and colors of macOS, not those of GitHub.
+
+A preview pane is a pane, as a terminal pane is. It splits, resizes, zooms, moves, pins and closes in the same way. It comes back with its file after you quit Macterm. It has no shell, so a close never asks you to confirm.
+
+## Open a file
+
+| Action | Result |
+| --- | --- |
+| **Preview Markdown File…** (<kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd>), from the command palette or the **File** menu | Select a file in the open panel. The panel starts in the folder of the focused pane. |
+| A double-click in Finder, **Open With → Macterm** or `open -a Macterm README.md` | A preview pane, if **Preview Markdown files** is on. Else, your editor. See [Preview Markdown files](/docs/configuration#preview-markdown-files). |
+| `macterm preview open README.md` | A preview pane. See [From the CLI](#from-the-cli). |
+| A link to another Markdown file in a preview pane | The same pane shows the file. |
+| A `markdown:` pane in a [layout file](/docs/declarative-layouts) | A preview pane when you apply the layout. |
+
+**Files** in the command palette and a <kbd>⌘</kbd>-click on a path in a terminal pane open a Markdown file as every other text file. See [Open files in your terminal editor](/docs/configuration#open-files-in-your-terminal-editor).
+
+Where the pane opens:
+
+- If a pane of the current tab shows the file, that pane gets the focus. Macterm does not add a second pane.
+- Else, the pane splits the focused pane, along its longer side.
+- If the project has no tab, the pane opens in a new tab. When no project is open, or the project is a remote project, **Preview Markdown File…** opens the file in a new tab of Scratch Tabs.
+
+The file must be on this Mac. A preview pane of a [remote project](/docs/remote-projects) shows only the path of the file.
+
+## Edit the file
+
+Click **Edit** at the top-right of the pane, or press <kbd>⌘</kbd><kbd>E</kbd>. The file opens in your terminal editor, in a new split or a new tab as **Open in** sets. See [Open files in your terminal editor](/docs/configuration#open-files-in-your-terminal-editor).
+
+When the file changes on disk, the pane loads it again and keeps the text on the screen in its position. A preview pane beside your editor thus shows each save.
+
+## Keys
+
+The keys of Macterm (tabs, splits, focus, the command palette) work as in a terminal pane. These keys work while the preview pane has the focus:
+
+| Keys | Effect |
+| --- | --- |
+| <kbd>⌘</kbd><kbd>F</kbd>, <kbd>⌘</kbd><kbd>G</kbd>, <kbd>⇧</kbd><kbd>⌘</kbd><kbd>G</kbd> | Find, find next, find previous. |
+| <kbd>⌘</kbd><kbd>C</kbd>, <kbd>⌘</kbd><kbd>A</kbd> | Copy, select all. |
+| <kbd>⌘</kbd><kbd>+</kbd>, <kbd>⌘</kbd><kbd>−</kbd>, <kbd>⌘</kbd><kbd>0</kbd> | Make the text larger, smaller, or its usual size. |
+| <kbd>⌘</kbd><kbd>E</kbd> | Open the file in your editor. |
+| <kbd>⌘</kbd><kbd>←</kbd>, <kbd>⌘</kbd><kbd>→</kbd> | Go back and forward after a link. |
+| <kbd>↑</kbd>, <kbd>↓</kbd>, <kbd>Space</kbd>, <kbd>⇧</kbd><kbd>Space</kbd>, <kbd>Page Up</kbd>, <kbd>Page Down</kbd>, <kbd>Home</kbd>, <kbd>End</kbd> | Scroll. |
+| <kbd>Esc</kbd> | Close the find bar. It does not close the pane. |
+
+Right-click in the pane for **Back**, **Forward**, **Copy**, **Open in Editor**, **Open with Default App**, **Reload**, the split items and **Zoom Pane**.
+
+Find does not search the text of a closed section (`<details>`). Open the section first.
+
+## Links
+
+- A link to a heading in the file (`#install`) scrolls to it.
+- A link to another Markdown file opens it in the same pane. After a link, a **Back** button shows at the top-right of the pane. The history of Back and Forward does not stay after you quit Macterm.
+- A web or mail link opens in its default app.
+- A link to any other local file shows the file in Finder. Macterm never runs a file from a link.
+
+## What it shows
+
+- CommonMark, with tables, task lists, strikethrough, plain web addresses, footnotes, alerts (`> [!NOTE]`) and emoji names (`:tada:`).
+- The HTML that READMEs use: `<img>`, `<picture>`, `<video>`, `<details>` and `<summary>`, `align` and `<center>`, tables, `<kbd>`, `<sub>` and `<sup>`. A `<details>` section opens and closes when you click its title.
+- Code blocks with colors for the language of the block.
+- Front matter, Mermaid and math show as code.
+
+The HTML of a file is data only. No script of a file runs. Colors, fonts and `style` in a file have no effect. An unknown tag goes away, and its text stays.
+
+A file of more than 5 MB, or a file that is not UTF-8, shows a message and an **Open in Editor** button.
+
+## Images and videos
+
+An image or a video can be a file on this Mac (a relative or absolute path, or `file:`), or an `https` address. Macterm does not load `http` addresses. In their place, the pane shows the alt text.
+
+- Macterm sends no cookies and no referrer with a request to the web. A server can still see that someone opened the file.
+- An image can be up to 20 MB, and a video up to 100 MB.
+- A GIF moves only while it is on the screen.
+- MP4 and QuickTime videos play in the text. A paragraph that is only a link to a video that you attached on GitHub shows that video. A private attachment needs a GitHub login, so the pane shows the link.
+- Other videos, such as WebM, show their file name and an **Open in Browser** button.
+
+How a video plays:
+
+- It has no sound at the start.
+- A video with `autoplay` and `loop` has no controls. Click it to play or stop it. Each other video has the usual controls.
+- A video that is not on the screen stops, and plays again when it comes back on the screen.
+- With **Reduce Motion** on (System Settings → Accessibility → Display), no video or GIF plays by itself.
+
+## From the CLI
+
+`macterm preview open <file>` shows a file in a preview pane. A relative path starts at the current folder. The command takes the options of `pane split`:
+
+```sh
+macterm preview open README.md
+macterm preview open docs/plan.md --direction down --no-focus
+```
+
+| Option | Effect |
+| --- | --- |
+| `--direction right\|left\|down\|up\|auto` | The side of the new pane. `auto` (the default) selects the longer axis. |
+| `--no-focus` | Do not change the focus or the zoom. |
+| `--project`, `--tab`, `--pane`, `--session` | The pane to split. The default is the pane that runs the command, else the focused pane. |
+| `--json` | Print JSON in place of a table. |
+
+The command prints the row of the pane, as `pane list` does. If a pane of the tab shows the file already, that pane gets the focus, and the command adds no pane.
+
+The file must be on this Mac. The command gives an error for a remote project or a remote pane.
+
+In `pane list`, a preview pane shows its file name in place of the process, `-` for its session, and no state. In `--json`, it has its path in `markdown`, and no `session`, `process` or `state`. `pane run`, `pane key`, `pane dump` and `pane inspect` exit with `1` on a preview pane:
+
+```
+macterm: that pane shows a Markdown file, so it has no terminal
+  hint: run `macterm pane list` to find a pane with a session
+```
