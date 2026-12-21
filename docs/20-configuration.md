@@ -45,7 +45,7 @@ Set it in **Settings → General → Closing → Ask before closing**. It wins o
 - **When a program runs**: Macterm asks first when a program runs in a pane that closes. This is Ghostty's `confirm-close-surface = true`.
 - **Always**: Macterm asks at every close. This is Ghostty's `confirm-close-surface = always`.
 
-It applies to local and remote panes, to the restart of an Outdated session, and to the [`busy` error](/docs/cli#when-a-close-answers-busy) of the CLI. Macterm does not copy the value of your Ghostty config into this setting.
+It applies to local and remote panes, to the restart of an Outdated session, and to the [`busy` error](/docs/cli#when-a-close-answers-busy) of the CLI. The first time that you start this version, Macterm copies the `confirm-close-surface` line of your Ghostty config into this setting, so a close still asks if you set it to. Macterm does not copy a line from a file that a `config-file` line includes.
 
 ## Defaults that differ from Ghostty
 
