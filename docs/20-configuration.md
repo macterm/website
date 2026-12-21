@@ -170,7 +170,7 @@ A Markdown file (`.md` or `.markdown`) can show in a preview pane, with its head
 - A <kbd>⌘</kbd>-click on a path in a pane does not use this setting.
 - **Files** in the command palette opens a Markdown file in your editor, as every other text file. Hold <kbd>⌥</kbd> to open it with its default app.
 
-To edit the file, click **Edit** (the pencil) at the top-right of the preview pane, or press <kbd>⌘E</kbd> in the pane. The file opens in your editor, in a new split or a new tab as **Open in** sets.
+To edit the file, click the pencil button (**Edit**) at the top-right of the preview pane, or press <kbd>⌘E</kbd> in the pane. The file opens in your editor, in a new split or a new tab as **Open in** sets.
 
 ### Text file types
 
