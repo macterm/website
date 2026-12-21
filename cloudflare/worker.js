@@ -75,7 +75,7 @@ export default {
     const media = path.startsWith("/assets/") || path.startsWith("/img/");
     out.headers.set(
       "Cache-Control",
-      media ? "public, max-age=86400" : "public, max-age=0, must-revalidate",
+      res.ok && media ? "public, max-age=86400" : "public, max-age=0, must-revalidate",
     );
     out.headers.set("X-Content-Type-Options", "nosniff");
     return out;

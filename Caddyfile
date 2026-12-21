@@ -148,4 +148,14 @@
 
 	try_files {path} {path}.html {path}/index.html
 	file_server
+
+	handle_errors {
+		@not_found expression {err.status_code} == 404
+		handle @not_found {
+			header Cache-Control "public, max-age=0, must-revalidate"
+			header -Server
+			rewrite * /404.html
+			file_server
+		}
+	}
 }

@@ -423,6 +423,76 @@ function writeChangelog(template, releases) {
   writeFileSync(join(PUBLIC_DIR, "changelog.html"), out);
 }
 
+function writeNotFound(template, pages) {
+  const title = "Page not found — Macterm";
+  const description = "The page you requested does not exist or may have moved.";
+
+  const content = [
+    `<p class="ec-label">404</p>`,
+    `<h1>Page not found</h1>`,
+    `<p>The page you requested does not exist or may have moved. Use the sidebar to browse the documentation, or jump to one of the pages below.</p>`,
+  ].join("\n");
+
+  const recoveryLinks = [
+    {
+      href: "/docs/",
+      title: "Documentation",
+      desc: "Browse the Macterm guides and reference",
+    },
+    {
+      href: "/",
+      title: "Home",
+      desc: "Return to the Macterm overview page",
+    },
+    {
+      href: "/docs/install",
+      title: "Installation",
+      desc: "Download and install Macterm on macOS",
+    },
+    {
+      href: "/changelog",
+      title: "Changelog",
+      desc: "Read the latest release notes",
+    },
+  ];
+
+  const recoveryNav = [
+    `      <nav aria-label="Suggested pages" style="margin-top: var(--space-10)">`,
+    `        <ul class="ec-entries" style="gap: 0; border-top: 1px solid var(--lid)">`,
+    ...recoveryLinks.map(
+      (link) =>
+        `          <li class="ec-entry" style="padding: var(--space-4) 0; border-bottom: 1px solid var(--lid)">\n` +
+        `            <div class="ec-entry-head">\n` +
+        `              <a class="ec-entry-title" href="${link.href}">${escapeHtml(link.title)}</a>\n` +
+        `              <span class="ec-entry-meta" aria-hidden="true">→</span>\n` +
+        `            </div>\n` +
+        `            <p class="ec-entry-desc" style="color: var(--fg-muted); font-size: 15px; line-height: 24px">${escapeHtml(
+          link.desc
+        )}</p>\n` +
+        `          </li>`
+    ),
+    `        </ul>`,
+    `      </nav>`,
+  ].join("\n");
+
+  const out = template
+    .replace(
+      /<meta name="robots" content="[^"]*" \/>/,
+      () => '<meta name="robots" content="noindex, follow" />'
+    )
+    .replace(/\n[ \t]*<link rel="canonical" href="\{\{CANONICAL\}\}" \/>/, () => "")
+    .replace(/\n[ \t]*<meta property="og:url" content="\{\{CANONICAL\}\}" \/>/, () => "")
+    .replace(/\n[ \t]*<script type="application\/ld\+json">\{\{JSONLD\}\}<\/script>/, () => "")
+    .replaceAll("{{TITLE}}", () => escapeHtml(title))
+    .replaceAll("{{DESCRIPTION}}", () => escapeHtml(description))
+    .replaceAll("{{SITE_URL}}", () => SITE_URL)
+    .replace("<!-- SIDEBAR -->", () => renderSidebar(pages, null))
+    .replace("<!-- CONTENT -->", () => content)
+    .replace("<!-- PAGENAV -->", () => recoveryNav);
+
+  writeFileSync(join(PUBLIC_DIR, "404.html"), out);
+}
+
 // The file that the host wrote (releases.mjs says why), or GitHub when there
 // is none, as in a plain `bun run build` in a checkout.
 async function loadReleases() {
@@ -537,12 +607,13 @@ async function main() {
 
   const releases = await loadReleases();
   writeChangelog(template, releases);
+  writeNotFound(template, pages);
 
   writeSitemapAndRobots(pages, releases);
 
   console.log(
     `build-docs: wrote ${pages.length} pages to ${OUT_DIR} (${files.join(", ")}), ` +
-      `and ${CHANGELOG_PATH} with ${releases.length} releases`
+      `${CHANGELOG_PATH} with ${releases.length} releases, and /404.html`
   );
 }
 
