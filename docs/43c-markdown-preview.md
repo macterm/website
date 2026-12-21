@@ -17,14 +17,15 @@ A preview pane is a pane, as a terminal pane is. It splits, resizes, zooms, move
 | Action | Result |
 | --- | --- |
 | **Preview Markdown File…** (<kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd>), from the command palette or the **File** menu | Select a file in the open panel. The panel starts in the folder of the focused pane. |
-| A double-click in Finder, **Open With → Macterm** or `open -a Macterm README.md` | A preview pane in the project that contains the file, if **Preview Markdown files** is on. If it is off, your editor. See [Preview Markdown files](/docs/configuration#preview-markdown-files). |
+| A double-click in Finder, **Open With → Macterm** or `open -a Macterm README.md` | A preview pane in the project that contains the file, if **Preview Markdown files** is on (the default). If it is off, your editor. See [Preview Markdown files](/docs/configuration#preview-markdown-files). |
+| **Files** in the command palette | A preview pane next to the focused pane, if **Preview Markdown files** is on. If it is off, your editor. Hold <kbd>⌥</kbd> to open the file with its default app. |
 | `macterm preview open README.md` | A preview pane. See [From the CLI](#from-the-cli). |
 | A link to another Markdown file in a preview pane | The same pane shows the file. |
 | A `markdown:` pane in a [layout file](/docs/declarative-layouts) | A preview pane when you apply the layout. |
 
 You can bind another key to **Preview Markdown File…** in **Settings → Keymaps**.
 
-**Files** in the command palette and a <kbd>⌘</kbd>-click on a path in a terminal pane open a Markdown file as every other text file. See [Open files in your terminal editor](/docs/configuration#open-files-in-your-terminal-editor).
+A <kbd>⌘</kbd>-click on a path in a terminal pane opens a Markdown file as every other text file. See [Open files in your terminal editor](/docs/configuration#open-files-in-your-terminal-editor).
 
 Where the pane opens:
 
