@@ -101,13 +101,13 @@ A project option accepts a name, a path of names, a UUID or an index. A path of 
 
 ### When a close answers `busy`
 
-A close and a remove kill the programs that run in the panes. While Macterm runs, [`confirm-close-surface`](/docs/configuration#keys-with-no-settings-equivalent) in your Ghostty config decides if the CLI refuses:
+A close and a remove kill the programs that run in the panes. While Macterm runs, [Ask before closing](/docs/configuration#ask-before-closing) in Settings decides if the CLI refuses:
 
-- `false` (the Macterm default): the command closes the pane at once.
-- `true`: the command returns `busy` when a program runs there.
-- `always`: the command always returns `busy`.
+- **Never** (the default): the command closes the pane at once.
+- **When a program runs**: the command returns `busy` when a program runs there.
+- **Always**: the command always returns `busy`.
 
-If the app does not run, the command returns `busy` when a program runs there. `--force` closes the pane in all cases. `needs confirm quit` in `pane inspect` shows if a close of the pane returns `busy`. `layout apply` does not use this key: without `--force`, it never closes a pane.
+If the app does not run, the command returns `busy` when a program runs there. `--force` closes the pane in all cases. `needs confirm quit` in `pane inspect` shows if a close of the pane returns `busy`. `layout apply` does not use this setting: without `--force`, it never closes a pane.
 
 ## Starting a background terminal
 

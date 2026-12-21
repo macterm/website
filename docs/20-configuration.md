@@ -37,6 +37,16 @@ Set these in **Settings → Appearance → Terminal**. They win over your Ghostt
 
 The default of each theme is `eyesclosed`, the font size is 16 and the padding is 12. The first time that you start this version, Macterm copies the theme, the font size and the padding of your Ghostty config into these settings, so the look stays the same. Macterm does not copy a font size or a padding from a file that a `config-file` line includes, or a padding with two values (`window-padding-x = 2,8`). Other color keys of your config, such as `background` or `palette`, still apply over the theme.
 
+## Ask before closing
+
+Set it in **Settings → General → Closing → Ask before closing**. It wins over your Ghostty config, so a `confirm-close-surface` line in a config file does nothing in Macterm.
+
+- **Never** (the default): a close, a quit and a session restart end a running program with no question.
+- **When a program runs**: Macterm asks first when a program runs in a pane that closes. This is Ghostty's `confirm-close-surface = true`.
+- **Always**: Macterm asks at every close. This is Ghostty's `confirm-close-surface = always`.
+
+It applies to local and remote panes, to the restart of an Outdated session, and to the [`busy` error](/docs/cli#when-a-close-answers-busy) of the CLI. Macterm does not copy the value of your Ghostty config into this setting.
+
 ## Defaults that differ from Ghostty
 
 Macterm has its own defaults for a few keys. Macterm loads them before your config, so a key that you set always wins. The same keys are the commented lines in `~/.config/macterm/config.ghostty`.
@@ -51,7 +61,6 @@ Macterm has its own defaults for a few keys. Macterm loads them before your conf
 | `notify-on-command-finish-action` | `no-bell,notify`. A finished command rings no bell. |
 | `scrollback-limit-bytes` | `unlimited`. A pane keeps all its output, so its memory grows with the output. Set a number of bytes to limit it. When you start Macterm again, a pane has the last 10,000 lines. |
 | `clipboard-paste-protection` | `false`. Macterm pastes text with no question. See [Clipboard](#clipboard). |
-| `confirm-close-surface` | `false`. Macterm closes a pane with no question, also when a program runs in it. |
 
 The file also lists `desktop-notifications = true`, which is the Ghostty default. The full list is `defaults` in [`MactermConfig.swift`](https://github.com/macterm/macterm/blob/main/Macterm/Config/MactermConfig.swift).
 
@@ -62,6 +71,7 @@ Macterm draws the window chrome itself. It ignores or forces these keys:
 | Key | Set it here instead |
 | --- | --- |
 | `theme`, `font-size`, `window-padding-x`, `window-padding-y` | Settings → Appearance → Terminal |
+| `confirm-close-surface` | Settings → General → Closing → [Ask before closing](#ask-before-closing) |
 | `background-opacity` | Settings → Appearance → Window opacity |
 | `background-blur` | Settings → Appearance → Blur |
 | titlebar, window-decoration, split-divider and quick-terminal keys | Settings |
@@ -78,7 +88,6 @@ Macterm draws the window chrome itself. It ignores or forces these keys:
 | `tab-inherit-working-directory` | `false` (the Macterm default) starts new tabs at the project root. `true` uses the directory of the focused pane. |
 | `split-inherit-working-directory` | The same, for splits. |
 | `focus-follows-mouse` | `true` focuses the pane under the pointer in the active window, as a click on the pane does. It never takes focus from the command palette, the search bar or a rename field. |
-| `confirm-close-surface` | `false` (the Macterm default) never asks. `true` asks before a close ends a running program. `always` asks at every close. It applies to local and remote panes, and to the `busy` error of the CLI. Set `confirm-close-surface = true` to turn the warning on. |
 | `macos-shortcuts` | Controls access to [Shortcuts](/docs/shortcuts): `ask` (default), `allow` or `deny`. |
 | `macos-hidden = always` | Runs Macterm with no Dock icon, no menu bar, and no <kbd>⌘</kbd><kbd>⇥</kbd> entry. See below. |
 

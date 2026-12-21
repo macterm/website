@@ -73,7 +73,7 @@ A link that hears nothing for 5 minutes of awake time ends. Its panes then conne
 
 ### Tab names and busy panes
 
-Macterm names a remote tab after the program that runs in it, and shows the logo of a coding agent. With [`confirm-close-surface = true`](/docs/configuration#keys-with-no-settings-equivalent), it asks before it closes a pane whose program still runs. The server on the host tells the pane about each change of its foreground process, through the connection of the pane itself. The name follows the host at once.
+Macterm names a remote tab after the program that runs in it, and shows the logo of a coding agent. With [Ask before closing](/docs/configuration#ask-before-closing) set to **When a program runs**, it asks before it closes a pane whose program still runs. The server on the host tells the pane about each change of its foreground process, through the connection of the pane itself. The name follows the host at once.
 
 ## Project Insights on a host
 
