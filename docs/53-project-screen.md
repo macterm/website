@@ -28,14 +28,14 @@ A row with no card does not show. When you remove the last card of a row, the ro
 
 To start, click **Customize** at the bottom right of the project screen. You can also use **Edit Cards** in the command palette, in the **View** menu, or in the context menu of the screen or of a card. If the screen has no cards, click **Edit Cards** under "No Cards".
 
-While you edit, each card has an outline, and its buttons and rows do not run. You can:
+While you edit, each card has an outline, and its buttons and rows do not run. Each free cell of the grid has a thin outline, so you can see how many columns the window has and where a card can go. You can:
 
-- **Move a card.** Drag it to a different cell. The card goes to the nearest free cell, and two cards never overlap. While you drag, the card snaps from cell to cell. You can also use **Move Up**, **Move Down**, **Move Left** or **Move Right** in the context menu of the card.
+- **Move a card.** Drag it to a different cell. The card goes to the cell under the pointer. Each card that is in its way moves to the place that your card left, if it fits there, so two cards of the same size change places. Else it moves to the nearest free cell. Two cards never overlap. While you drag, the card snaps from cell to cell, and the cards that are in its way move aside. They move back when the card leaves them. You can also use **Move Up**, **Move Down**, **Move Left** or **Move Right** in the context menu of the card.
 - **Resize a card.** Select a size in the context menu of the card: **Small**, **Medium** or **Large**. The menu shows only the sizes that the card has and that fit in the window. If the new size does not fit at the cell of the card, the card moves to the nearest free cell.
 - **Remove a card.** Click the remove button (−) at the top-left corner of the card. You can also use **Remove Card** in the context menu of the card. When you do not edit, **Remove Card** saves the change at once.
 - **Add a card.** Click the add button (+) at the bottom right. The card gallery opens. Its sidebar shows **Macterm** and each extension that has cards for the project screen. Each card that is not on the screen shows as a preview, with a size menu and **Add**. This includes a card that you removed. A new card goes to the first free cell, from the top left. For a remote project and a project with no folder, the gallery shows only the cards of Macterm.
 
-You cannot drag a card that is wider than the window. When the window has space for fewer than 2 columns, you cannot drag or move any card.
+You cannot drag a card that is wider than the window, and a dragged card does not push it aside. When the window has space for fewer than 2 columns, you cannot drag or move any card.
 
 To stop, click **Done** or press <kbd>Esc</kbd>. A change to a different project or tab also stops the edit. When the edit stops, Macterm saves the arrangement, and each window shows the change. One window at a time can edit the cards. If you start an edit in a second window, the first window stops its edit and saves it.
 
