@@ -8,25 +8,34 @@ description: Point Macterm at your Ghostty config and manage the settings of Mac
 
 # Configuration
 
-Macterm reads your existing Ghostty config. It uses the same file in the same places, and you do not convert anything. Your theme, font, palette and keybinds carry over. Every key is in the [Ghostty option reference](https://ghostty.org/docs/config/reference).
+Macterm reads your existing Ghostty config. It uses the same file in the same places, and you do not convert anything. Your font, palette and keybinds carry over. The theme, the font size and the window padding are settings of Macterm (see [Theme, font size and padding](#theme-font-size-and-padding)). Every key is in the [Ghostty option reference](https://ghostty.org/docs/config/reference).
 
 ```ini title="~/.config/ghostty/config"
-theme = catppuccin-mocha
 font-family = JetBrains Mono
-font-size = 14
+cursor-style = bar
 ```
 
 If you have no config, Macterm uses `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`. If your config is in another place, set the path in **Settings → General → Ghostty Config**. To apply an edit with no restart, run **Reload Ghostty Config** from the command palette.
 
 ## Settings for Macterm only
 
-Macterm also has a config file of its own, `~/.config/macterm/config.ghostty`. Macterm writes it the first time that it starts, and adds it to the config files in **Settings → General → Ghostty Config**, after your Ghostty config. A later file overrides an earlier file, so a key in it wins over the same key in your Ghostty config. Ghostty does not read the file. Use it for a setting that you want in Macterm and not in Ghostty, for example a larger font:
+Macterm also has a config file of its own, `~/.config/macterm/config.ghostty`. Macterm writes it the first time that it starts, and adds it to the config files in **Settings → General → Ghostty Config**, after your Ghostty config. A later file overrides an earlier file, so a key in it wins over the same key in your Ghostty config. Ghostty does not read the file. Use it for a setting that you want in Macterm and not in Ghostty, for example another font:
 
 ```ini title="~/.config/macterm/config.ghostty"
-font-size = 16
+font-family = Berkeley Mono
 ```
 
 The file lists each default of Macterm as a comment, with a note that says what the key does. To change a value, remove the `#` at the start of its line and edit the value. To open the file in your terminal editor, run **Open Ghostty Config** from the command palette. The file is a config file like any other. You can move it or remove it in Settings. Macterm adds it one time only. If you delete the file, Macterm writes it again only when you run **Open Ghostty Config**.
+
+## Theme, font size and padding
+
+Set these in **Settings → Appearance → Terminal**. They win over your Ghostty config, so a `theme`, `font-size`, `window-padding-x` or `window-padding-y` line in a config file does nothing in Macterm.
+
+- **Light theme** and **Dark theme**: the theme when macOS is in light mode and in dark mode. Each menu lists the themes that Macterm bundles and the themes in `~/.config/ghostty/themes`. The themes of its own mode come first. Type a name to go to it.
+- While you move through a theme menu with the pointer or the arrow keys, the panes and the window show the highlighted theme. Click a theme to keep it. When you move off the menu or close it with no choice, Macterm goes back to your theme.
+- **Font size**, **Horizontal padding** and **Vertical padding**, in points. A pane whose font size you changed with a key (<kbd>⌘</kbd><kbd>+</kbd>) keeps that size.
+
+The default of each theme is `eyesclosed`, the font size is 16 and the padding is 12. The first time that you start this version, Macterm copies the theme, the font size and the padding of your Ghostty config into these settings, so the look stays the same. Macterm does not copy a font size or a padding from a file that a `config-file` line includes, or a padding with two values (`window-padding-x = 2,8`). Other color keys of your config, such as `background` or `palette`, still apply over the theme.
 
 ## Defaults that differ from Ghostty
 
@@ -34,10 +43,7 @@ Macterm has its own defaults for a few keys. Macterm loads them before your conf
 
 | Key | Macterm default |
 | --- | --- |
-| `theme` | `eyesclosed` |
-| `font-size` | `16` |
 | `macos-option-as-alt` | `true` |
-| `window-padding-x`, `window-padding-y` | `12` |
 | `tab-inherit-working-directory` | `false`. New tabs start at the project root. |
 | `macos-secure-input-indication` | `false`. The password bubble marks a password prompt instead. |
 | `background-opacity-cells` | `true`. The backgrounds that a program paints follow the window opacity. |
@@ -55,6 +61,7 @@ Macterm draws the window chrome itself. It ignores or forces these keys:
 
 | Key | Set it here instead |
 | --- | --- |
+| `theme`, `font-size`, `window-padding-x`, `window-padding-y` | Settings → Appearance → Terminal |
 | `background-opacity` | Settings → Appearance → Window opacity |
 | `background-blur` | Settings → Appearance → Blur |
 | titlebar, window-decoration, split-divider and quick-terminal keys | Settings |
