@@ -156,7 +156,7 @@ A row whose icon file is missing, or is not a PNG of 128×128 pixels, shows no i
 
 The search of a screen looks only in the rows that the listing gave. Some commands cannot list every item, for example the issues or pull requests of a large repository. For such a listing, set `query: true`. The command then also runs with the text that you type, so it can search for that text.
 
-- **The text is in `MACTERM_QUERY`.** Macterm removes the spaces at the start and the end. A run for no text gets an empty `MACTERM_QUERY`: the first run, <kbd>⌘R</kbd>, and a [panel](/docs/extensions#panels). Read the variable as `"$MACTERM_QUERY"`, as for an export.
+- **The text is in `MACTERM_QUERY`.** Macterm removes the spaces at the start and the end. A run for no text gets an empty `MACTERM_QUERY`: the first run, <kbd>⌘R</kbd>, and a [card](/docs/extensions#cards). Read the variable as `"$MACTERM_QUERY"`, as for an export.
 - **The run starts after a short pause in typing** (0.3 seconds). When you change the text before a run ends, Macterm stops that run, and its rows never show.
 - **The rows stay while the run is not finished.** The search looks in them while you type. The screen shows a spinner only when no row matches or when the run takes more than one second.
 - **The rows of the run join the rows of the first run.** The search looks in all of them. A row that is the same in both runs shows one time.
