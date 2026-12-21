@@ -272,12 +272,44 @@ const MONTHS = [
 // dropped, because v1.33.2 and v1.3.32 would then share `v1332`.
 const anchorForTag = (tag) => tag.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
+const CHEVRON_SVG =
+  `<svg class="ec-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>`;
+
+// Number of latest minor release series (e.g. v1.33.x, v1.32.x) shown expanded
+// in full prose at the top of /changelog; older series fold into native <details>.
+const EXPANDED_SERIES_COUNT = 2;
+
+// Minor series label for a release tag: `v1.33.2` -> `v1.33.x`.
+const seriesForTag = (tag) => {
+  const m = tag.match(/^(v\d+\.\d+)/);
+  return m ? `${m[1]}.x` : tag;
+};
+
+// Human-readable month span for a newest-first list of releases in one series.
+function formatDateSpan(releases) {
+  const newest = new Date(releases[0].publishedAt);
+  const oldest = new Date(releases[releases.length - 1].publishedAt);
+  const startMonth = MONTHS[oldest.getUTCMonth()];
+  const startYear = oldest.getUTCFullYear();
+  const endMonth = MONTHS[newest.getUTCMonth()];
+  const endYear = newest.getUTCFullYear();
+  if (startYear === endYear && startMonth === endMonth) {
+    return `${endMonth} ${endYear}`;
+  }
+  if (startYear === endYear) {
+    return `${startMonth} – ${endMonth} ${endYear}`;
+  }
+  return `${startMonth} ${startYear} – ${endMonth} ${endYear}`;
+}
+
 // Turn the references that GitHub links in a release into links here too: a
 // PR or compare URL gets GitHub's short label (`#229`, `v1.0.4...v1.0.5`), and
-// `(#666)` and `@user` link to the PR and the profile. Code spans are skipped,
-// so `@types/node` or `#1` in code stays literal.
+// `(#666)` and `@user` link to the PR and the profile. Matches both the current
+// repo and the pre-rename `thdxg/macterm` URLs. Code spans are skipped, so
+// `@types/node` or `#1` in code stays literal.
 function linkReferences(markdown) {
   const gh = `https://github.com/${REPO}`;
+  const ghMatch = `https://github\\.com/(?:${REPO.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}|thdxg/macterm)`;
   return markdown
     .split(/(`[^`\n]*`)/)
     .map((part, i) =>
@@ -285,11 +317,11 @@ function linkReferences(markdown) {
         ? part
         : part
             .replace(
-              new RegExp(`(^|[^\\w(\\[</])${gh}/(pull|issues)/(\\d+)\\b`, "g"),
+              new RegExp(`(^|[^\\w(\\[</])${ghMatch}/(pull|issues)/(\\d+)\\b`, "g"),
               (_, pre, kind, n) => `${pre}[#${n}](${gh}/${kind}/${n})`
             )
             .replace(
-              new RegExp(`(^|[^\\w(\\[</])${gh}/compare/([\\w.-]+\\.\\.\\.[\\w.-]+)`, "g"),
+              new RegExp(`(^|[^\\w(\\[</])${ghMatch}/compare/([\\w.-]+\\.\\.\\.[\\w.-]+)`, "g"),
               (_, pre, range) => `${pre}[${range}](${gh}/compare/${range})`
             )
             .replace(/(^|[\s(])#(\d+)\b/g, (_, pre, n) => `${pre}[#${n}](${gh}/pull/${n})`)
@@ -327,9 +359,7 @@ function renderChangelog(releases) {
     },
   });
 
-  const intro = `<h1>Changelog</h1>\n`;
-
-  const sections = releases.map((release) => {
+  const renderRelease = (release) => {
     anchor = anchorForTag(release.tag);
     seenAnchors.clear();
     const date = new Date(release.publishedAt);
@@ -342,14 +372,60 @@ function renderChangelog(releases) {
       // config. It is for the author, and escaped it would show as text.
       marked.parse(linkReferences(release.body.replace(/<!--[\s\S]*?-->/g, "")))
     );
-  });
+  };
 
-  return intro + sections.join("");
+  // Group releases by minor series in newest-first order.
+  const series = [];
+  const seriesIndex = new Map();
+  for (const release of releases) {
+    const name = seriesForTag(release.tag);
+    if (!seriesIndex.has(name)) {
+      seriesIndex.set(name, series.length);
+      series.push({ name, releases: [] });
+    }
+    series[seriesIndex.get(name)].releases.push(release);
+  }
+
+  const intro = `<h1>Changelog</h1>\n`;
+  const recent = series
+    .slice(0, EXPANDED_SERIES_COUNT)
+    .flatMap((group) => group.releases.map(renderRelease))
+    .join("");
+
+  const older = series.slice(EXPANDED_SERIES_COUNT);
+  if (!older.length) return intro + recent;
+
+  const archiveItems = older
+    .map((group) => {
+      const count = group.releases.length;
+      const countLabel = `${count} ${count === 1 ? "release" : "releases"}`;
+      const spanLabel = formatDateSpan(group.releases);
+      const body = group.releases.map(renderRelease).join("");
+      return (
+        `<details class="ec-series">\n` +
+        `  <summary class="ec-series-summary">` +
+        `<span class="ec-series-info"><span class="ec-series-name">${escapeHtml(group.name)}</span>` +
+        `<span class="ec-series-meta"> · ${escapeHtml(spanLabel)} · ${countLabel}</span></span>` +
+        `${CHEVRON_SVG}</summary>\n` +
+        `  <div class="ec-series-body">\n${body}  </div>\n` +
+        `</details>\n`
+      );
+    })
+    .join("");
+
+  return (
+    intro +
+    recent +
+    `<section class="ec-changelog-archive" aria-labelledby="older-series-heading">\n` +
+    `<h2 id="older-series-heading" class="ec-changelog-archive-title">Older release series</h2>\n` +
+    archiveItems +
+    `</section>\n`
+  );
 }
 
 // The changelog's index: every release, grouped by the month it came out in,
-// in the markup of the docs sidebar. Each link goes to the release's h2 on
-// this page, so a click scrolls to it.
+// inside native collapsible disclosure groups with only the latest month open
+// by default. Each link goes to the release's h2 on this page.
 function renderReleaseSidebar(releases) {
   const groups = [];
   for (const release of releases) {
@@ -357,15 +433,18 @@ function renderReleaseSidebar(releases) {
     const month = `${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
     if (groups.at(-1)?.name !== month) groups.push({ name: month, links: [] });
     groups.at(-1).links.push(
-      `        <a href="#${anchorForTag(release.tag)}">${escapeHtml(release.tag)}</a>`
+      `          <a href="#${anchorForTag(release.tag)}">${escapeHtml(release.tag)}</a>`
     );
   }
   return groups
     .map(
-      (g) =>
-        `      <div class="ec-sidebar-group">\n        <p class="ec-sidebar-label">${escapeHtml(
-          g.name
-        )}</p>\n${g.links.join("\n")}\n      </div>`
+      (g, i) =>
+        `      <details class="ec-sidebar-group ec-sidebar-month"${i === 0 ? " open" : ""}>\n` +
+        `        <summary class="ec-sidebar-month-summary">` +
+        `<span>${escapeHtml(g.name)} <span class="ec-sidebar-count">(${g.links.length})</span></span>` +
+        `${CHEVRON_SVG}</summary>\n` +
+        `        <div class="ec-sidebar-links">\n${g.links.join("\n")}\n        </div>\n` +
+        `      </details>`
     )
     .join("\n");
 }
@@ -412,6 +491,7 @@ function writeChangelog(template, releases) {
     .replaceAll("{{DESCRIPTION}}", () => escapeHtml(description))
     .replaceAll("{{CANONICAL}}", () => canonical)
     .replaceAll("{{SITE_URL}}", () => SITE_URL)
+    .replaceAll("{{NAV_LABEL}}", () => "Changelog")
     .replace("{{JSONLD}}", () => jsonld)
     .replace("<!-- SIDEBAR -->", () => renderReleaseSidebar(releases))
     // The sidebar lists releases here, not the docs, so the foot's link to
@@ -527,6 +607,7 @@ async function main() {
       .replaceAll("{{DESCRIPTION}}", () => escapeHtml(description))
       .replaceAll("{{CANONICAL}}", () => canonical)
       .replaceAll("{{SITE_URL}}", () => SITE_URL)
+      .replaceAll("{{NAV_LABEL}}", () => "Docs")
       .replace("{{JSONLD}}", () => jsonld)
       .replace("<!-- SIDEBAR -->", () => sidebar)
       .replace("<!-- CONTENT -->", () => content)
