@@ -34,9 +34,10 @@ Set these in **Settings → Appearance → Terminal**. They win over your Ghostt
 - **Light theme** and **Dark theme**: the theme when macOS is in light mode and in dark mode. Each menu lists the themes that Macterm bundles and the themes in `~/.config/ghostty/themes`. The themes of its own mode come first. Type a name to go to it.
 - While you move through a theme menu with the pointer or the arrow keys, the panes and the window show the highlighted theme. Click a theme to keep it. When you move off the menu or close it with no choice, Macterm goes back to your theme.
 - **Font**: the monospaced fonts of your Mac, each in its own font, and JetBrains Mono, the font that Macterm has built in. A font that macOS does not mark as monospaced is not in the menu. The bold and italic styles come from the same font. A character that the font does not have, for example Korean, Japanese or Chinese text, comes from the fonts of macOS.
-- **Font size**, **Horizontal padding** and **Vertical padding**, in points. A pane whose font size you changed with a key (<kbd>⌘</kbd><kbd>+</kbd>) keeps that size.
+- **Font size**, in points. A pane whose font size you changed with a key (<kbd>⌘</kbd><kbd>+</kbd>) keeps that size.
+- **Horizontal padding** and **Vertical padding**: two sliders, from 0 to 40 points. The panes change when you release the slider.
 
-The default of each theme is `eyesclosed`, the font is JetBrains Mono, the font size is 16 and the padding is 12. The first time that you start this version, Macterm copies the theme, the first font family, the font size and the padding of your Ghostty config into these settings, so the look stays the same. Macterm does not copy a font family, a font size or a padding from a file that a `config-file` line includes, or a padding with two values (`window-padding-x = 2,8`). Other color keys of your config, such as `background` or `palette`, still apply over the theme.
+The default of each theme is `eyesclosed`, the font is JetBrains Mono, the font size is 16 and the padding is 12. The first time that you start this version, Macterm copies the theme, the first font family, the font size and the padding of your Ghostty config into these settings, so the look stays the same. Macterm does not copy a font family, a font size or a padding from a file that a `config-file` line includes, or a padding with two values (`window-padding-x = 2,8`). A padding of more than 40 becomes 40. Other color keys of your config, such as `background` or `palette`, still apply over the theme.
 
 ## Defaults that differ from Ghostty
 
