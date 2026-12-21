@@ -174,7 +174,7 @@ When you quit the editor, its split or tab closes. Paths that a [remote project]
 A Markdown file (`.md` or `.markdown`) can show in a preview pane, with its headings, lists, tables, links and code drawn. The pane splits, zooms and closes as a terminal pane does.
 
 - To preview a file, run **Preview Markdown File…** (<kbd>⌘⇧M</kbd>) from the command palette or the **File** menu, and select the file.
-- Each Markdown file that you open with Macterm shows in a preview pane. This applies to a double-click in Finder, **Open With → Macterm**, `open -a Macterm README.md` and **Files** in the command palette. The setting **Preview Markdown files** in **Settings → General → Opening Text Files** controls this. It is on by default. If you turn it off, such a file opens in your editor, as every other text file does.
+- **Preview Markdown files** in **Settings → General → Opening Text Files** is on by default. Then each Markdown file that you open with Macterm shows in a preview pane. This applies to a double-click in Finder, **Open With → Macterm** and `open -a Macterm README.md`. It also applies to a Markdown file that you select in **Files** in the command palette. If you turn the setting off, such a file opens in your editor, as every other text file does.
 - A <kbd>⌘</kbd>-click on a path in a pane does not use this setting.
 - In **Files**, hold <kbd>⌥</kbd> to open a Markdown file with its default app.
 

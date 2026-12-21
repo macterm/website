@@ -18,7 +18,7 @@ A preview pane is a pane, as a terminal pane is. It splits, resizes, zooms, move
 | --- | --- |
 | **Preview Markdown File…** (<kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd>), from the command palette or the **File** menu | Select a file in the open panel. The panel starts in the folder of the focused pane. |
 | A double-click in Finder, **Open With → Macterm** or `open -a Macterm README.md` | A preview pane in the project that contains the file, if **Preview Markdown files** is on (the default). If it is off, your editor. See [Preview Markdown files](/docs/configuration#preview-markdown-files). |
-| **Files** in the command palette | A preview pane next to the focused pane, if **Preview Markdown files** is on. If it is off, your editor. Hold <kbd>⌥</kbd> to open the file with its default app. |
+| **Files** in the command palette | A preview pane (see where it opens below), if **Preview Markdown files** is on. If it is off, your editor. Hold <kbd>⌥</kbd> to open the file with its default app. |
 | `macterm preview open README.md` | A preview pane. See [From the CLI](#from-the-cli). |
 | A link to another Markdown file in a preview pane | The same pane shows the file. |
 | A `markdown:` pane in a [layout file](/docs/declarative-layouts) | A preview pane when you apply the layout. |
