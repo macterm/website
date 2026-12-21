@@ -161,6 +161,17 @@ You can double-click such a file, open it with **Open With → Macterm**, or run
 
 When you quit the editor, its split or tab closes. Paths that a [remote project](/docs/remote-projects) prints do not open in the editor, because the file is on the host.
 
+### Preview Markdown files
+
+A Markdown file (`.md` or `.markdown`) can show in a preview pane, with its headings, lists, tables, links and code drawn. The pane splits, zooms and closes as a terminal pane does.
+
+- To preview a file, run **Preview Markdown File…** (<kbd>⌘⇧M</kbd>) from the command palette or the **File** menu, and select the file.
+- To preview each Markdown file that you open with Macterm, go to **Settings → General → Opening Text Files** and turn on **Preview Markdown files**. This applies to a double-click in Finder, **Open With → Macterm** and `open -a Macterm README.md`. The setting is off by default. Then such a file opens in your editor, as every other text file does.
+- A <kbd>⌘</kbd>-click on a path in a pane does not use this setting.
+- **Files** in the command palette opens a Markdown file in your editor, as every other text file. Hold <kbd>⌥</kbd> to open it with its default app.
+
+To edit the file, click the pencil button (**Edit**) at the top-right of the preview pane, or press <kbd>⌘E</kbd> in the pane. The file opens in your editor, in a new split or a new tab as **Open in** sets.
+
 ### Text file types
 
 **Set Macterm as Default App…** makes Macterm the default app for the files with these extensions. macOS keeps a default app for each file type, so Macterm sets each type in the list. Some extensions share one type, for example `.yaml` and `.yml`.
