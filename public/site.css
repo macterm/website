@@ -1,0 +1,163 @@
+/* Site-specific overrides for the Macterm landing page.
+   Loaded after /components/bundle.css so vendored design-system/ files stay untouched.
+   Uses only eyesclosed design tokens. */
+
+/* ── Feature section header + inline docs link ───────────────────────── */
+.ec-reel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  flex-wrap: wrap;
+}
+
+.ec-reel-head-text {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.ec-reel-head-text h3 {
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.ec-reel-head-text p {
+  margin-top: var(--space-1);
+  color: var(--fg-muted);
+}
+
+.ec-reel-doc {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--fg-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.ec-reel-doc:hover {
+  color: var(--fg);
+}
+
+.ec-reel-doc:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ── Floating desktop playback controls ──────────────────────────────── */
+.ec-reel-controls {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  /* Widen the clear viewing band so at least 80% of the reel pane renders at full opacity. */
+  .ec-reel {
+    --ec-fade: clamp(48px, 10%, 88px);
+    --ec-fade-top: var(--ec-fade);
+    --ec-fade-bottom: var(--ec-fade);
+  }
+
+  .ec-reel-controls {
+    position: absolute;
+    right: var(--space-4);
+    bottom: var(--space-4);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 6px;
+    border: 1px solid var(--shade);
+    border-radius: var(--radius-lg);
+    background: var(--lid);
+    background: color-mix(in srgb, var(--lid) 92%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    color: var(--fg);
+  }
+
+  .ec-reel-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: transparent;
+    color: var(--ash);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: color 0.15s, background-color 0.15s;
+  }
+
+  .ec-reel-btn:hover {
+    color: var(--fg);
+    background: color-mix(in srgb, var(--shade) 45%, transparent);
+  }
+
+  .ec-reel-btn:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
+  }
+
+  .ec-reel-btn svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+
+  .ec-reel-counter {
+    padding: 0 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+    color: var(--fg);
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .ec-reel-sep {
+    width: 1px;
+    height: 16px;
+    margin: 0 4px;
+    background: var(--shade);
+    flex: none;
+  }
+
+  .ec-reel-toggle {
+    gap: 6px;
+    padding: 0 10px;
+    color: var(--fg);
+  }
+
+  .ec-reel-toggle svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .ec-reel-toggle .ec-reel-icon-play,
+  .ec-reel-toggle[aria-pressed="true"] .ec-reel-icon-pause {
+    display: none;
+  }
+
+  .ec-reel-toggle[aria-pressed="true"] .ec-reel-icon-play {
+    display: block;
+  }
+}

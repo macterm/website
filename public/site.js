@@ -102,9 +102,28 @@ const smoothPane = (pane, home, endless, drift = 0) => {
   let quietUntil = performance.now() + DELAY;
   let driftFrame = 0;
   let driftLast = 0;
+  const frameEl = pane.closest(".ec-split-frame") || pane;
+  let hovered = pane.matches(":hover");
+  let focused = frameEl.contains(document.activeElement);
+  let manualPaused = false;
   const reader = () => {
     quietUntil = performance.now() + IDLE;
   };
+
+  pane.addEventListener("pointerenter", () => {
+    hovered = true;
+  });
+  pane.addEventListener("pointerleave", () => {
+    hovered = false;
+    reader();
+  });
+  frameEl.addEventListener("focusin", () => {
+    focused = true;
+  });
+  frameEl.addEventListener("focusout", (e) => {
+    focused = frameEl.contains(e.relatedTarget);
+    if (!focused) reader();
+  });
 
   const edge = () => {
     pane.toggleAttribute("data-scrolled", pinned.matches && Math.abs(pane.scrollTop - home()) > 1);
@@ -133,7 +152,8 @@ const smoothPane = (pane, home, endless, drift = 0) => {
     }
     const dt = Math.min(now - driftLast, 64);
     driftLast = now;
-    if (!frame && now >= quietUntil) {
+    const paused = manualPaused || hovered || focused || pane.matches(":hover");
+    if (!frame && !paused && now >= quietUntil) {
       at = target = Math.min(at + (drift * dt) / 1000, limit());
       pane.scrollTop = at;
     }
@@ -215,6 +235,23 @@ const smoothPane = (pane, home, endless, drift = 0) => {
 
   return {
     edge,
+    reader,
+    scrollTo,
+    target() {
+      return frame ? target : pane.scrollTop;
+    },
+    isPaused() {
+      return manualPaused;
+    },
+    setPaused(next, resumeFocus = false) {
+      manualPaused = Boolean(next);
+      if (!manualPaused) {
+        if (resumeFocus) focused = false;
+        quietUntil = performance.now();
+        driftLast = performance.now();
+        wake();
+      }
+    },
     shift(dy) {
       at += dy;
       target += dy;
@@ -382,13 +419,37 @@ const smoothPane = (pane, home, endless, drift = 0) => {
   const pinned = window.matchMedia("(min-width: 1024px)");
   // Reduce Motion means "do not move on your own", so the poster stays.
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const baseSections = [...list.querySelectorAll(".ec-section")];
+  const total = baseSections.length;
+  baseSections.forEach((section, index) => {
+    section.dataset.featureIndex = String(index);
+  });
+
   const lap = list.cloneNode(true);
   lap.dataset.lap = "";
   lap.setAttribute("aria-hidden", "true");
-  lap.inert = true;
+  lap.querySelectorAll("a, button").forEach((el) => el.setAttribute("tabindex", "-1"));
+
+  const frameEl = panel.closest(".ec-split-frame");
+  const prevBtn = frameEl && frameEl.querySelector("[data-reel-prev]");
+  const nextBtn = frameEl && frameEl.querySelector("[data-reel-next]");
+  const toggleBtn = frameEl && frameEl.querySelector("[data-reel-toggle]");
+  const toggleLabel = frameEl && frameEl.querySelector("[data-reel-toggle-label]");
+  const counterEl = frameEl && frameEl.querySelector("[data-reel-counter]");
+
+  let activeIndex = 0;
+  const formatCounter = (idx) =>
+    `${String(idx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+  const renderCounter = (idx) => {
+    activeIndex = ((idx % total) + total) % total;
+    if (counterEl) counterEl.textContent = formatCounter(activeIndex);
+  };
+  renderCounter(0);
 
   const clips = () => panel.querySelectorAll("[data-demo]");
+  const allSections = () => [...panel.querySelectorAll(".ec-section")];
   const shown = new Set();
+  const visibleSections = new Set();
   const start = (v) => {
     if (v.preload !== "auto") v.preload = "auto";
     const started = v.play();
@@ -402,12 +463,34 @@ const smoothPane = (pane, home, endless, drift = 0) => {
     });
   };
 
+  const syncActiveSection = () => {
+    if (!visibleSections.size || !pinned.matches) return;
+    const panelRect = panel.getBoundingClientRect();
+    const mid = panelRect.top + panelRect.height / 2;
+    let best = null;
+    let bestDist = Infinity;
+    visibleSections.forEach((section) => {
+      const r = section.getBoundingClientRect();
+      const dist = Math.abs((r.top + r.bottom) / 2 - mid);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = section;
+      }
+    });
+    if (best && best.dataset.featureIndex !== undefined) {
+      renderCounter(Number(best.dataset.featureIndex));
+    }
+  };
+
   // The pane scrolls on desktops and the window below 1024px, so the
   // observer's root follows the layout.
   let watch = null;
+  let sectionWatch = null;
   const observe = () => {
     if (watch) watch.disconnect();
+    if (sectionWatch) sectionWatch.disconnect();
     shown.clear();
+    visibleSections.clear();
     watch = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => (e.isIntersecting ? shown.add(e.target) : shown.delete(e.target)));
@@ -416,7 +499,18 @@ const smoothPane = (pane, home, endless, drift = 0) => {
       { root: pinned.matches ? panel : null, threshold: 0.35 },
     );
     clips().forEach((v) => watch.observe(v));
+    sectionWatch = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) =>
+          e.isIntersecting ? visibleSections.add(e.target) : visibleSections.delete(e.target),
+        );
+        syncActiveSection();
+      },
+      { root: pinned.matches ? panel : null, threshold: [0, 0.25, 0.5, 0.75, 1] },
+    );
+    allSections().forEach((s) => sectionWatch.observe(s));
     sync();
+    syncActiveSection();
   };
 
   // The reel's start: the scrollTop that centers the first feature in the
@@ -426,6 +520,24 @@ const smoothPane = (pane, home, endless, drift = 0) => {
     return list.offsetTop + first.offsetHeight / 2 - panel.clientHeight / 2;
   };
   const smooth = smoothPane(panel, home, true, 24);
+
+  const syncToggle = () => {
+    if (!toggleBtn) return;
+    const paused = smooth.isPaused() || still.matches;
+    toggleBtn.setAttribute("aria-pressed", String(paused));
+    toggleBtn.setAttribute("aria-label", paused ? "Play feature reel" : "Pause feature reel");
+    if (toggleLabel) toggleLabel.textContent = paused ? "Play" : "Pause";
+  };
+  syncToggle();
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      if (still.matches) return;
+      const nextPaused = !smooth.isPaused();
+      smooth.setPaused(nextPaused, !nextPaused);
+      syncToggle();
+    });
+  }
 
   // Keep at least three pane heights of features on each side of the
   // reader. One lap is many times that, so this adds one lap at a time.
@@ -437,6 +549,7 @@ const smoothPane = (pane, home, endless, drift = 0) => {
       const next = lap.cloneNode(true);
       panel.insertBefore(next, end);
       next.querySelectorAll("[data-demo]").forEach((v) => watch.observe(v));
+      next.querySelectorAll(".ec-section").forEach((s) => sectionWatch.observe(s));
     }
     for (let i = 0; i < 4; i++) {
       if (panel.scrollTop > room) break;
@@ -444,12 +557,46 @@ const smoothPane = (pane, home, endless, drift = 0) => {
       const next = lap.cloneNode(true);
       panel.insertBefore(next, panel.firstElementChild);
       next.querySelectorAll("[data-demo]").forEach((v) => watch.observe(v));
+      next.querySelectorAll(".ec-section").forEach((s) => sectionWatch.observe(s));
       const dy = list.offsetTop - before;
       panel.scrollTop += dy;
       smooth.shift(dy);
     }
   };
   panel.addEventListener("scroll", fill, { passive: true });
+  panel.addEventListener("scroll", syncActiveSection, { passive: true });
+
+  const stepFeature = (delta) => {
+    if (!pinned.matches) return;
+    fill();
+    const sections = allSections();
+    if (!sections.length) return;
+    const panelRect = panel.getBoundingClientRect();
+    const targetCenter = smooth.target() + panel.clientHeight / 2;
+    let closestIdx = 0;
+    let closestDist = Infinity;
+    for (let i = 0; i < sections.length; i++) {
+      const r = sections[i].getBoundingClientRect();
+      const center = r.top - panelRect.top + panel.scrollTop + r.height / 2;
+      const dist = Math.abs(center - targetCenter);
+      if (dist < closestDist) {
+        closestDist = dist;
+        closestIdx = i;
+      }
+    }
+    const nextIdx = Math.max(0, Math.min(sections.length - 1, closestIdx + delta));
+    const dest = sections[nextIdx];
+    const destRect = dest.getBoundingClientRect();
+    const destCenter = destRect.top - panelRect.top + panel.scrollTop + destRect.height / 2;
+    smooth.reader();
+    smooth.scrollTo(destCenter - panel.clientHeight / 2);
+    if (dest.dataset.featureIndex !== undefined) {
+      renderCounter(Number(dest.dataset.featureIndex));
+    }
+  };
+
+  if (prevBtn) prevBtn.addEventListener("click", () => stepFeature(-1));
+  if (nextBtn) nextBtn.addEventListener("click", () => stepFeature(1));
 
   // Where the script last put the reader. The web fonts can arrive after the
   // first layout and re-flow the laps above, which moves the list down; if
@@ -464,6 +611,7 @@ const smoothPane = (pane, home, endless, drift = 0) => {
     placedAt = panel.scrollTop;
     smooth.settle();
     smooth.edge();
+    renderCounter(0);
   };
   const layout = () => {
     observe();
@@ -477,7 +625,10 @@ const smoothPane = (pane, home, endless, drift = 0) => {
       if (pinned.matches && panel.scrollTop === placedAt) place();
     });
   }
-  still.addEventListener("change", sync);
+  still.addEventListener("change", () => {
+    sync();
+    syncToggle();
+  });
   // A tab opened in the background rejects every play(); start the visible
   // clips when the visitor comes to it.
   document.addEventListener("visibilitychange", sync);
