@@ -62,7 +62,7 @@ The grammar is `macterm <noun> <verb> [options]`. A noun with no verb means `lis
 | `widget done` | Locks the widget that you edit. |
 | `widget remove <widget> [--force]` | Removes a widget and ends its shell. Can return [`busy`](#when-a-close-answers-busy) when a program runs in it. |
 | `palette list` | Lists the palettes of the installed [extensions](/docs/extensions), in `~/.config/macterm/extensions`. It reads them again each time. It shows the id (`<extension>/<file>`), the keybind, and the name of the palette or the error that stopped Macterm from reading the file. Each problem of a palette that reads, such as an icon that is not an SF Symbol or an icon file that is missing, is a line of its own under the palette. |
-| `pane list [--project P] [--tab T]` | Lists panes with refs, session names, cwd, foreground process and execution state. |
+| `pane list [--project P] [--tab T]` | Lists panes with refs, session names, cwd, foreground process and execution state. A [preview pane](/docs/markdown-preview#from-the-cli) shows its file name in place of the process, and has no session and no state. |
 | `pane inspect [target]` | Shows a snapshot of the terminal state of a pane. |
 | `pane dump [--scrollback] [target]` | Prints the terminal text of a pane. It prints text only, so you can use it in a pipeline. |
 | `pane split [--direction right\|left\|down\|up\|auto] [--run CMD] [--no-focus] [target]` | Splits a pane. The new pane gets the cwd of the pane. `auto` selects the longer axis. `--no-focus` keeps the current focus and zoom. |
