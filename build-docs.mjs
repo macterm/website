@@ -26,7 +26,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { Marked } from "marked";
+import { Marked, Renderer } from "marked";
 import { lastModifiedDates, LASTMOD_FILE, LANDING_SOURCE, pageSource } from "./lastmod.mjs";
 import { fetchReleases, RELEASES_FILE, REPO } from "./releases.mjs";
 import { PAGES_DIR, requireCheckout } from "./content.mjs";
@@ -188,6 +188,9 @@ function buildRenderer(seenAnchors) {
           )}</span>${copy}</div>${pre}</div>`
         : `<div class="ec-code" data-block>${pre}${copy}</div>`;
     },
+    table(token) {
+      return `<div class="ec-table-wrap">${Renderer.prototype.table.call(this, token)}</div>`;
+    },
   };
 }
 
@@ -272,12 +275,18 @@ const MONTHS = [
 // dropped, because v1.33.2 and v1.3.32 would then share `v1332`.
 const anchorForTag = (tag) => tag.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
+const LEGACY_REPOS = ["thdxg/macterm"];
+
 // Turn the references that GitHub links in a release into links here too: a
 // PR or compare URL gets GitHub's short label (`#229`, `v1.0.4...v1.0.5`), and
 // `(#666)` and `@user` link to the PR and the profile. Code spans are skipped,
 // so `@types/node` or `#1` in code stays literal.
 function linkReferences(markdown) {
   const gh = `https://github.com/${REPO}`;
+  const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const repoUrls = [REPO, ...LEGACY_REPOS]
+    .map((r) => escapeRe(`https://github.com/${r}`))
+    .join("|");
   return markdown
     .split(/(`[^`\n]*`)/)
     .map((part, i) =>
@@ -285,11 +294,11 @@ function linkReferences(markdown) {
         ? part
         : part
             .replace(
-              new RegExp(`(^|[^\\w(\\[</])${gh}/(pull|issues)/(\\d+)\\b`, "g"),
+              new RegExp(`(^|[^\\w(\\[</])(?:${repoUrls})/(pull|issues)/(\\d+)\\b`, "g"),
               (_, pre, kind, n) => `${pre}[#${n}](${gh}/${kind}/${n})`
             )
             .replace(
-              new RegExp(`(^|[^\\w(\\[</])${gh}/compare/([\\w.-]+\\.\\.\\.[\\w.-]+)`, "g"),
+              new RegExp(`(^|[^\\w(\\[</])(?:${repoUrls})/compare/([\\w.-]+\\.\\.\\.[\\w.-]+)`, "g"),
               (_, pre, range) => `${pre}[${range}](${gh}/compare/${range})`
             )
             .replace(/(^|[\s(])#(\d+)\b/g, (_, pre, n) => `${pre}[#${n}](${gh}/pull/${n})`)
@@ -309,6 +318,7 @@ function renderChangelog(releases) {
   marked.use({
     renderer: {
       code: base.code,
+      table: base.table,
       // Every release has a "What's New", so a heading's anchor starts with
       // its release's: /changelog#v1-33-2-fixes.
       heading({ tokens, depth, text }) {

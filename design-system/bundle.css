@@ -92,6 +92,7 @@
   text-decoration-thickness: 1px; text-underline-offset: 4px;
   transition: color 0.2s, text-decoration-color 0.2s;
 }
+.ec-prose a { overflow-wrap: anywhere; }
 .ec-link:hover, .ec-section p a:hover, .ec-prose a:hover { color: var(--fg); text-decoration-color: var(--fg); }
 .ec-link--plain { text-decoration: none; }
 .ec-link--plain:hover { text-decoration: underline; }
@@ -162,7 +163,9 @@ a.ec-entry-title:hover { text-decoration: underline; text-decoration-thickness: 
 }
 .ec-code pre { margin: 0; padding: var(--space-4) calc(var(--space-4) + 28px) var(--space-4) var(--space-4); overflow-x: auto; scrollbar-width: thin; }
 .ec-code code { font-size: inherit; color: inherit; }
-.ec-code-caption { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: 6px var(--space-2) 0 var(--space-4); font-size: 13px; line-height: 28px; color: var(--fg-muted); }
+.ec-code-caption { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); padding: 6px var(--space-2) 0 var(--space-4); font-size: 13px; line-height: 20px; color: var(--fg-muted); }
+.ec-code-caption > span { min-width: 0; overflow-wrap: anywhere; padding: 4px 0; }
+.ec-code-caption .ec-copy { flex: none; }
 .ec-code-caption ~ pre { padding-top: var(--space-1); padding-right: var(--space-4); }
 .ec-copy { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--fg-muted); cursor: pointer; transition: color 0.2s, background 0.2s; }
 .ec-copy:hover { color: var(--fg); background: var(--shade); }
@@ -194,6 +197,7 @@ a.ec-entry-title:hover { text-decoration: underline; text-decoration-thickness: 
 
 /* ── Prose ───────────────────────────────────────────────────────────── */
 .ec-prose { max-width: var(--width-text); }
+.ec-prose :not(pre) > code { overflow-wrap: anywhere; }
 .ec-prose > * + * { margin-top: var(--space-6); }
 .ec-prose h1 { font-size: clamp(24px, 0.6vw + 21px, 30px); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; color: var(--fg); }
 .ec-prose h1 + p { color: var(--fg-muted); margin-top: var(--space-2); }
