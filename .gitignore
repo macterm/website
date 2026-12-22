@@ -9,6 +9,7 @@ public/sitemap.xml
 public/robots.txt
 public/img/
 public/changelog.html
+public/404.html
 
 # Written by `node lastmod.mjs` and `node releases.mjs` on the host for an
 # image build, which has no git history and no token. A checkout reads git and

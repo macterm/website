@@ -35,6 +35,7 @@
 
   <link rel="stylesheet" href="/tokens.css" />
   <link rel="stylesheet" href="/components/bundle.css" />
+  <link rel="stylesheet" href="/docs.css" />
 
   <script type="application/ld+json">{{JSONLD}}</script>
 </head>
@@ -50,7 +51,7 @@
   </div>
 
   <!-- The index, pinned to the left edge (generated: links to every page, current one marked) -->
-  <nav class="ec-docs-side" id="docs-index" aria-label="Docs">
+  <nav class="ec-docs-side" id="docs-index" aria-label="{{NAV_LABEL}}">
     <!-- The app icon is decoration: the link's text names Macterm. The
          design system draws a brand image at 40px, which is larger than the
          title it sits next to, so the inline size makes it 24px. -->
@@ -66,14 +67,18 @@
     </div>
   </nav>
 
-  <!-- The page, centered in the window on desktops -->
-  <main class="ec-docs-main">
-    <!-- content (rendered from this page's Markdown) -->
-    <article class="ec-prose">
+  <!-- The page, centered in the window on desktops (with right-rail TOC when present) -->
+  <div class="ec-docs-layout">
+    <main class="ec-docs-main">
+      <!-- content (rendered from this page's Markdown) -->
+      <article class="ec-prose">
+<!-- TOC_INLINE -->
 <!-- CONTENT -->
-    </article>
+      </article>
 <!-- PAGENAV -->
-  </main>
+    </main>
+<!-- TOC -->
+  </div>
 
   <!-- Desktops: the page fades out under these as it scrolls (site.js's docsFades) -->
   <div class="ec-docs-fade ec-docs-fade--top" aria-hidden="true"></div>
