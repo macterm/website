@@ -247,6 +247,61 @@ a.ec-entry-title:hover { text-decoration: underline; text-decoration-thickness: 
 .ec-sidebar-group { display: flex; flex-direction: column; gap: var(--space-1); }
 /* Group labels in haze (3.8:1, below 4.5 by choice; the links carry the meaning). */
 .ec-sidebar-label { color: var(--haze); margin-bottom: var(--space-2); }
+.ec-chevron {
+  width: 14px; height: 14px; flex: none; display: block;
+  fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform 0.18s ease-out;
+}
+.ec-sidebar-month { display: block; }
+.ec-sidebar-month-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+  padding: 2px 0; color: var(--fg-muted); cursor: pointer; list-style: none;
+  transition: color 0.2s;
+}
+.ec-sidebar-month-summary::-webkit-details-marker { display: none; }
+.ec-sidebar-month-summary:hover { color: var(--fg); }
+.ec-sidebar-month-summary .ec-chevron { color: var(--haze); }
+.ec-sidebar-month[open] > .ec-sidebar-month-summary .ec-chevron { transform: rotate(90deg); }
+.ec-sidebar-count { color: var(--haze); font-variant-numeric: tabular-nums; }
+.ec-sidebar-month[open] .ec-sidebar-count { display: none; }
+.ec-sidebar-links { display: flex; flex-direction: column; gap: var(--space-1); margin-top: var(--space-2); }
+
+/* ── Changelog archive: older minor release series ──────────────────── */
+.ec-changelog-archive {
+  margin-top: var(--space-14); padding-top: var(--space-10);
+  border-top: 1px solid var(--lid);
+}
+.ec-prose .ec-changelog-archive-title {
+  margin: 0 0 var(--space-4); font-size: 15px; line-height: 24px;
+  font-weight: 400; color: var(--fg-muted);
+}
+.ec-series {
+  border: 1px solid var(--lid); border-radius: var(--radius-sm);
+  background: var(--lid); overflow: hidden; transition: border-color 0.2s;
+}
+.ec-series + .ec-series { margin-top: var(--space-2); }
+.ec-series:hover { border-color: var(--shade); }
+.ec-series-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  padding: 12px var(--space-4); cursor: pointer; list-style: none;
+  font-size: 15px; line-height: 24px; letter-spacing: 0;
+}
+.ec-series-summary::-webkit-details-marker { display: none; }
+.ec-series-info { min-width: 0; }
+.ec-series-name { font-weight: 500; color: var(--fg); }
+.ec-series-meta { color: var(--fg-muted); }
+.ec-series-summary .ec-chevron { width: 16px; height: 16px; color: var(--haze); }
+.ec-series[open] > .ec-series-summary .ec-chevron { transform: rotate(90deg); }
+.ec-series-body {
+  padding: var(--space-6) var(--space-4);
+  background: var(--bg); border-top: 1px solid var(--lid);
+}
+.ec-series-body > * + * { margin-top: var(--space-6); }
+.ec-series-body > h2 { margin-top: var(--space-14); }
+.ec-series-body > h2:first-child { margin-top: 0; }
+.ec-series-body > h2 + *, .ec-series-body > h3 + * { margin-top: var(--space-2); }
+.ec-series-body > h2 + h3 { margin-top: var(--space-6); }
+.ec-series-body > * + blockquote { margin-top: var(--space-6); }
 .ec-docs-nav a, .ec-docs-side-foot a { color: var(--fg-muted); text-decoration: none; transition: color 0.2s; }
 .ec-docs-nav a:hover, .ec-docs-side-foot a:hover, .ec-docs-nav a[aria-current="page"] { color: var(--fg); }
 .ec-docs-side-foot { margin-top: auto; display: flex; flex-direction: column; gap: var(--space-1); }
@@ -332,12 +387,20 @@ a.ec-entry-title:hover { text-decoration: underline; text-decoration-thickness: 
   }
   .ec-docs-side {
     left: 0; right: 0; top: 96px; width: auto; z-index: 1;
-    padding: var(--space-4) var(--space-6) var(--space-10); background: var(--bg);
-    font-size: 22px; line-height: 30px; letter-spacing: -0.01em; gap: var(--space-10);
+    padding: var(--space-4) var(--space-6) var(--space-6); background: var(--bg);
+    overflow: hidden;
+    font-size: 16px; line-height: 24px; letter-spacing: 0; gap: var(--space-4);
   }
   .ec-docs-side > .ec-docs-brand { display: none; }
-  .ec-docs-nav { gap: var(--space-10); }
+  .ec-docs-nav {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    gap: var(--space-6); padding-bottom: var(--space-4);
+  }
   .ec-sidebar-group { gap: var(--space-2); }
+  .ec-docs-side-foot {
+    flex: none; margin-top: 0; padding-top: var(--space-4);
+    border-top: 1px solid var(--lid); gap: var(--space-2);
+  }
   .ec-docs-side[data-menu="closed"] { display: none; }
   .ec-docs:has(.ec-docs-side[data-menu="open"]) { overflow: hidden; height: 100vh; }
   .ec-docs-main { margin-left: 0; max-width: none; padding-top: var(--space-4); padding-bottom: var(--space-28); font-size: inherit; }

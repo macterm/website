@@ -261,6 +261,10 @@ const smoothPane = (pane, home, endless, drift = 0) => {
   };
   links.addEventListener("scroll", linksEdge, { passive: true });
   window.addEventListener("resize", linksEdge, { passive: true });
+  document.addEventListener("toggle", () => {
+    edge();
+    linksEdge();
+  }, true);
   linksEdge();
 })();
 
@@ -282,12 +286,33 @@ const smoothPane = (pane, home, endless, drift = 0) => {
   let current = -1;
   let frame = 0;
 
+  const isVisible = (el) => el.getClientRects().length > 0 && !el.closest("details:not([open])");
+
+  // Open every enclosing <details> so a heading or sidebar link inside a
+  // collapsed archive group becomes visible before scrolling to it.
+  const openDetailsFor = (el) => {
+    let opened = false;
+    let node = el && el.parentElement;
+    while (node) {
+      if (node.tagName === "DETAILS" && !node.open) {
+        node.open = true;
+        opened = true;
+      }
+      node = node.parentElement;
+    }
+    return opened;
+  };
+
   const pick = () => {
     const line = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + 8;
     let i = 0;
-    for (let j = 0; j < heads.length && heads[j].getBoundingClientRect().top <= line; j++) i = j;
+    for (let j = 0; j < heads.length; j++) {
+      if (!isVisible(heads[j])) continue;
+      if (heads[j].getBoundingClientRect().top <= line) i = j;
+      else break;
+    }
     if (window.scrollY >= root.scrollHeight - window.innerHeight - 1) {
-      const target = heads.findIndex((h) => "#" + h.id === location.hash);
+      const target = heads.findIndex((h) => "#" + h.id === location.hash && isVisible(h));
       const top = target < 0 ? -1 : heads[target].getBoundingClientRect().top;
       if (top >= 0 && top < window.innerHeight) i = target;
     }
@@ -296,11 +321,11 @@ const smoothPane = (pane, home, endless, drift = 0) => {
 
   // Keep the marked link in the index's own view. The index scrolls by
   // itself (it is fixed), so its scrollTop moves, never the window's: the
-  // links on desktops, the whole menu on phones. A closed phone menu has no
-  // boxes. (offsetParent cannot tell: a fixed element has none.) The margin
-  // clears the links' 64px fade.
+  // links on desktops, the whole menu on phones. A closed phone menu or a
+  // collapsed month group has no boxes. (offsetParent cannot tell: a fixed
+  // element has none.) The margin clears the links' 64px fade.
   const reveal = (link) => {
-    if (!side || !side.getClientRects().length) return;
+    if (!side || !side.getClientRects().length || !isVisible(link)) return;
     const scroller = nav && nav.scrollHeight > nav.clientHeight + 1 ? nav : side;
     const box = scroller.getBoundingClientRect();
     const r = link.getBoundingClientRect();
@@ -325,6 +350,7 @@ const smoothPane = (pane, home, endless, drift = 0) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       history.pushState(null, "", link.hash);
+      openDetailsFor(heads[i]);
       gliding = still.matches ? -1 : i;
       heads[i].scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" });
       clearTimeout(glideEnd);
@@ -333,6 +359,24 @@ const smoothPane = (pane, home, endless, drift = 0) => {
     });
   });
   window.addEventListener("scrollend", land);
+
+  const revealHash = () => {
+    if (!location.hash || location.hash.length < 2) return;
+    let id;
+    try {
+      id = decodeURIComponent(location.hash.slice(1));
+    } catch {
+      id = location.hash.slice(1);
+    }
+    const target = document.getElementById(id);
+    if (!target) return;
+    const opened = openDetailsFor(target);
+    const idx = heads.findIndex((h) => h.id === id || id.startsWith(h.id + "-"));
+    if (idx >= 0) openDetailsFor(links[idx]);
+    if (opened) {
+      target.scrollIntoView({ behavior: "auto", block: "start" });
+    }
+  };
 
   const mark = () => {
     frame = 0;
@@ -348,7 +392,12 @@ const smoothPane = (pane, home, endless, drift = 0) => {
   };
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", schedule, { passive: true });
-  window.addEventListener("hashchange", schedule);
+  window.addEventListener("hashchange", () => {
+    revealHash();
+    schedule();
+  });
+  document.addEventListener("toggle", schedule, true);
+  revealHash();
   mark();
 })();
 
