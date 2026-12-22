@@ -20,7 +20,7 @@ Each of these actions adds the folder as a new project and selects the project. 
 - Drop a folder on the Macterm sidebar. If you drop a folder on a terminal pane, Macterm types its path, as before.
 - Run `open -a Macterm ~/code/myproject`.
 
-A file that you open with **Open With**, drop on the Dock icon, or pass to `open -a` goes to your terminal editor. See [Open files in your terminal editor](/docs/configuration#open-files-in-your-terminal-editor). If **Preview Markdown files** is on, a Markdown file shows in a preview pane. See [Preview Markdown files](/docs/configuration#preview-markdown-files). If the Finder service is missing, turn it on in System Settings → Keyboard → Keyboard Shortcuts → Services → Files and Folders.
+A file that you open with **Open With**, drop on the Dock icon, or pass to `open -a` goes to your terminal editor. See [Open files in your terminal editor](/docs/configuration#open-files-in-your-terminal-editor). If **Preview Markdown files** is on (the default), a Markdown file shows in a preview pane. See [Preview Markdown files](/docs/configuration#preview-markdown-files). If the Finder service is missing, turn it on in System Settings → Keyboard → Keyboard Shortcuts → Services → Files and Folders.
 
 ## Dock menu
 
