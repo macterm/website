@@ -100,7 +100,35 @@ A card runs its node alone. It gets no `export:` of a node above it. If a node u
 
 To give each row short text and a colored dot, add [`detail:` and `state:`](/docs/extension-palettes#detail-and-state) to the listing.
 
-Cards are for local projects. A [remote project](/docs/remote-projects) shows no cards yet.
+Extension cards show only for a local project with a folder. A [remote project](/docs/remote-projects) shows no extension cards.
+
+### When a card runs
+
+A card runs its command only when all of these are true:
+
+- The project screen shows the card.
+- Macterm is the active app.
+- The window is on the screen. A window that is minimized, on a different space or under other windows runs nothing.
+
+The card runs when it comes into view, when Macterm becomes active again and when its window is on the screen again. Then it runs again each `every:` after its last run ends. A card has one run at a time. If a run takes longer than `every:`, the card does not start a second run.
+
+A run is the same as the run in the palette. First the `when:` of the palette runs, then the `list:` of the node. The run starts in the folder of the project, and has 30 seconds to finish (10 seconds for `when:`).
+
+### What a card shows
+
+Before its first run ends, a card shows a spinner. A card always shows, also when it cannot run:
+
+| Result | The card shows |
+| --- | --- |
+| The command lists no rows | **Nothing to show** |
+| The `when:` of the palette fails | Its `unavailable:` text. The card hides the rows of earlier runs. |
+| The command fails | What it wrote to stderr, or `The command exited with status <n>.` |
+| The command does not end in 30 seconds | `The command did not finish within 30 seconds.` |
+| The command fails, and a program of `requires:` is not on the `PATH` | `Needs <program>` |
+
+When a failed run comes after a run that gave rows, the card keeps the old rows. A warning sign shows next to the title, and the error is its help text.
+
+To show a reason in place of **Nothing to show**, end the command with a status that is not 0, and write one short line to stderr.
 
 ### A card example
 
@@ -140,7 +168,7 @@ A stats card shows each row as a number with a label. The `detail:` of the row i
 
 The command gives the number. Macterm does not count the rows. Thus the number must be exact: a count of a list that the command cuts is wrong (`gh pr list` lists 30 pull requests by default).
 
-A small card shows the first stat. A medium or a large card shows the first two, side by side. When the window is narrow and the cards are one under the other, a small card also shows two. A row with no `detail:` value shows no stat, and a card with no stat does not show. Click the stats to open the palette at the node of the card.
+A small card shows the first stat. A medium or a large card shows the first two, side by side. When the window is narrow and the cards are one under the other, a small card also shows two. A row with no `detail:` value shows no stat. A card with no stat shows **Nothing to show**, or the error of its last run. Click the stats to open the palette at the node of the card.
 
 This makes a **Notes** extension with a stats card. It counts the `TODO` and `FIXME` notes in the files of the repository:
 
