@@ -35,6 +35,7 @@ const INDEX = join(here, "public", "index.html");
 const DOCS_DIR = join(here, "public", "docs");
 const SITEMAP = join(here, "public", "sitemap.xml");
 const CHANGELOG = join(here, "public", "changelog.html");
+const NOT_FOUND = join(here, "public", "404.html");
 
 // Kept in step with build-docs.mjs's own constant; invariant 2 is what makes a
 // disagreement between the two an error rather than a silent inconsistency.
@@ -207,6 +208,45 @@ function checkChangelog() {
   }
 }
 
+// ---- 3c. The 404 page is branded, noindex, and omitted from the sitemap ----
+function checkNotFound() {
+  let html;
+  try {
+    html = readFileSync(NOT_FOUND, "utf8");
+  } catch {
+    problems.push(`check-seo: ${NOT_FOUND} is missing — run build:docs first`);
+    return;
+  }
+  if (!/<meta name="robots" content="noindex, follow" \/>/.test(html)) {
+    problems.push("404.html: missing noindex, follow robots meta tag");
+  }
+  if (/<link rel="canonical"/.test(html)) {
+    problems.push("404.html: must not include a canonical link");
+  }
+  if (/<script type="application\/ld\+json">/.test(html)) {
+    problems.push("404.html: must not include JSON-LD structured data");
+  }
+  if (/\{\{[A-Z_]+\}\}/.test(html)) {
+    problems.push("404.html: contains an unreplaced template placeholder");
+  }
+  if (!html.includes('href="/"')) {
+    problems.push("404.html: missing link to /");
+  }
+  if (!html.includes('href="/docs/"')) {
+    problems.push("404.html: missing link to /docs/");
+  }
+
+  let xml;
+  try {
+    xml = readFileSync(SITEMAP, "utf8");
+  } catch {
+    return;
+  }
+  if (/\/404(?:\.html)?<\/loc>/.test(xml)) {
+    problems.push("sitemap.xml: must not include 404 page");
+  }
+}
+
 // ---- 4. Every sitemap entry carries a lastmod -----------------------------
 function checkSitemapLastmod() {
   let xml;
@@ -241,6 +281,7 @@ checkFaqMirrorsMarkup(index);
 checkLandingOrigin(index);
 checkDocsPages();
 checkChangelog();
+checkNotFound();
 checkSitemapLastmod();
 
 if (problems.length) {
