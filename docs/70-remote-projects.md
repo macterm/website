@@ -133,7 +133,7 @@ If your SSH key asks for Touch ID at each login, one login is enough for all pan
 
 ### Old sessions
 
-Macterm 1 ran a zmx session on the host for each pane. Macterm 2 does not use them: at the first start, each remote pane starts a new session in the project directory. The old sessions keep running on the host. To see and end them, run `zmx ls` and `zmx kill` on the host.
+Macterm 1 ran a zmx session on the host for each pane. Macterm 2 does not use them: at the first start, each remote pane starts a new session in the project directory. The old sessions keep running on the host. To end them, click **End Old Sessions** under What's New in Macterm. What's New opens at the first start after the update, and **Help → What's New in Macterm** opens it again. The button shows only while a Macterm 1 remote pane had a session. To see and end the sessions yourself, run `zmx ls` and `zmx kill` on the host.
 
 ## Limitations
 
