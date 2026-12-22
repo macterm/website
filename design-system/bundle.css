@@ -161,13 +161,13 @@ a.ec-entry-title:hover { text-decoration: underline; text-decoration-thickness: 
   position: relative; border-radius: var(--radius-sm); background: var(--lid); color: var(--fg);
   font-family: var(--font-mono); font-size: 14px; line-height: 22px; font-weight: 400; letter-spacing: 0;
 }
-.ec-code pre { margin: 0; padding: var(--space-4) calc(var(--space-4) + 28px) var(--space-4) var(--space-4); overflow-x: auto; scrollbar-width: thin; }
+.ec-code pre { margin: 0 calc(var(--space-4) + 28px) 0 0; padding: var(--space-4); overflow-x: auto; scrollbar-width: thin; }
 .ec-code code { font-size: inherit; color: inherit; }
-.ec-code-caption { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); padding: 6px var(--space-2) 0 var(--space-4); font-size: 13px; line-height: 20px; color: var(--fg-muted); }
-.ec-code-caption > span { min-width: 0; overflow-wrap: anywhere; padding: 4px 0; }
-.ec-code-caption .ec-copy { flex: none; }
-.ec-code-caption ~ pre { padding-top: var(--space-1); padding-right: var(--space-4); }
-.ec-copy { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--fg-muted); cursor: pointer; transition: color 0.2s, background 0.2s; }
+.ec-code-caption { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); padding: 6px var(--space-2) 0 var(--space-4); font-size: 13px; line-height: 28px; color: var(--fg-muted); }
+.ec-code-caption > span { min-width: 0; overflow-wrap: anywhere; line-height: 18px; padding: 5px 0; }
+.ec-code-caption ~ pre { margin-right: 0; padding-top: var(--space-1); }
+.ec-copy { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; min-width: 28px; min-height: 28px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--fg-muted); cursor: pointer; transition: color 0.2s, background 0.2s; }
+.ec-code > .ec-copy { position: absolute; top: 13px; right: var(--space-2); background: var(--lid); }
 .ec-copy:hover { color: var(--fg); background: var(--shade); }
 .ec-copy svg { width: 14px; height: 14px; display: block; fill: none; stroke: currentColor; stroke-width: 1.5; }
 /* After a copy the script marks the button (data-copied) for 1.5s: the copy
@@ -175,7 +175,6 @@ a.ec-entry-title:hover { text-decoration: underline; text-decoration-thickness: 
 .ec-copy .ec-copied-glyph { display: none; stroke-linecap: round; stroke-linejoin: round; }
 .ec-copy[data-copied] .ec-copy-glyph { display: none; }
 .ec-copy[data-copied] .ec-copied-glyph { display: block; }
-.ec-code > .ec-copy { position: absolute; top: 13px; right: var(--space-2); }
 .ec-code .prompt { color: var(--haze); user-select: none; }
 
 /* syntax — eyesclosed by brightness alone: fg, ash, haze; weight and italic do the rest */
