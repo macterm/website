@@ -336,9 +336,9 @@ const anchorForTag = (tag) => tag.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const CHEVRON_SVG =
   `<svg class="ec-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>`;
 
-// Number of latest minor release series (e.g. v1.33.x, v1.32.x) shown expanded
-// in full prose at the top of /changelog; older series fold into native <details>.
-const EXPANDED_SERIES_COUNT = 2;
+// /changelog lists only the latest minor release series (e.g. v1.33.x, v1.32.x).
+// Older releases are on GitHub.
+const SHOWN_SERIES_COUNT = 2;
 
 // Minor series label for a release tag: `v1.33.2` -> `v1.33.x`.
 const seriesForTag = (tag) => {
@@ -346,21 +346,10 @@ const seriesForTag = (tag) => {
   return m ? `${m[1]}.x` : tag;
 };
 
-// Human-readable month span for a newest-first list of releases in one series.
-function formatDateSpan(releases) {
-  const newest = new Date(releases[0].publishedAt);
-  const oldest = new Date(releases[releases.length - 1].publishedAt);
-  const startMonth = MONTHS[oldest.getUTCMonth()];
-  const startYear = oldest.getUTCFullYear();
-  const endMonth = MONTHS[newest.getUTCMonth()];
-  const endYear = newest.getUTCFullYear();
-  if (startYear === endYear && startMonth === endMonth) {
-    return `${endMonth} ${endYear}`;
-  }
-  if (startYear === endYear) {
-    return `${startMonth} – ${endMonth} ${endYear}`;
-  }
-  return `${startMonth} ${startYear} – ${endMonth} ${endYear}`;
+// The releases of the latest SHOWN_SERIES_COUNT series, newest first.
+function latestSeries(releases) {
+  const shown = new Set([...new Set(releases.map((r) => seriesForTag(r.tag)))].slice(0, SHOWN_SERIES_COUNT));
+  return releases.filter((r) => shown.has(seriesForTag(r.tag)));
 }
 
 // Turn the references that GitHub links in a release into links here too: a
@@ -436,53 +425,7 @@ function renderChangelog(releases) {
     );
   };
 
-  // Group releases by minor series in newest-first order.
-  const series = [];
-  const seriesIndex = new Map();
-  for (const release of releases) {
-    const name = seriesForTag(release.tag);
-    if (!seriesIndex.has(name)) {
-      seriesIndex.set(name, series.length);
-      series.push({ name, releases: [] });
-    }
-    series[seriesIndex.get(name)].releases.push(release);
-  }
-
-  const intro = `<h1>Changelog</h1>\n`;
-  const recent = series
-    .slice(0, EXPANDED_SERIES_COUNT)
-    .flatMap((group) => group.releases.map(renderRelease))
-    .join("");
-
-  const older = series.slice(EXPANDED_SERIES_COUNT);
-  if (!older.length) return intro + recent;
-
-  const archiveItems = older
-    .map((group) => {
-      const count = group.releases.length;
-      const countLabel = `${count} ${count === 1 ? "release" : "releases"}`;
-      const spanLabel = formatDateSpan(group.releases);
-      const body = group.releases.map(renderRelease).join("");
-      return (
-        `<details class="ec-series">\n` +
-        `  <summary class="ec-series-summary">` +
-        `<span class="ec-series-info"><span class="ec-series-name">${escapeHtml(group.name)}</span>` +
-        `<span class="ec-series-meta"> · ${escapeHtml(spanLabel)} · ${countLabel}</span></span>` +
-        `${CHEVRON_SVG}</summary>\n` +
-        `  <div class="ec-series-body">\n${body}  </div>\n` +
-        `</details>\n`
-      );
-    })
-    .join("");
-
-  return (
-    intro +
-    recent +
-    `<section class="ec-changelog-archive" aria-labelledby="older-series-heading">\n` +
-    `<h2 id="older-series-heading" class="ec-changelog-archive-title">Older release series</h2>\n` +
-    archiveItems +
-    `</section>\n`
-  );
+  return `<h1>Changelog</h1>\n` + releases.map(renderRelease).join("");
 }
 
 // The changelog's index: every release, grouped by the month it came out in,
@@ -512,6 +455,7 @@ function renderReleaseSidebar(releases) {
 }
 
 function writeChangelog(template, releases) {
+  const shown = latestSeries(releases);
   const title = "Changelog — Macterm";
   const description =
     "The new features and fixes in each release of Macterm, a native macOS terminal built on libghostty.";
@@ -555,12 +499,12 @@ function writeChangelog(template, releases) {
     .replaceAll("{{SITE_URL}}", () => SITE_URL)
     .replaceAll("{{NAV_LABEL}}", () => "Changelog")
     .replace("{{JSONLD}}", () => jsonld)
-    .replace("<!-- SIDEBAR -->", () => renderReleaseSidebar(releases))
+    .replace("<!-- SIDEBAR -->", () => renderReleaseSidebar(shown))
     // The sidebar lists releases here, not the docs, so the foot's link to
     // this same page gives its place to the docs.
     .replace('<a href="/changelog">Changelog</a>', () => '<a href="/docs/">Docs</a>')
     .replace("<!-- TOC_INLINE -->", () => "")
-    .replace("<!-- CONTENT -->", () => renderChangelog(releases))
+    .replace("<!-- CONTENT -->", () => renderChangelog(shown))
     .replace("<!-- PAGENAV -->", () => "")
     .replace("<!-- TOC -->", () => "");
 
@@ -765,7 +709,7 @@ async function main() {
 
   console.log(
     `build-docs: wrote ${pages.length} pages to ${OUT_DIR} (${files.join(", ")}), ` +
-      `${CHANGELOG_PATH} with ${releases.length} releases, and /404.html`
+      `${CHANGELOG_PATH} with ${latestSeries(releases).length} releases, and /404.html`
   );
 }
 

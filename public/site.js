@@ -289,7 +289,7 @@ const smoothPane = (pane, home, endless, drift = 0) => {
   const isVisible = (el) => el.getClientRects().length > 0 && !el.closest("details:not([open])");
 
   // Open every enclosing <details> so a heading or sidebar link inside a
-  // collapsed archive group becomes visible before scrolling to it.
+  // collapsed month group becomes visible before scrolling to it.
   const openDetailsFor = (el) => {
     let opened = false;
     let node = el && el.parentElement;
