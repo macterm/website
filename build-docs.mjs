@@ -26,7 +26,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { Marked } from "marked";
+import { Marked, Renderer } from "marked";
 import { lastModifiedDates, LASTMOD_FILE, LANDING_SOURCE, pageSource } from "./lastmod.mjs";
 import { fetchReleases, RELEASES_FILE, REPO } from "./releases.mjs";
 import { PAGES_DIR, requireCheckout } from "./content.mjs";
@@ -204,6 +204,9 @@ function buildRenderer(seenAnchors, headings) {
             title
           )}</span>${copy}</div>${pre}</div>`
         : `<div class="ec-code" data-block>${pre}${copy}</div>`;
+    },
+    table(token) {
+      return `<div class="ec-table-wrap">${Renderer.prototype.table.call(this, token)}</div>`;
     },
   };
 }
@@ -399,6 +402,7 @@ function renderChangelog(releases) {
   marked.use({
     renderer: {
       code: base.code,
+      table: base.table,
       // Every release has a "What's New", so a heading's anchor starts with
       // its release's: /changelog#v1-33-2-fixes.
       heading({ tokens, depth, text }) {
@@ -626,6 +630,7 @@ function writeNotFound(template, pages) {
     .replaceAll("{{TITLE}}", () => escapeHtml(title))
     .replaceAll("{{DESCRIPTION}}", () => escapeHtml(description))
     .replaceAll("{{SITE_URL}}", () => SITE_URL)
+    .replaceAll("{{NAV_LABEL}}", () => "Docs")
     .replace("<!-- SIDEBAR -->", () => renderSidebar(pages, null))
     .replace("<!-- CONTENT -->", () => content)
     .replace("<!-- PAGENAV -->", () => recoveryNav);
