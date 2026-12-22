@@ -8,34 +8,35 @@ description: Point Macterm at your Ghostty config and manage the settings of Mac
 
 # Configuration
 
-Macterm reads your existing Ghostty config. It uses the same file in the same places, and you do not convert anything. Your font, palette and keybinds carry over. The theme, the font size and the window padding are settings of Macterm (see [Theme, font size and padding](#theme-font-size-and-padding)). Every key is in the [Ghostty option reference](https://ghostty.org/docs/config/reference).
+Macterm reads your existing Ghostty config. It uses the same file in the same places, and you do not convert anything. Your palette and keybinds carry over. The theme, the font and the window padding are settings of Macterm (see [Theme, font and padding](#theme-font-and-padding)). Every key is in the [Ghostty option reference](https://ghostty.org/docs/config/reference).
 
 ```ini title="~/.config/ghostty/config"
-font-family = JetBrains Mono
 cursor-style = bar
+mouse-hide-while-typing = true
 ```
 
 If you have no config, Macterm uses `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`. If your config is in another place, set the path in **Settings → General → Ghostty Config**. To apply an edit with no restart, run **Reload Ghostty Config** from the command palette.
 
 ## Settings for Macterm only
 
-Macterm also has a config file of its own, `~/.config/macterm/config.ghostty`. Macterm writes it the first time that it starts, and adds it to the config files in **Settings → General → Ghostty Config**, after your Ghostty config. A later file overrides an earlier file, so a key in it wins over the same key in your Ghostty config. Ghostty does not read the file. Use it for a setting that you want in Macterm and not in Ghostty, for example another font:
+Macterm also has a config file of its own, `~/.config/macterm/config.ghostty`. Macterm writes it the first time that it starts, and adds it to the config files in **Settings → General → Ghostty Config**, after your Ghostty config. A later file overrides an earlier file, so a key in it wins over the same key in your Ghostty config. Ghostty does not read the file. Use it for a setting that you want in Macterm and not in Ghostty, for example another cursor:
 
 ```ini title="~/.config/macterm/config.ghostty"
-font-family = Berkeley Mono
+cursor-style = block
 ```
 
 The file lists each default of Macterm as a comment, with a note that says what the key does. To change a value, remove the `#` at the start of its line and edit the value. To open the file in your terminal editor, run **Open Ghostty Config** from the command palette. The file is a config file like any other. You can move it or remove it in Settings. Macterm adds it one time only. If you delete the file, Macterm writes it again only when you run **Open Ghostty Config**.
 
-## Theme, font size and padding
+## Theme, font and padding
 
-Set these in **Settings → Appearance → Terminal**. They win over your Ghostty config, so a `theme`, `font-size`, `window-padding-x` or `window-padding-y` line in a config file does nothing in Macterm.
+Set these in **Settings → Appearance → Terminal**. They win over your Ghostty config, so a `theme`, `font-family`, `font-size`, `window-padding-x` or `window-padding-y` line in a config file does nothing in Macterm. This includes the fallback lines of `font-family` and the `font-family-bold`, `font-family-italic` and `font-family-bold-italic` lines.
 
 - **Light theme** and **Dark theme**: the theme when macOS is in light mode and in dark mode. Each menu lists the themes that Macterm bundles and the themes in `~/.config/ghostty/themes`. The themes of its own mode come first. Type a name to go to it.
 - While you move through a theme menu with the pointer or the arrow keys, the panes and the window show the highlighted theme. Click a theme to keep it. When you move off the menu or close it with no choice, Macterm goes back to your theme.
+- **Font**: the monospaced fonts of your Mac, each in its own font, and JetBrains Mono, the font that Macterm has built in. A font that macOS does not mark as monospaced is not in the menu. The bold and italic styles come from the same font. A character that the font does not have, for example Korean, Japanese or Chinese text, comes from the fonts of macOS.
 - **Font size**, **Horizontal padding** and **Vertical padding**, in points. A pane whose font size you changed with a key (<kbd>⌘</kbd><kbd>+</kbd>) keeps that size.
 
-The default of each theme is `eyesclosed`, the font size is 16 and the padding is 12. The first time that you start this version, Macterm copies the theme, the font size and the padding of your Ghostty config into these settings, so the look stays the same. Macterm does not copy a font size or a padding from a file that a `config-file` line includes, or a padding with two values (`window-padding-x = 2,8`). Other color keys of your config, such as `background` or `palette`, still apply over the theme.
+The default of each theme is `eyesclosed`, the font is JetBrains Mono, the font size is 16 and the padding is 12. The first time that you start this version, Macterm copies the theme, the first font family, the font size and the padding of your Ghostty config into these settings, so the look stays the same. Macterm does not copy a font family, a font size or a padding from a file that a `config-file` line includes, or a padding with two values (`window-padding-x = 2,8`). Other color keys of your config, such as `background` or `palette`, still apply over the theme.
 
 ## Ask before closing
 
@@ -70,7 +71,7 @@ Macterm draws the window chrome itself. It ignores or forces these keys:
 
 | Key | Set it here instead |
 | --- | --- |
-| `theme`, `font-size`, `window-padding-x`, `window-padding-y` | Settings → Appearance → Terminal |
+| `theme`, `font-family` (and its bold and italic keys), `font-size`, `window-padding-x`, `window-padding-y` | Settings → Appearance → Terminal |
 | `confirm-close-surface` | Settings → General → Closing → [Ask before closing](#ask-before-closing) |
 | `background-opacity` | Settings → Appearance → Window opacity |
 | `background-blur` | Settings → Appearance → Blur |
@@ -186,7 +187,7 @@ A Markdown file (`.md` or `.markdown`) can show in a preview pane, with its head
 - A <kbd>⌘</kbd>-click on a path in a pane does not use this setting.
 - **Files** in the command palette opens a Markdown file in your editor, as every other text file. Hold <kbd>⌥</kbd> to open it with its default app.
 
-To edit the file, click the pencil button (**Edit**) at the top-right of the preview pane, or press <kbd>⌘E</kbd> in the pane. The file opens in your editor, in a new split or a new tab as **Open in** sets.
+To edit the file, click the pencil button (**Edit**) at the top-right of the preview pane, or press <kbd>⌘E</kbd> in the pane. The file opens in your editor, in a new split or a new tab as **Open in** sets. See [Markdown preview](/docs/markdown-preview) for the keys, links, images and videos of a preview pane.
 
 ### Text file types
 
