@@ -100,7 +100,7 @@ A card runs its node alone. It gets no `export:` of a node above it. If a node u
 
 To give each row short text and a colored dot, add [`detail:` and `state:`](/docs/extension-palettes#detail-and-state) to the listing.
 
-Extension cards show only for a local project with a folder. A [remote project](/docs/remote-projects) shows no extension cards.
+Extension cards show only for a local project with a folder. A [remote project](/docs/remote-projects) shows none.
 
 ### When a card runs
 
@@ -108,25 +108,35 @@ A card runs its command only when all of these are true:
 
 - The project screen shows the card.
 - Macterm is the active app.
-- The window is on the screen. A window that is minimized, on a different space or under other windows runs nothing.
+- The window is on the screen. A window that is minimized, on a different space or fully covered by other windows runs nothing.
 
-The card runs when it comes into view, when Macterm becomes active again and when its window is on the screen again. Then it runs again each `every:` after its last run ends. A card has one run at a time. If a run takes longer than `every:`, the card does not start a second run.
+The card runs:
 
-A run is the same as the run in the palette. First the `when:` of the palette runs, then the `list:` of the node. The run starts in the folder of the project, and has 30 seconds to finish (10 seconds for `when:`).
+- When it comes into view.
+- When Macterm becomes active again.
+- When its window is on the screen again.
+- When `every:` has passed since the end of its last run.
+
+A card has one run at a time. If a run takes longer than `every:`, the card does not start a second run. While a card cannot run, it keeps what it showed.
+
+Each run starts in the folder of the project. First the `when:` of the palette runs. If it passes, the `list:` of the node runs. The `when:` command has 10 seconds to finish, and the `list:` command has 30 seconds.
 
 ### What a card shows
 
-Before its first run ends, a card shows a spinner. A card always shows, also when it cannot run:
+Before its first run ends, a card shows a spinner. If a run gives no rows, the card does not hide. It shows one of these lines:
 
 | Result | The card shows |
 | --- | --- |
 | The command lists no rows | **Nothing to show** |
-| The `when:` of the palette fails | Its `unavailable:` text. The card hides the rows of earlier runs. |
-| The command fails | What it wrote to stderr, or `The command exited with status <n>.` |
+| The `when:` of the palette fails or does not end in 10 seconds | Its `unavailable:` text, or **Unavailable** when the palette has none. The card hides the rows of earlier runs. |
 | The command does not end in 30 seconds | `The command did not finish within 30 seconds.` |
-| The command fails, and a program of `requires:` is not on the `PATH` | `Needs <program>` |
+| The command fails, and a program of the palette's `requires:` is not on the `PATH` | `Needs <program>`, or `Needs git, jq` for two or more programs |
+| The command fails in a different way | What it wrote to stderr, or `The command exited with status <n>.` |
+| The command ends with status 0, but Macterm cannot read its output | The parse error, for example `Output is not JSON: …` |
 
-When a failed run comes after a run that gave rows, the card keeps the old rows. A warning sign shows next to the title, and the error is its help text.
+A long error shows on 3 lines. Its help text has all of it.
+
+When a failed run comes after a run that gave rows, the card keeps the old rows. A warning sign shows at the end of the title line, and the error is its help text.
 
 To show a reason in place of **Nothing to show**, end the command with a status that is not 0, and write one short line to stderr.
 
@@ -164,11 +174,11 @@ nodes:
 
 ### Stats
 
-A stats card shows each row as a number with a label. The `detail:` of the row is the number, in large type. The `title:` of the row is the label under it. The `state:` dot of the row shows after the label. The node of a stats card must have `detail:`.
+A stats card shows each row as a number with a label. The `detail:` of the row is the number, in large type. The `title:` of the row is the label under it. A `title:` that is the same as the name of the card shows no label. The `state:` dot of the row shows after the label. The node of a stats card must have `detail:`.
 
 The command gives the number. Macterm does not count the rows. Thus the number must be exact: a count of a list that the command cuts is wrong (`gh pr list` lists 30 pull requests by default).
 
-A small card shows the first stat. A medium or a large card shows the first two, side by side. When the window is narrow and the cards are one under the other, a small card also shows two. A row with no `detail:` value shows no stat. A card with no stat shows **Nothing to show**, or the error of its last run. Click the stats to open the palette at the node of the card.
+A small card shows the first stat. A medium or a large card shows the first two, side by side. When the window is narrow and the cards are one under the other, a small card also shows two. A row with no `detail:` value shows no stat. A card with no stat shows **Nothing to show**, or the error of its last run. A click on a stat does what its row does in the palette.
 
 This makes a **Notes** extension with a stats card. It counts the `TODO` and `FIXME` notes in the files of the repository:
 
