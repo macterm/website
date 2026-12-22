@@ -147,14 +147,31 @@ const slugifyHeading = (text) =>
     .trim()
     .replace(/\s+/g, "-");
 
-function buildRenderer(seenAnchors) {
+const decodeEntities = (s) =>
+  s
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&");
+
+function buildRenderer(seenAnchors, headings) {
   return {
     heading({ tokens, depth, text }) {
       const base = slugifyHeading(text);
       const count = (seenAnchors.get(base) || 0) + 1;
       seenAnchors.set(base, count);
       const id = count === 1 ? base : `${base}-${count}`;
-      return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
+      const rendered = this.parser.parseInline(tokens);
+      if (headings && (depth === 2 || depth === 3)) {
+        const plain = decodeEntities(rendered.replace(/<[^>]*>/g, "")).trim();
+        headings.push({ depth, id, text: plain });
+        const anchor = `<a class="ec-heading-anchor" href="#${id}" aria-label="Link to ${escapeHtml(
+          plain
+        )}">#</a>`;
+        return `<h${depth} id="${id}">${rendered}${anchor}</h${depth}>\n`;
+      }
+      return `<h${depth} id="${id}">${rendered}</h${depth}>\n`;
     },
     code({ text, lang }) {
       const langBase = (lang || "").split(/\s+/)[0];
@@ -236,6 +253,47 @@ function renderSidebar(pages, currentSlug) {
       )}</p>\n${links}\n      </div>`;
     })
     .join("\n");
+}
+
+// ---- Table of contents ----------------------------------------------------
+// Emitted only when a page has three or more h2/h3 headings. Desktop (>=1280px)
+// shows the sticky right-rail <aside>; narrower viewports show the collapsible
+// inline <details> at the top of .ec-prose.
+function renderTocItems(headings) {
+  return headings
+    .map((h) => {
+      const cls = h.depth === 3 ? ' class="ec-docs-toc-sub"' : "";
+      return `          <li${cls}><a href="#${h.id}">${escapeHtml(h.text)}</a></li>`;
+    })
+    .join("\n");
+}
+
+function renderToc(headings) {
+  if (headings.length < 3) return "";
+  return (
+    `    <aside class="ec-docs-toc" aria-label="On this page">\n` +
+    `      <p class="ec-docs-toc-label">On this page</p>\n` +
+    `      <nav aria-label="On this page">\n` +
+    `        <ul class="ec-docs-toc-list">\n` +
+    `${renderTocItems(headings)}\n` +
+    `        </ul>\n` +
+    `      </nav>\n` +
+    `    </aside>`
+  );
+}
+
+function renderInlineToc(headings) {
+  if (headings.length < 3) return "";
+  return (
+    `      <details class="ec-docs-toc-inline">\n` +
+    `        <summary>On this page</summary>\n` +
+    `        <nav aria-label="On this page">\n` +
+    `          <ul class="ec-docs-toc-list">\n` +
+    `${renderTocItems(headings)}\n` +
+    `          </ul>\n` +
+    `        </nav>\n` +
+    `      </details>`
+  );
 }
 
 // ---- Prev / next ----------------------------------------------------------
@@ -417,8 +475,10 @@ function writeChangelog(template, releases) {
     // The sidebar lists releases here, not the docs, so the foot's link to
     // this same page gives its place to the docs.
     .replace('<a href="/changelog">Changelog</a>', () => '<a href="/docs/">Docs</a>')
+    .replace("<!-- TOC_INLINE -->", () => "")
     .replace("<!-- CONTENT -->", () => renderChangelog(releases))
-    .replace("<!-- PAGENAV -->", () => "");
+    .replace("<!-- PAGENAV -->", () => "")
+    .replace("<!-- TOC -->", () => "");
 
   writeFileSync(join(PUBLIC_DIR, "changelog.html"), out);
 }
@@ -447,16 +507,20 @@ async function main() {
   });
 
   const template = readFileSync(TEMPLATE, "utf8");
-  // Anchors are unique per page, so the table is cleared before each one.
+  // Anchors and headings are per page, so both are cleared before each one.
   const seenAnchors = new Map();
+  const headings = [];
   const marked = new Marked({ gfm: true });
-  marked.use({ renderer: buildRenderer(seenAnchors) });
+  marked.use({ renderer: buildRenderer(seenAnchors, headings) });
 
   mkdirSync(OUT_DIR, { recursive: true });
 
   for (const [index, page] of pages.entries()) {
     seenAnchors.clear();
+    headings.length = 0;
     const content = marked.parse(page.body);
+    const toc = renderToc(headings);
+    const tocInline = renderInlineToc(headings);
     const sidebar = renderSidebar(pages, page.meta.slug);
     const title =
       page.meta.slug === "index"
@@ -529,8 +593,10 @@ async function main() {
       .replaceAll("{{SITE_URL}}", () => SITE_URL)
       .replace("{{JSONLD}}", () => jsonld)
       .replace("<!-- SIDEBAR -->", () => sidebar)
+      .replace("<!-- TOC_INLINE -->", () => tocInline)
       .replace("<!-- CONTENT -->", () => content)
-      .replace("<!-- PAGENAV -->", () => renderPageNav(pages, index));
+      .replace("<!-- PAGENAV -->", () => renderPageNav(pages, index))
+      .replace("<!-- TOC -->", () => toc);
 
     writeFileSync(join(OUT_DIR, `${page.meta.slug}.html`), out);
   }
