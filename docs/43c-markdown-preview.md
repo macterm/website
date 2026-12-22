@@ -21,11 +21,12 @@ A preview pane is a pane, as a terminal pane is. It splits, resizes, zooms, move
 | **Files** in the command palette | A preview pane (see where it opens below), if **Preview Markdown files** is on. If it is off, your editor. Hold <kbd>⌥</kbd> to open the file with its default app. |
 | `macterm preview open README.md` | A preview pane. See [From the CLI](#from-the-cli). |
 | A link to another Markdown file in a preview pane | The same pane shows the file. |
+| A <kbd>⌘</kbd>-click on the path of a Markdown file in a [remote pane](/docs/remote-projects) | A preview pane beside it, with the file of the host. See [Files on an ssh host](#files-on-an-ssh-host). |
 | A `markdown:` pane in a [layout file](/docs/declarative-layouts) | A preview pane when you apply the layout. |
 
 You can bind another key to **Preview Markdown File…** in **Settings → Keymaps**.
 
-A <kbd>⌘</kbd>-click on a path in a terminal pane opens a Markdown file as every other text file. See [Open files in your terminal editor](/docs/configuration#open-files-in-your-terminal-editor).
+A <kbd>⌘</kbd>-click on a path in a local terminal pane opens a Markdown file as every other text file. See [Open files in your terminal editor](/docs/configuration#open-files-in-your-terminal-editor).
 
 Where the pane opens:
 
@@ -34,13 +35,22 @@ Where the pane opens:
 - If the project has no tab, the pane opens in a new tab.
 - When no project is open, or the project is a remote project, **Preview Markdown File…** opens the file in a new tab of Scratch Tabs.
 
-The file must be on this Mac. A preview pane of a [remote project](/docs/remote-projects) shows only the path of the file.
+## Files on an ssh host
+
+A preview pane can show a file of an ssh host, with the images and videos that it has on the host. Macterm reads the files through its [server on the host](/docs/remote-projects).
+
+- A relative path starts at the current folder of the shell.
+- If the host is not connected, the pane shows **Not Connected** and a **Connect** button. The pane also loads the file when another pane connects to the host.
+- If the host has no Macterm server, or an old one, **Connect** offers to install it.
+- The pane does not load the file again when it changes. Right-click and select **Reload**.
+- **Edit** opens the file in the editor of the host (`$VISUAL`, `$EDITOR` or `vi`), in a remote pane.
+- A link to a file that is not Markdown does nothing. A video that does not play in the text shows only its file name.
 
 ## Edit the file
 
 Click **Edit** at the top-right of the pane, or press <kbd>⌘</kbd><kbd>E</kbd>. The file opens in your terminal editor, in a new split or a new tab as **Open in** sets. See [Open files in your terminal editor](/docs/configuration#open-files-in-your-terminal-editor).
 
-When the file changes on disk, the pane loads it again and keeps the text on the screen in its position. So a preview pane beside your editor shows each save. If you delete the file, the pane keeps its last text.
+When a file on this Mac changes on disk, the pane loads it again and keeps the text on the screen in its position. So a preview pane beside your editor shows each save. If you delete the file, the pane keeps its last text.
 
 ## Keys
 
@@ -56,7 +66,7 @@ The keys of Macterm (tabs, splits, focus, the command palette) work as in a term
 | <kbd>↑</kbd>, <kbd>↓</kbd>, <kbd>Space</kbd>, <kbd>⇧</kbd><kbd>Space</kbd>, <kbd>Page Up</kbd>, <kbd>Page Down</kbd>, <kbd>Home</kbd>, <kbd>End</kbd> | Scroll. |
 | <kbd>Esc</kbd> | Close the find bar. It does not close the pane. |
 
-Right-click in the pane for **Back**, **Forward**, **Copy**, **Open in Editor**, **Open with Default App**, **Reload**, the split items and **Zoom Pane**.
+Right-click in the pane for **Back**, **Forward**, **Copy**, **Open in Editor**, **Open with Default App** (only for a file on this Mac), **Reload**, the split items and **Zoom Pane**.
 
 Find does not search the text of a closed section (`<details>`). Open the section first.
 
