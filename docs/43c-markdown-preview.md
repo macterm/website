@@ -41,6 +41,7 @@ A preview pane can show a file of an ssh host, with the images and videos that i
 
 - A relative path starts at the current folder of the shell.
 - If the host is not connected, the pane shows **Not Connected** and a **Connect** button. The pane also loads the file when another pane connects to the host.
+- If the connection stops, the text stays and the pane shows **Connection Lost**, as a remote terminal pane does. Macterm connects again by itself and shows **Reconnecting** during each try.
 - If the host has no Macterm server, or an old one, **Connect** offers to install it.
 - The pane does not load the file again when it changes. Right-click and select **Reload**.
 - **Edit** opens the file in the editor of the host (`$VISUAL`, `$EDITOR` or `vi`), in a remote pane.
