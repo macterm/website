@@ -40,8 +40,8 @@ Where the pane opens:
 A preview pane can show a file of an ssh host, with the images and videos that it has on the host. Macterm reads the files through its [server on the host](/docs/remote-projects).
 
 - A relative path starts at the current folder of the shell.
-- If the host is not connected, the pane shows **Not Connected** and a **Connect** button. The pane also loads the file when another pane connects to the host.
-- If the connection stops, the text stays and the pane shows **Connection Lost**, as a remote terminal pane does. Macterm connects again by itself and shows **Reconnecting** during each try.
+- If the host is not connected and the pane has no text yet, the pane shows **Not Connected** and a **Connect** button. The pane also loads the file when another pane connects to the host.
+- If the connection stops, the text stays and the pane shows **Connection Lost**, as a remote terminal pane does. Macterm connects again by itself and shows **Reconnecting** during each try. **Reload**, a link, **Back** and **Forward** connect at once. The page stays until the host sends the new one.
 - If the host has no Macterm server, or an old one, **Connect** offers to install it.
 - The pane does not load the file again when it changes. Right-click and select **Reload**.
 - **Edit** opens the file in the editor of the host (`$VISUAL`, `$EDITOR` or `vi`), in a remote pane.
