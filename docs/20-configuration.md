@@ -60,7 +60,7 @@ Macterm has its own defaults for a few keys. Macterm loads them before your conf
 | `background-opacity-cells` | `true`. The backgrounds that a program paints follow the window opacity. |
 | `notify-on-command-finish` | `unfocused`. A finished command shows a notification when its pane is not focused. See [Notifications](#notifications). |
 | `notify-on-command-finish-action` | `no-bell,notify`. A finished command rings no bell. |
-| `scrollback-limit-bytes` | `unlimited`. A pane keeps all its output, so its memory grows with the output. Set a number of bytes to limit it. When you start Macterm again, a pane has the last 10,000 lines. |
+| `scrollback-limit-bytes` | `500000000`. A pane keeps at most 500 MB of scrollback. When it is full, the oldest lines are removed. Set `unlimited` to keep all output: a program that prints without pause can then fill the memory of the Mac. When you start Macterm again, a pane has the last 10,000 lines. |
 | `clipboard-paste-protection` | `false`. Macterm pastes text with no question. See [Clipboard](#clipboard). |
 
 The file also lists `desktop-notifications = true`, which is the Ghostty default. The full list is `defaults` in [`MactermConfig.swift`](https://github.com/macterm/macterm/blob/main/Macterm/Config/MactermConfig.swift).
