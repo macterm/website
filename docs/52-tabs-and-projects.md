@@ -12,7 +12,7 @@ The sidebar is one tree. A project can contain tabs and other projects. A tab is
 
 ## The plus button
 
-The plus button at the bottom of the sidebar opens a menu with three items. Each item shows its keybind.
+The plus button at the bottom of the sidebar opens a menu with three items. An item that has a keybind shows it.
 
 | Item | What it does | Default keybind |
 |---|---|---|
@@ -20,11 +20,11 @@ The plus button at the bottom of the sidebar opens a menu with three items. Each
 | **New Pinned Tab** | Opens a new [pinned tab](/docs/pinned-tabs) with a shell. | None |
 | **New Scratch Tab** | Opens a new scratch tab with a shell. | <kbd>⇧⌘T</kbd> |
 
-Press the button, move the pointer to an item and release. Or click the button, then click an item. The menu opens above the button.
+Hold the mouse button down on the plus button. Move the pointer to an item. Then release the mouse button. You can also click the plus button and then click an item. The menu opens above the button.
 
-The three items are also commands in the command palette. To set a key for one, go to Settings → Keymaps.
+The three items are also commands in the command palette. To set a keybind for an item, go to **Settings → Keymaps**.
 
-To hide the button, go to **Settings → Appearance → Sidebar** and turn off **Show plus button**. It is on by default.
+To hide the button, go to **Settings → Appearance → Sidebar**. Then turn off **Show plus button**. It is on by default.
 
 ## The actions
 
