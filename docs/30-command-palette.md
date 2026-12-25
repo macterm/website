@@ -27,7 +27,7 @@ The two moves into a project show a list of the projects that can take the tab o
 
 **To open a folder as a project**, type a path that starts with `/` or `~`. The palette changes to path mode and completes folder names.
 
-**New Project** (<kbd>⌘O</kbd>) opens the New Project screen. The **New Project** button at the bottom of the sidebar, **File → New Project…** and the Dock menu also open it.
+**New Project** (<kbd>⌘O</kbd>) opens the New Project screen. **New Project…** in the menu of the [plus button](/docs/tabs-and-projects#the-plus-button) at the bottom of the sidebar, **File → New Project…** and the Dock menu also open it.
 
 - With nothing typed, the screen shows **Select in Finder**, **New Remote Project** and **Cancel**. Select **Select in Finder** to select the folder in a panel.
 - Type the path of a folder. The rows are the folders that exist for the path, the same as in path mode. Press <kbd>Return</kbd> or click a row to add that folder as a project. If a project already has that folder, the row selects that project, and the row below adds another project. A remote spec opens the folder step of **New Remote Project**.

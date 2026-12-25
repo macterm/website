@@ -10,6 +10,22 @@ description: Rename, move and remove tabs and projects from the sidebar, the com
 
 The sidebar is one tree. A project can contain tabs and other projects. A tab is always in a project. A tab and a project have the same kinds of action, each with the name of its kind.
 
+## The plus button
+
+The plus button at the bottom of the sidebar opens a menu with three items. An item that has a keybind shows it.
+
+| Item | What it does | Default keybind |
+|---|---|---|
+| **New Project…** | Opens the New Project screen of the [command palette](/docs/command-palette). | <kbd>⌘O</kbd> |
+| **New Pinned Tab** | Opens a new [pinned tab](/docs/pinned-tabs) with a shell. | None |
+| **New Scratch Tab** | Opens a new scratch tab with a shell. | <kbd>⇧⌘T</kbd> |
+
+Hold the mouse button down on the plus button. Move the pointer to an item. Then release the mouse button. You can also click the plus button and then click an item. The menu opens above the button.
+
+The three items are also commands in the command palette. To set a keybind for an item, go to **Settings → Keymaps**.
+
+To hide the button, go to **Settings → Appearance → Sidebar**. Then turn off **Show plus button**. It is on by default.
+
 ## The actions
 
 | To do this | On a tab | On a project |
