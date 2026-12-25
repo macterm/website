@@ -14,6 +14,7 @@ A pinned tab belongs to no project. It is above every project in the sidebar. It
 
 | Action | How |
 | --- | --- |
+| **New** | Select **New Pinned Tab** in the menu of the [plus button](/docs/tabs-and-projects#the-plus-button) at the bottom of the sidebar, or in the command palette. It opens a new pinned tab with a shell. It has no keybind by default. To set one, go to Settings → Keymaps. |
 | **Pin** | Drag a tab above every project and drop it. Or use the right-click menu of the tab, the command palette, or a keybind from Settings → Keymaps. |
 | **Unpin** | Right-click the pinned row and select **Unpin Tab**. Or drag the row into a project section. |
 
