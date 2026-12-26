@@ -112,6 +112,14 @@ jobs:
             --tag "$LOCAL_IMAGE" \
             .
 
+      # The update feed's retries and last good copy, on the image just built,
+      # against a false upstream (test/feed-fallback.sh). Nothing goes to
+      # GitHub. It runs before the push, so a broken rule never deploys.
+      - name: Test the Update Feed
+        env:
+          IMAGE: ${{ env.LOCAL_IMAGE }}
+        run: test/feed-fallback.sh
+
       - name: Log In to ${{ env.REGISTRY }}
         if: github.event_name != 'pull_request'
         env:
