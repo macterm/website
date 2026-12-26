@@ -25,9 +25,9 @@ tabs:
 
 Each tab is a leaf pane (`cwd`, `run` and `shell`) or a `split`. A `split` has a `direction`, a `ratio`, and the children `first` and `second`. A bare `{}` is a plain shell.
 
-A leaf pane with `markdown` shows a Markdown file in a [preview pane](/docs/markdown-preview), in place of a shell. The path is relative to the project folder, as `cwd` is. `~` and absolute paths also work. In the layout of the pinned tabs, write an absolute path or a path that starts with `~`. Such a pane cannot have `cwd`, `run` or `shell`.
+A leaf pane with `markdown` shows a Markdown file in a [Markdown pane](/docs/markdown-pane), in place of a shell. The path is relative to the project folder, as `cwd` is. `~` and absolute paths also work. In the layout of the pinned tabs, write an absolute path or a path that starts with `~`. Such a pane cannot have `cwd`, `run` or `shell`.
 
-**Save layout** writes each preview pane with its file. When you apply the layout, a pane that shows the same file stays open. Apply closes another preview pane and does not ask, because no program runs in it.
+**Save layout** writes each Markdown pane with its file. When you apply the layout, a pane that shows the same file stays open. Apply closes another Markdown pane and does not ask, because no program runs in it.
 
 ```yaml
 tabs:
