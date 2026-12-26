@@ -51,6 +51,8 @@
 	redir /docs/custom-palettes /docs/extensions 301
 	# Project memory became Project Insights.
 	redir /docs/project-memory /docs/project-insights 301
+	# Markdown preview became Markdown Pane.
+	redir /docs/markdown-preview /docs/markdown-pane 301
 
 	# Liveness for the container runtime, matched before any file lookup.
 	respond /healthz 200 {
