@@ -22,6 +22,35 @@
 	}
 }
 
+# The last good copy of the appcast, for the case that GitHub fails after the
+# retries (handle_errors below). feed-copy.sh keeps it in FEED_COPY_DIR: it gets
+# /appcast.xml through this server every minute (with X-Macterm-Feed-Refresh,
+# so it never copies a copy) and deletes the file when it is 30 minutes old.
+# With the time of one loop, a copy is served for at most about 31 minutes
+# after the last good answer.
+#
+# Why 30 minutes: the rolling `tip` release keeps 3 DMGs (KEEP_ASSETS in
+# release-tip.yml of macterm/macterm), so an old copy names a DMG that is gone
+# after 3 newer tips. In December 2026, 3 tips never came in less than 107
+# minutes. A copy that names a deleted DMG is worse than an error for a tip
+# user, so an outage that is longer than 30 minutes gives the error again.
+#
+# The copy is never sent in place of a good answer: Caddy asks GitHub first, on
+# each request, as before. `no-store` keeps it out of any cache, so the next
+# check asks again.
+(feed_copy) {
+	root * {$FEED_COPY_DIR:/tmp/feed}
+	header Content-Type "application/xml; charset=utf-8"
+	header Cache-Control no-store
+	header X-Macterm-Feed copy
+	header -Server
+	rewrite * /appcast.xml
+	# Without it, file_server keeps the status of the failed answer.
+	file_server {
+		status 200
+	}
+}
+
 # PORT/SITE_ROOT default to the image's layout; `bun run dev` overrides both to
 # serve ./public straight out of the working tree.
 :{$PORT:3000} {
@@ -95,11 +124,29 @@
 		# single IP to the upstream, so give any cache in front of us something to
 		# hold. Upstream is already ~5 min behind its own CDN; 15 min on top is
 		# invisible against a 24h check interval (SUScheduledCheckInterval).
-		header >Cache-Control "public, max-age=900"
+		# It is a header_down in the proxy below, not a set here, so that it
+		# reaches only GitHub's answers and not the last good copy.
 
-		reverse_proxy https://raw.githubusercontent.com {
+		# FEED_UPSTREAM is for test/feed-fallback.sh, which points it at a false
+		# upstream. It is not set in production.
+		reverse_proxy {$FEED_UPSTREAM:https://raw.githubusercontent.com} {
 			rewrite /macterm/appcast/main{uri}
 			header_up Host raw.githubusercontent.com
+
+			# A short failure of GitHub must not fail a check for updates. A
+			# server error, a 429, a broken round trip and an answer that does
+			# not start in 5 s are tried two more times, 500 ms apart. A
+			# connection that fails is always tried again. When the tries run
+			# out, the request goes to handle_errors with the last status (504
+			# for a timeout), and not to the client as GitHub's answer.
+			lb_retries 2
+			lb_try_interval 500ms
+			lb_retry_match expression `{rp.is_transport_error} != true && (int({rp.status_code}) >= 500 || int({rp.status_code}) == 429)`
+			lb_retry_match expression `{rp.is_transport_error} == true`
+			transport http {
+				dial_timeout 3s
+				response_header_timeout 5s
+			}
 
 			# Where the bytes come from is not part of the contract with Sparkle,
 			# and this site strips `Server` for the same reason — so drop raw's CDN
@@ -119,6 +166,7 @@
 			header_down -X-Timer
 			header_down -X-Github-Request-Id
 			header_down -X-Github-Edge-Region
+			header_down Cache-Control "public, max-age=900"
 		}
 	}
 
@@ -152,6 +200,32 @@
 	file_server
 
 	handle_errors {
+		# The update feed after the retries failed (see the proxy above). The
+		# appcast is the last good copy, if there is one (see feed_copy). The
+		# notes pages have no copy: a missing page does not fail the check,
+		# only the text in the update dialog.
+		@feed_copy {
+			path /appcast.xml
+			expression `{err.status_code} >= 500 || {err.status_code} == 429`
+			not header X-Macterm-Feed-Refresh *
+			file {
+				root {$FEED_COPY_DIR:/tmp/feed}
+			}
+		}
+		handle @feed_copy {
+			import feed_copy
+		}
+		# With no copy, the error goes to the client with no body. `no-store`
+		# keeps an error out of any cache.
+		@feed_error {
+			path /appcast.xml /notes/*
+			expression `{err.status_code} >= 500 || {err.status_code} == 429`
+		}
+		handle @feed_error {
+			header Cache-Control no-store
+			header -Server
+			respond {err.status_code}
+		}
 		@not_found expression {err.status_code} == 404
 		handle @not_found {
 			header Cache-Control "public, max-age=0, must-revalidate"

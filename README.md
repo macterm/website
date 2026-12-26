@@ -41,6 +41,9 @@ check-feed.mjs     Fails the build when the Caddyfile and SITE_URL disagree with
                    the app's SUFeedURL and scripts/publish-appcast.sh
 Caddyfile          How Caddy serves the site, in dev and in production
 Containerfile      Bun builds the site, Caddy serves it
+serve.sh           The image's start: feed-copy.sh, then Caddy
+feed-copy.sh       Keeps the last good copy of the update feed
+test/              The test of the update feed with a false upstream
 ```
 
 Git ignores every generated file. `bun run build` writes them again.
@@ -97,6 +100,8 @@ Three test suites of the app read these pages: `DocsLinkTests` (the Settings hel
 ### Update feed
 
 The site also serves the Sparkle feed: `/appcast.xml` and `/notes/<tag>.html`. The image does not contain them. The `Caddyfile` proxies them from the `main` branch of macterm/appcast, and its comments explain the rules for that block.
+
+If GitHub answers a server error or a 429, breaks the connection, or does not start an answer in 5 s, Caddy tries two more times. If those fail too, `/appcast.xml` is the last good copy, which `feed-copy.sh` keeps in the container for about 30 minutes after the last good answer. The notes pages have no copy. `test/feed-fallback.sh` tests this with podman against a false upstream (`FEED_UPSTREAM`), and sends nothing to GitHub. The Build workflow runs it on the image.
 
 > The origin is a contract with the app. `SUFeedURL` in `Macterm/Info.plist`, `SITE_URL` in `scripts/publish-appcast.sh` and `SITE_URL` in `build-docs.mjs` must all name this site. An installed app asks the URL that it was built with, forever. `UpdaterChannelTests` in macterm/macterm and `check-feed.mjs` here check them.
 

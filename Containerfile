@@ -50,17 +50,21 @@ RUN bun run build
 FROM docker.io/library/caddy:2-alpine AS runtime
 
 COPY Caddyfile /etc/caddy/Caddyfile
+COPY --chmod=755 feed-copy.sh /usr/local/bin/feed-copy
+COPY --chmod=755 serve.sh /usr/local/bin/serve
 COPY --from=build /app/public /srv
 
 ENV PORT=3000 \
     SITE_ROOT=/srv
 
-# Nothing is written at runtime: TLS is terminated upstream, and the Caddyfile
-# turns off the admin API and config persistence.
+# The one file written at runtime is the last good copy of the update feed,
+# in /tmp/feed (feed-copy.sh). TLS is terminated upstream, and the Caddyfile
+# turns off the admin API and config persistence. If /tmp cannot be written,
+# the feed still has its retries, only no copy.
 USER 1000:1000
 EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
     CMD wget -qO- "http://127.0.0.1:${PORT}/healthz" || exit 1
 
-CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+CMD ["/usr/local/bin/serve"]
