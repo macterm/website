@@ -5,16 +5,19 @@
 #                           feed-copy.sh do not count, see /_count)
 #   POST /_mode?fail=all    every feed request answers 503
 #   POST /_mode?fail=close  every feed request closes the connection, no answer
+#   POST /_mode?fail=hang   every feed request waits 20 s, then closes
+#   POST /_mode?fail=429    every feed request answers 429
 #   POST /_mode?fail=0      every feed request answers 200
 #   POST /_feed?version=V   the appcast now names version V
 #   GET  /_count            the number of feed requests so far, without the
 #                           ones of feed-copy.sh (X-Macterm-Feed-Refresh)
 import socket
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 PREFIX = "/macterm/appcast/main"
-state = {"fail": 0, "all": False, "close": False, "version": "1", "count": 0}
+state = {"fail": 0, "mode": None, "version": "1", "count": 0}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -34,8 +37,7 @@ class Handler(BaseHTTPRequestHandler):
         query = parse_qs(url.query)
         if url.path == "/_mode":
             fail = query["fail"][0]
-            state["all"] = fail == "all"
-            state["close"] = fail == "close"
+            state["mode"] = fail if fail in ("all", "close", "hang", "429") else None
             state["fail"] = int(fail) if fail.isdigit() else 0
             return self.send(200, "ok")
         if url.path == "/_feed":
@@ -52,12 +54,17 @@ class Handler(BaseHTTPRequestHandler):
         client = not self.headers.get("X-Macterm-Feed-Refresh")
         if client:
             state["count"] += 1
-        if state["close"]:
+        mode = state["mode"]
+        if mode == "hang":
+            time.sleep(20)
+        if mode in ("close", "hang"):
             self.connection.shutdown(socket.SHUT_RDWR)
             self.close_connection = True
             return
-        if state["all"]:
+        if mode == "all":
             return self.send(503, "Service Unavailable")
+        if mode == "429":
+            return self.send(429, "Too Many Requests")
         if client and state["fail"] > 0:
             state["fail"] -= 1
             return self.send(503, "Service Unavailable")

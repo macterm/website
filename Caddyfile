@@ -23,9 +23,11 @@
 }
 
 # The last good copy of the appcast, for the case that GitHub fails after the
-# retries. feed-copy.sh keeps it in FEED_COPY_DIR: it gets /appcast.xml through
-# this server every minute (with X-Macterm-Feed-Refresh, so it never copies a
-# copy) and deletes the file 30 minutes after the last good answer.
+# retries (handle_errors below). feed-copy.sh keeps it in FEED_COPY_DIR: it gets
+# /appcast.xml through this server every minute (with X-Macterm-Feed-Refresh,
+# so it never copies a copy) and deletes the file when it is 30 minutes old.
+# With the time of one loop, a copy is served for at most about 31 minutes
+# after the last good answer.
 #
 # Why 30 minutes: the rolling `tip` release keeps 3 DMGs (KEEP_ASSETS in
 # release-tip.yml of macterm/macterm), so an old copy names a DMG that is gone
@@ -41,6 +43,7 @@
 	header Content-Type "application/xml; charset=utf-8"
 	header Cache-Control no-store
 	header X-Macterm-Feed copy
+	header -Server
 	rewrite * /appcast.xml
 	# Without it, file_server keeps the status of the failed answer.
 	file_server {
@@ -124,40 +127,25 @@
 		# It is a header_down in the proxy below, not a set here, so that it
 		# reaches only GitHub's answers and not the last good copy.
 
-		# FEED_UPSTREAM is for a test with a false upstream (README.md). It is
-		# not set in production.
+		# FEED_UPSTREAM is for test/feed-fallback.sh, which points it at a false
+		# upstream. It is not set in production.
 		reverse_proxy {$FEED_UPSTREAM:https://raw.githubusercontent.com} {
 			rewrite /macterm/appcast/main{uri}
 			header_up Host raw.githubusercontent.com
 
 			# A short failure of GitHub must not fail a check for updates. A
-			# server error or a broken round trip is tried two more times, 500 ms
-			# apart, before it goes to the client. A connection that fails is
-			# always tried again.
+			# server error, a 429, a broken round trip and an answer that does
+			# not start in 5 s are tried two more times, 500 ms apart. A
+			# connection that fails is always tried again. When the tries run
+			# out, the request goes to handle_errors with the last status (504
+			# for a timeout), and not to the client as GitHub's answer.
 			lb_retries 2
 			lb_try_interval 500ms
-			lb_retry_match expression `{rp.status_code} in [500, 502, 503, 504]`
+			lb_retry_match expression `{rp.is_transport_error} != true && (int({rp.status_code}) >= 500 || int({rp.status_code}) == 429)`
 			lb_retry_match expression `{rp.is_transport_error} == true`
-
-			# When the retries still end in a server error, the appcast is the
-			# last good copy (handle_errors below has the same rule for a broken
-			# connection). The notes pages have no copy: a missing page does not
-			# fail the check, only the text in the update dialog.
-			@failed status 5xx
-			handle_response @failed {
-				@feed_copy {
-					path /appcast.xml
-					not header X-Macterm-Feed-Refresh *
-					file {
-						root {$FEED_COPY_DIR:/tmp/feed}
-					}
-				}
-				handle @feed_copy {
-					import feed_copy
-				}
-				handle {
-					copy_response
-				}
+			transport http {
+				dial_timeout 3s
+				response_header_timeout 5s
 			}
 
 			# Where the bytes come from is not part of the contract with Sparkle,
@@ -212,10 +200,13 @@
 	file_server
 
 	handle_errors {
-		# A broken connection to GitHub, after the retries (see feed_copy).
+		# The update feed after the retries failed (see the proxy above). The
+		# appcast is the last good copy, if there is one (see feed_copy). The
+		# notes pages have no copy: a missing page does not fail the check,
+		# only the text in the update dialog.
 		@feed_copy {
 			path /appcast.xml
-			expression {err.status_code} >= 500
+			expression `{err.status_code} >= 500 || {err.status_code} == 429`
 			not header X-Macterm-Feed-Refresh *
 			file {
 				root {$FEED_COPY_DIR:/tmp/feed}
@@ -223,6 +214,17 @@
 		}
 		handle @feed_copy {
 			import feed_copy
+		}
+		# With no copy, the error goes to the client with no body. `no-store`
+		# keeps an error out of any cache.
+		@feed_error {
+			path /appcast.xml /notes/*
+			expression `{err.status_code} >= 500 || {err.status_code} == 429`
+		}
+		handle @feed_error {
+			header Cache-Control no-store
+			header -Server
+			respond {err.status_code}
 		}
 		@not_found expression {err.status_code} == 404
 		handle @not_found {

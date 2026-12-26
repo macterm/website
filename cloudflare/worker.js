@@ -43,15 +43,16 @@ async function feed(request, url) {
     const v = request.headers.get(h);
     if (v) headers.set(h, v);
   }
-  // The Caddyfile's retries: a server error or a failed fetch is tried two
-  // more times, 500 ms apart. The worker keeps no last good copy (the
+  // The Caddyfile's retries: a server error, a 429 or a failed fetch is
+  // tried two more times, 500 ms apart. The Caddyfile's 5 s limit for an
+  // answer to start is not here. The worker keeps no last good copy (the
   // Caddyfile's feed_copy): it is the fallback deploy, and a copy needs a
   // store that it does not have.
   let res;
   for (let attempt = 0; ; attempt++) {
     try {
       res = await fetch(upstream, { method: request.method, headers });
-      if (res.status < 500 || attempt === 2) break;
+      if ((res.status < 500 && res.status !== 429) || attempt === 2) break;
       await res.body?.cancel();
     } catch (error) {
       if (attempt === 2) throw error;

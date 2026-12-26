@@ -101,7 +101,7 @@ Three test suites of the app read these pages: `DocsLinkTests` (the Settings hel
 
 The site also serves the Sparkle feed: `/appcast.xml` and `/notes/<tag>.html`. The image does not contain them. The `Caddyfile` proxies them from the `main` branch of macterm/appcast, and its comments explain the rules for that block.
 
-If GitHub answers a server error or breaks the connection, Caddy tries two more times. If those fail too, `/appcast.xml` is the last good copy, which `feed-copy.sh` keeps in the container for 30 minutes after the last good answer. The notes pages have no copy. `test/feed-fallback.sh` tests this with podman against a false upstream, and sends nothing to GitHub. The Build workflow runs it on the image.
+If GitHub answers a server error or a 429, breaks the connection, or does not start an answer in 5 s, Caddy tries two more times. If those fail too, `/appcast.xml` is the last good copy, which `feed-copy.sh` keeps in the container for about 30 minutes after the last good answer. The notes pages have no copy. `test/feed-fallback.sh` tests this with podman against a false upstream (`FEED_UPSTREAM`), and sends nothing to GitHub. The Build workflow runs it on the image.
 
 > The origin is a contract with the app. `SUFeedURL` in `Macterm/Info.plist`, `SITE_URL` in `scripts/publish-appcast.sh` and `SITE_URL` in `build-docs.mjs` must all name this site. An installed app asks the URL that it was built with, forever. `UpdaterChannelTests` in macterm/macterm and `check-feed.mjs` here check them.
 
