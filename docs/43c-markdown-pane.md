@@ -10,7 +10,7 @@ description: Show a Markdown file in a pane, with its images, videos, tables and
 
 A Markdown pane shows a Markdown file (`.md` or `.markdown`) with its headings, lists, tables, links, code, images and videos. It uses the text styles and colors of macOS, not those of GitHub.
 
-A Markdown pane is a pane, as a terminal pane is. It splits, resizes, zooms, moves, pins and closes in the same way. It comes back with its file after you quit Macterm. It has no shell, so a close never asks you to confirm.
+You use a Markdown pane as you use a terminal pane. It splits, resizes, zooms, moves, pins and closes in the same way. It comes back with its file after you quit Macterm. It has no shell, so a close never asks you to confirm.
 
 ## Open a file
 

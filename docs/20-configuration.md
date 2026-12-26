@@ -187,7 +187,7 @@ A Markdown file (`.md` or `.markdown`) can show in a Markdown pane, with its hea
 - A <kbd>⌘</kbd>-click on a path in a pane does not use this setting.
 - In **Files**, hold <kbd>⌥</kbd> to open a Markdown file with its default app.
 
-To edit the file, click the pencil button (**Edit**) at the top-right of the Markdown pane, or press <kbd>⌘E</kbd> in the pane. The file opens in your editor, in a new split or a new tab as **Open in** sets. See [Markdown Pane](/docs/markdown-pane) for the keys, links, images and videos of a Markdown pane.
+To edit the file, click the pencil button (**Edit**) at the top-right of the Markdown pane, or press <kbd>⌘E</kbd> in the pane. The file opens in your editor, in a new split or a new tab as **Open in** sets. See [Markdown Pane](/docs/markdown-pane) for its keys, links, images and videos.
 
 ### Text file types
 
