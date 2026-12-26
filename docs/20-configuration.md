@@ -178,16 +178,16 @@ You can double-click such a file, open it with **Open With → Macterm**, or run
 
 When you quit the editor, its split or tab closes. Paths that a [remote project](/docs/remote-projects) prints do not open in the editor, because the file is on the host.
 
-### Preview Markdown files
+### Open Markdown files in a Markdown pane
 
-A Markdown file (`.md` or `.markdown`) can show in a preview pane, with its headings, lists, tables, links and code drawn. The pane splits, zooms and closes as a terminal pane does.
+A Markdown file (`.md` or `.markdown`) can show in a Markdown pane, with its headings, lists, tables, links and code drawn. The pane splits, zooms and closes as a terminal pane does.
 
-- To preview a file, run **Preview Markdown File…** (<kbd>⌘⇧M</kbd>) from the command palette or the **File** menu, and select the file.
-- **Preview Markdown files** in **Settings → General → Opening Text Files** is on by default. Then each Markdown file that you open with Macterm shows in a preview pane. This applies to a double-click in Finder, **Open With → Macterm** and `open -a Macterm README.md`. It also applies to a Markdown file that you select in **Files** in the command palette. If you turn the setting off, such a file opens in your editor, as every other text file does.
+- To show a file, run **Open Markdown Pane…** (<kbd>⌘⇧M</kbd>) from the command palette or the **File** menu, and select the file.
+- **Open Markdown files in a Markdown pane** in **Settings → General → Opening Text Files** is on by default. Then each Markdown file that you open with Macterm shows in a Markdown pane. This applies to a double-click in Finder, **Open With → Macterm** and `open -a Macterm README.md`. It also applies to a Markdown file that you select in **Files** in the command palette. If you turn the setting off, such a file opens in your editor, as every other text file does.
 - A <kbd>⌘</kbd>-click on a path in a pane does not use this setting.
 - In **Files**, hold <kbd>⌥</kbd> to open a Markdown file with its default app.
 
-To edit the file, click the pencil button (**Edit**) at the top-right of the preview pane, or press <kbd>⌘E</kbd> in the pane. The file opens in your editor, in a new split or a new tab as **Open in** sets. See [Markdown preview](/docs/markdown-preview) for the keys, links, images and videos of a preview pane.
+To edit the file, click the pencil button (**Edit**) at the top-right of the Markdown pane, or press <kbd>⌘E</kbd> in the pane. The file opens in your editor, in a new split or a new tab as **Open in** sets. See [Markdown Pane](/docs/markdown-pane) for its keys, links, images and videos.
 
 ### Text file types
 

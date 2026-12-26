@@ -12,6 +12,7 @@ const REDIRECTS = {
   "/docs/tmux": "/docs/",
   "/docs/custom-palettes": "/docs/extensions",
   "/docs/project-memory": "/docs/project-insights",
+  "/docs/markdown-preview": "/docs/markdown-pane",
 };
 
 // raw.githubusercontent / Fastly bookkeeping the Caddyfile strips.

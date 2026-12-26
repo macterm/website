@@ -24,7 +24,7 @@ Macterm needs macOS 14 or later. It has an MIT license.
 - [Copy Mode](/docs/copy-mode) — navigate scrollback and select text with Vim or Helix keys.
 - [Explain Output](/docs/explain-output) — explain command output or selected text with Apple Intelligence.
 - [Project Insights](/docs/project-insights) — inspect Git state, recent work, and next commands beside your terminal.
-- [Markdown preview](/docs/markdown-preview) — render Markdown files with images, videos, tables, and code in a pane.
+- [Markdown Pane](/docs/markdown-pane) — render Markdown files with images, videos, tables, and code in a pane.
 - [Desktop widgets](/docs/desktop-widgets) — place persistent terminal panes on the macOS desktop grid.
 - [Password Manager](/docs/passwords) — store terminal passwords and autofill them with Touch ID.
 - [Finder and the Dock](/docs/finder-and-dock) — open folders as projects from Finder or the theme-colored Dock icon.
