@@ -21,17 +21,18 @@ A preview pane is a pane, as a terminal pane is. It splits, resizes, zooms, move
 | **Files** in the command palette | A preview pane (see where it opens below), if **Preview Markdown files** is on. If it is off, your editor. Hold <kbd>⌥</kbd> to open the file with its default app. |
 | `macterm preview open README.md` | A preview pane. See [From the CLI](#from-the-cli). |
 | A link to another Markdown file in a preview pane | The same pane shows the file. |
+| A <kbd>⌘</kbd>-click on the path of a Markdown file in a terminal pane | A preview pane beside it, if **Preview Markdown files** is on. If it is off, the file opens as every other path does. See [Open files in your terminal editor](/docs/configuration#open-files-in-your-terminal-editor). |
 | A <kbd>⌘</kbd>-click on the path of a Markdown file in a [remote pane](/docs/remote-projects) | A preview pane beside it, with the file of the host. See [Files on an ssh host](#files-on-an-ssh-host). |
 | A `markdown:` pane in a [layout file](/docs/declarative-layouts) | A preview pane when you apply the layout. |
 
 You can bind another key to **Preview Markdown File…** in **Settings → Keymaps**.
 
-A <kbd>⌘</kbd>-click on a path in a local terminal pane opens a Markdown file as every other text file. See [Open files in your terminal editor](/docs/configuration#open-files-in-your-terminal-editor).
+A path with a line number (`README.md:12`) shows the file from the top. In a desktop widget, a <kbd>⌘</kbd>-click opens a Markdown file as every other text file.
 
 Where the pane opens:
 
 - If a pane of the active tab of the project shows the file, that pane gets the focus. Macterm does not add a second pane.
-- If not, the new pane splits the focused pane, along its longer side.
+- If not, the new pane splits the focused pane, or the pane that you <kbd>⌘</kbd>-clicked, along its longer side.
 - If the project has no tab, the pane opens in a new tab.
 - When no project is open, or the project is a remote project, **Preview Markdown File…** opens the file in a new tab of Scratch Tabs.
 
