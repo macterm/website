@@ -92,6 +92,7 @@
   text-decoration-thickness: 1px; text-underline-offset: 4px;
   transition: color 0.2s, text-decoration-color 0.2s;
 }
+.ec-prose a { overflow-wrap: anywhere; }
 .ec-link:hover, .ec-section p a:hover, .ec-prose a:hover { color: var(--fg); text-decoration-color: var(--fg); }
 .ec-link--plain { text-decoration: none; }
 .ec-link--plain:hover { text-decoration: underline; }
@@ -160,11 +161,13 @@ a.ec-entry-title:hover { text-decoration: underline; text-decoration-thickness: 
   position: relative; border-radius: var(--radius-sm); background: var(--lid); color: var(--fg);
   font-family: var(--font-mono); font-size: 14px; line-height: 22px; font-weight: 400; letter-spacing: 0;
 }
-.ec-code pre { margin: 0; padding: var(--space-4) calc(var(--space-4) + 28px) var(--space-4) var(--space-4); overflow-x: auto; scrollbar-width: thin; }
+.ec-code pre { margin: 0 calc(var(--space-4) + 28px) 0 0; padding: var(--space-4); overflow-x: auto; scrollbar-width: thin; }
 .ec-code code { font-size: inherit; color: inherit; }
-.ec-code-caption { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: 6px var(--space-2) 0 var(--space-4); font-size: 13px; line-height: 28px; color: var(--fg-muted); }
-.ec-code-caption ~ pre { padding-top: var(--space-1); padding-right: var(--space-4); }
-.ec-copy { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--fg-muted); cursor: pointer; transition: color 0.2s, background 0.2s; }
+.ec-code-caption { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); padding: 6px var(--space-2) 0 var(--space-4); font-size: 13px; line-height: 28px; color: var(--fg-muted); }
+.ec-code-caption > span { min-width: 0; overflow-wrap: anywhere; line-height: 18px; padding: 5px 0; }
+.ec-code-caption ~ pre { margin-right: 0; padding-top: var(--space-1); }
+.ec-copy { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; min-width: 28px; min-height: 28px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--fg-muted); cursor: pointer; transition: color 0.2s, background 0.2s; }
+.ec-code > .ec-copy { position: absolute; top: 13px; right: var(--space-2); background: var(--lid); }
 .ec-copy:hover { color: var(--fg); background: var(--shade); }
 .ec-copy svg { width: 14px; height: 14px; display: block; fill: none; stroke: currentColor; stroke-width: 1.5; }
 /* After a copy the script marks the button (data-copied) for 1.5s: the copy
@@ -172,7 +175,6 @@ a.ec-entry-title:hover { text-decoration: underline; text-decoration-thickness: 
 .ec-copy .ec-copied-glyph { display: none; stroke-linecap: round; stroke-linejoin: round; }
 .ec-copy[data-copied] .ec-copy-glyph { display: none; }
 .ec-copy[data-copied] .ec-copied-glyph { display: block; }
-.ec-code > .ec-copy { position: absolute; top: 13px; right: var(--space-2); }
 .ec-code .prompt { color: var(--haze); user-select: none; }
 
 /* syntax — eyesclosed by brightness alone: fg, ash, haze; weight and italic do the rest */
@@ -194,6 +196,7 @@ a.ec-entry-title:hover { text-decoration: underline; text-decoration-thickness: 
 
 /* ── Prose ───────────────────────────────────────────────────────────── */
 .ec-prose { max-width: var(--width-text); }
+.ec-prose :not(pre) > code { overflow-wrap: anywhere; }
 .ec-prose > * + * { margin-top: var(--space-6); }
 .ec-prose h1 { font-size: clamp(24px, 0.6vw + 21px, 30px); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; color: var(--fg); }
 .ec-prose h1 + p { color: var(--fg-muted); margin-top: var(--space-2); }
@@ -244,6 +247,25 @@ a.ec-entry-title:hover { text-decoration: underline; text-decoration-thickness: 
 .ec-sidebar-group { display: flex; flex-direction: column; gap: var(--space-1); }
 /* Group labels in haze (3.8:1, below 4.5 by choice; the links carry the meaning). */
 .ec-sidebar-label { color: var(--haze); margin-bottom: var(--space-2); }
+.ec-chevron {
+  width: 14px; height: 14px; flex: none; display: block;
+  fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform 0.18s ease-out;
+}
+.ec-sidebar-month { display: block; }
+.ec-sidebar-month-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+  padding: 2px 0; color: var(--fg-muted); cursor: pointer; list-style: none;
+  transition: color 0.2s;
+}
+.ec-sidebar-month-summary::-webkit-details-marker { display: none; }
+.ec-sidebar-month-summary:hover { color: var(--fg); }
+.ec-sidebar-month-summary .ec-chevron { color: var(--haze); }
+.ec-sidebar-month[open] > .ec-sidebar-month-summary .ec-chevron { transform: rotate(90deg); }
+.ec-sidebar-count { color: var(--haze); font-variant-numeric: tabular-nums; }
+.ec-sidebar-month[open] .ec-sidebar-count { display: none; }
+.ec-sidebar-links { display: flex; flex-direction: column; gap: var(--space-1); margin-top: var(--space-2); }
+
 .ec-docs-nav a, .ec-docs-side-foot a { color: var(--fg-muted); text-decoration: none; transition: color 0.2s; }
 .ec-docs-nav a:hover, .ec-docs-side-foot a:hover, .ec-docs-nav a[aria-current="page"] { color: var(--fg); }
 .ec-docs-side-foot { margin-top: auto; display: flex; flex-direction: column; gap: var(--space-1); }
@@ -329,12 +351,20 @@ a.ec-entry-title:hover { text-decoration: underline; text-decoration-thickness: 
   }
   .ec-docs-side {
     left: 0; right: 0; top: 96px; width: auto; z-index: 1;
-    padding: var(--space-4) var(--space-6) var(--space-10); background: var(--bg);
-    font-size: 22px; line-height: 30px; letter-spacing: -0.01em; gap: var(--space-10);
+    padding: var(--space-4) var(--space-6) var(--space-6); background: var(--bg);
+    overflow: hidden;
+    font-size: 16px; line-height: 24px; letter-spacing: 0; gap: var(--space-4);
   }
   .ec-docs-side > .ec-docs-brand { display: none; }
-  .ec-docs-nav { gap: var(--space-10); }
+  .ec-docs-nav {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    gap: var(--space-6); padding-bottom: var(--space-4);
+  }
   .ec-sidebar-group { gap: var(--space-2); }
+  .ec-docs-side-foot {
+    flex: none; margin-top: 0; padding-top: var(--space-4);
+    border-top: 1px solid var(--lid); gap: var(--space-2);
+  }
   .ec-docs-side[data-menu="closed"] { display: none; }
   .ec-docs:has(.ec-docs-side[data-menu="open"]) { overflow: hidden; height: 100vh; }
   .ec-docs-main { margin-left: 0; max-width: none; padding-top: var(--space-4); padding-bottom: var(--space-28); font-size: inherit; }

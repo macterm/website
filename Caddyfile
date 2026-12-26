@@ -51,6 +51,8 @@
 	redir /docs/custom-palettes /docs/extensions 301
 	# Project memory became Project Insights.
 	redir /docs/project-memory /docs/project-insights 301
+	# Markdown preview became Markdown Pane.
+	redir /docs/markdown-preview /docs/markdown-pane 301
 
 	# Liveness for the container runtime, matched before any file lookup.
 	respond /healthz 200 {
@@ -148,4 +150,14 @@
 
 	try_files {path} {path}.html {path}/index.html
 	file_server
+
+	handle_errors {
+		@not_found expression {err.status_code} == 404
+		handle @not_found {
+			header Cache-Control "public, max-age=0, must-revalidate"
+			header -Server
+			rewrite * /404.html
+			file_server
+		}
+	}
 }

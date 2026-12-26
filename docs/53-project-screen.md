@@ -12,7 +12,7 @@ When you click a project row in the sidebar, Macterm shows the project screen of
 
 - **Project**: the name of the project, and its folder.
 - **Shortcuts**: the keybinds for a new tab, a new project, the command palette and the sidebar.
-- The cards of your [extensions](/docs/extensions#cards), for example the Docker containers or the Git worktrees of the project.
+- The cards of your [extensions](/docs/extensions#cards), for example the Docker containers, or the Git branches and worktrees of the project.
 
 There is one arrangement of cards for all projects. A remote project and a project with no folder show no extension cards.
 

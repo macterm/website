@@ -73,7 +73,7 @@ A link that hears nothing for 5 minutes of awake time ends. Its panes then conne
 
 ### Tab names and busy panes
 
-Macterm names a remote tab after the program that runs in it, and shows the logo of a coding agent. With [`confirm-close-surface = true`](/docs/configuration#keys-with-no-settings-equivalent), it asks before it closes a pane whose program still runs. The server on the host tells the pane about each change of its foreground process, through the connection of the pane itself. The name follows the host at once.
+Macterm names a remote tab after the program that runs in it, and shows the logo of a coding agent. With [Ask before closing](/docs/configuration#ask-before-closing) set to **When a program runs**, it asks before it closes a pane whose program still runs. The server on the host tells the pane about each change of its foreground process, through the connection of the pane itself. The name follows the host at once.
 
 ## Project Insights on a host
 
@@ -133,7 +133,7 @@ If your SSH key asks for Touch ID at each login, one login is enough for all pan
 
 ### Old sessions
 
-Macterm 1 ran a zmx session on the host for each pane. Macterm 2 does not use them: at the first start, each remote pane starts a new session in the project directory. The old sessions keep running on the host. To see and end them, run `zmx ls` and `zmx kill` on the host.
+Macterm 1 ran a zmx session on the host for each pane. Macterm 2 does not use them: at the first start, each remote pane starts a new session in the project directory. The old sessions keep running on the host. To end them, click **End Old Sessions** under What's New in Macterm. What's New opens at the first start after the update, and **Help → What's New in Macterm** opens it again. The button shows only while a Macterm 1 remote pane had a session. To see and end the sessions yourself, run `zmx ls` and `zmx kill` on the host.
 
 ## Limitations
 

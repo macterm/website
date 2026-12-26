@@ -12,6 +12,7 @@ const REDIRECTS = {
   "/docs/tmux": "/docs/",
   "/docs/custom-palettes": "/docs/extensions",
   "/docs/project-memory": "/docs/project-insights",
+  "/docs/markdown-preview": "/docs/markdown-pane",
 };
 
 // raw.githubusercontent / Fastly bookkeeping the Caddyfile strips.
@@ -75,7 +76,7 @@ export default {
     const media = path.startsWith("/assets/") || path.startsWith("/img/");
     out.headers.set(
       "Cache-Control",
-      media ? "public, max-age=86400" : "public, max-age=0, must-revalidate",
+      res.ok && media ? "public, max-age=86400" : "public, max-age=0, must-revalidate",
     );
     out.headers.set("X-Content-Type-Options", "nosniff");
     return out;

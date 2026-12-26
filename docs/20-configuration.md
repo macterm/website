@@ -39,6 +39,16 @@ Set these in **Settings → Appearance → Terminal**. They win over your Ghostt
 
 The default of each theme is `eyesclosed`, the font is JetBrains Mono, the font size is 16 and the padding is 12. The first time that you start this version, Macterm copies the theme, the first font family, the font size and the padding of your Ghostty config into these settings, so the look stays the same. Macterm does not copy a font family, a font size or a padding from a file that a `config-file` line includes, or a padding with two values (`window-padding-x = 2,8`). Other color keys of your config, such as `background` or `palette`, still apply over the theme.
 
+## Ask before closing
+
+Set it in **Settings → General → Closing → Ask before closing**. It wins over your Ghostty config, so a `confirm-close-surface` line in a config file does nothing in Macterm.
+
+- **Never** (the default): a close, a quit and a session restart end a running program with no question.
+- **When a program runs**: Macterm asks first when a program runs in a pane that closes. This is Ghostty's `confirm-close-surface = true`.
+- **Always**: Macterm asks at every close. This is Ghostty's `confirm-close-surface = always`.
+
+It applies to local and remote panes, to the restart of an Outdated session, and to the [`busy` error](/docs/cli#when-a-close-answers-busy) of the CLI. The first time that you start this version, Macterm copies the `confirm-close-surface` line of your Ghostty config into this setting, so a close still asks if you set it to. Macterm does not copy a line from a file that a `config-file` line includes.
+
 ## Defaults that differ from Ghostty
 
 Macterm has its own defaults for a few keys. Macterm loads them before your config, so a key that you set always wins. The same keys are the commented lines in `~/.config/macterm/config.ghostty`.
@@ -51,9 +61,8 @@ Macterm has its own defaults for a few keys. Macterm loads them before your conf
 | `background-opacity-cells` | `true`. The backgrounds that a program paints follow the window opacity. |
 | `notify-on-command-finish` | `unfocused`. A finished command shows a notification when its pane is not focused. See [Notifications](#notifications). |
 | `notify-on-command-finish-action` | `no-bell,notify`. A finished command rings no bell. |
-| `scrollback-limit-bytes` | `unlimited`. A pane keeps all its output, so its memory grows with the output. Set a number of bytes to limit it. When you start Macterm again, a pane has the last 10,000 lines. |
+| `scrollback-limit-bytes` | `500000000`. A pane keeps at most 500 MB of scrollback. When it is full, the oldest lines are removed. Set `unlimited` to keep all output: a program that prints without pause can then fill the memory of the Mac. When you start Macterm again, a pane has the last 10,000 lines. |
 | `clipboard-paste-protection` | `false`. Macterm pastes text with no question. See [Clipboard](#clipboard). |
-| `confirm-close-surface` | `false`. Macterm closes a pane with no question, also when a program runs in it. |
 
 The file also lists `desktop-notifications = true`, which is the Ghostty default. The full list is `defaults` in [`MactermConfig.swift`](https://github.com/macterm/macterm/blob/main/Macterm/Config/MactermConfig.swift).
 
@@ -64,6 +73,7 @@ Macterm draws the window chrome itself. It ignores or forces these keys:
 | Key | Set it here instead |
 | --- | --- |
 | `theme`, `font-family` (and its bold and italic keys), `font-size`, `window-padding-x`, `window-padding-y` | Settings → Appearance → Terminal |
+| `confirm-close-surface` | Settings → General → Closing → [Ask before closing](#ask-before-closing) |
 | `background-opacity` | Settings → Appearance → Window opacity |
 | `background-blur` | Settings → Appearance → Blur |
 | titlebar, window-decoration, split-divider and quick-terminal keys | Settings |
@@ -80,7 +90,6 @@ Macterm draws the window chrome itself. It ignores or forces these keys:
 | `tab-inherit-working-directory` | `false` (the Macterm default) starts new tabs at the project root. `true` uses the directory of the focused pane. |
 | `split-inherit-working-directory` | The same, for splits. |
 | `focus-follows-mouse` | `true` focuses the pane under the pointer in the active window, as a click on the pane does. It never takes focus from the command palette, the search bar or a rename field. |
-| `confirm-close-surface` | `false` (the Macterm default) never asks. `true` asks before a close ends a running program. `always` asks at every close. It applies to local and remote panes, and to the `busy` error of the CLI. Set `confirm-close-surface = true` to turn the warning on. |
 | `macos-shortcuts` | Controls access to [Shortcuts](/docs/shortcuts): `ask` (default), `allow` or `deny`. |
 | `macos-hidden = always` | Runs Macterm with no Dock icon, no menu bar, and no <kbd>⌘</kbd><kbd>⇥</kbd> entry. See below. |
 
@@ -170,16 +179,16 @@ You can double-click such a file, open it with **Open With → Macterm**, or run
 
 When you quit the editor, its split or tab closes. Paths that a [remote project](/docs/remote-projects) prints do not open in the editor, because the file is on the host.
 
-### Preview Markdown files
+### Open Markdown files in a Markdown pane
 
-A Markdown file (`.md` or `.markdown`) can show in a preview pane, with its headings, lists, tables, links and code drawn. The pane splits, zooms and closes as a terminal pane does.
+A Markdown file (`.md` or `.markdown`) can show in a Markdown pane, with its headings, lists, tables, links and code drawn. The pane splits, zooms and closes as a terminal pane does.
 
-- To preview a file, run **Preview Markdown File…** (<kbd>⌘⇧M</kbd>) from the command palette or the **File** menu, and select the file.
-- To preview each Markdown file that you open with Macterm, go to **Settings → General → Opening Text Files** and turn on **Preview Markdown files**. This applies to a double-click in Finder, **Open With → Macterm** and `open -a Macterm README.md`. The setting is off by default. Then such a file opens in your editor, as every other text file does.
+- To show a file, run **Open Markdown Pane…** (<kbd>⌘⇧M</kbd>) from the command palette or the **File** menu, and select the file.
+- **Open Markdown files in a Markdown pane** in **Settings → General → Opening Text Files** is on by default. Then each Markdown file that you open with Macterm shows in a Markdown pane. This applies to a double-click in Finder, **Open With → Macterm** and `open -a Macterm README.md`. It also applies to a Markdown file that you select in **Files** in the command palette. If you turn the setting off, such a file opens in your editor, as every other text file does.
 - A <kbd>⌘</kbd>-click on a path in a pane does not use this setting.
-- **Files** in the command palette opens a Markdown file in your editor, as every other text file. Hold <kbd>⌥</kbd> to open it with its default app.
+- In **Files**, hold <kbd>⌥</kbd> to open a Markdown file with its default app.
 
-To edit the file, click the pencil button (**Edit**) at the top-right of the preview pane, or press <kbd>⌘E</kbd> in the pane. The file opens in your editor, in a new split or a new tab as **Open in** sets. See [Markdown preview](/docs/markdown-preview) for the keys, links, images and videos of a preview pane.
+To edit the file, click the pencil button (**Edit**) at the top-right of the Markdown pane, or press <kbd>⌘E</kbd> in the pane. The file opens in your editor, in a new split or a new tab as **Open in** sets. See [Markdown Pane](/docs/markdown-pane) for its keys, links, images and videos.
 
 ### Text file types
 

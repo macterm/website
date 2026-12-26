@@ -1,49 +1,61 @@
 <!-- page:
-slug: markdown-preview
-title: Markdown preview
-nav: Markdown preview
+slug: markdown-pane
+title: Markdown Pane
+nav: Markdown Pane
 group: Everyday use
 description: Show a Markdown file in a pane, with its images, videos, tables and code. Open it from the command palette, Finder or the CLI.
 -->
 
-# Markdown preview
+# Markdown Pane
 
-A preview pane shows a Markdown file (`.md` or `.markdown`) with its headings, lists, tables, links, code, images and videos. It uses the text styles and colors of macOS, not those of GitHub.
+A Markdown pane shows a Markdown file (`.md` or `.markdown`) with its headings, lists, tables, links, code, images and videos. It uses the text styles and colors of macOS, not those of GitHub.
 
-A preview pane is a pane, as a terminal pane is. It splits, resizes, zooms, moves, pins and closes in the same way. It comes back with its file after you quit Macterm. It has no shell, so a close never asks you to confirm.
+You use a Markdown pane as you use a terminal pane. It splits, resizes, zooms, moves, pins and closes in the same way. It comes back with its file after you quit Macterm. It has no shell, so a close never asks you to confirm.
 
 ## Open a file
 
 | Action | Result |
 | --- | --- |
-| **Preview Markdown File…** (<kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd>), from the command palette or the **File** menu | Select a file in the open panel. The panel starts in the folder of the focused pane. |
-| A double-click in Finder, **Open With → Macterm** or `open -a Macterm README.md` | A preview pane in the project that contains the file, if **Preview Markdown files** is on. If it is off, your editor. See [Preview Markdown files](/docs/configuration#preview-markdown-files). |
-| `macterm preview open README.md` | A preview pane. See [From the CLI](#from-the-cli). |
-| A link to another Markdown file in a preview pane | The same pane shows the file. |
-| A `markdown:` pane in a [layout file](/docs/declarative-layouts) | A preview pane when you apply the layout. |
+| **Open Markdown Pane…** (<kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd>), from the command palette or the **File** menu | Select a file in the open panel. The panel starts in the folder of the focused pane. |
+| A double-click in Finder, **Open With → Macterm** or `open -a Macterm README.md` | A Markdown pane in the project that contains the file, if **Open Markdown files in a Markdown pane** is on (the default). If it is off, your editor. See [Open Markdown files in a Markdown pane](/docs/configuration#open-markdown-files-in-a-markdown-pane). |
+| **Files** in the command palette | A Markdown pane (see where it opens below), if **Open Markdown files in a Markdown pane** is on. If it is off, your editor. Hold <kbd>⌥</kbd> to open the file with its default app. |
+| `macterm preview open README.md` | A Markdown pane. See [From the CLI](#from-the-cli). |
+| A link to another Markdown file in a Markdown pane | The same pane shows the file. |
+| A <kbd>⌘</kbd>-click on the path of a Markdown file in a [remote pane](/docs/remote-projects) | A Markdown pane beside it, with the file of the host. See [Files on an ssh host](#files-on-an-ssh-host). |
+| A `markdown:` pane in a [layout file](/docs/declarative-layouts) | A Markdown pane when you apply the layout. |
 
-You can bind another key to **Preview Markdown File…** in **Settings → Keymaps**.
+You can bind another key to **Open Markdown Pane…** in **Settings → Keymaps**.
 
-**Files** in the command palette and a <kbd>⌘</kbd>-click on a path in a terminal pane open a Markdown file as every other text file. See [Open files in your terminal editor](/docs/configuration#open-files-in-your-terminal-editor).
+A <kbd>⌘</kbd>-click on a path in a local terminal pane opens a Markdown file as every other text file. See [Open files in your terminal editor](/docs/configuration#open-files-in-your-terminal-editor).
 
 Where the pane opens:
 
 - If a pane of the active tab of the project shows the file, that pane gets the focus. Macterm does not add a second pane.
 - If not, the new pane splits the focused pane, along its longer side.
 - If the project has no tab, the pane opens in a new tab.
-- When no project is open, or the project is a remote project, **Preview Markdown File…** opens the file in a new tab of Scratch Tabs.
+- When no project is open, or the project is a remote project, **Open Markdown Pane…** opens the file in a new tab of Scratch Tabs.
 
-The file must be on this Mac. A preview pane of a [remote project](/docs/remote-projects) shows only the path of the file.
+## Files on an ssh host
+
+A Markdown pane can show a file of an ssh host, with the images and videos that it has on the host. Macterm reads the files through its [server on the host](/docs/remote-projects).
+
+- A relative path starts at the current folder of the shell.
+- If the host is not connected and the pane has no text yet, the pane shows **Not Connected** and a **Connect** button. The pane also loads the file when another pane connects to the host.
+- If the connection stops, the text stays and the pane shows **Connection Lost**, as a remote terminal pane does. Macterm connects again by itself and shows **Reconnecting** during each try. **Reload**, a link, **Back** and **Forward** connect at once. The page stays until the host sends the new one.
+- If the host has no Macterm server, or an old one, **Connect** offers to install it.
+- The pane does not load the file again when it changes. Right-click and select **Reload**.
+- **Edit** opens the file in the editor of the host (`$VISUAL`, `$EDITOR` or `vi`), in a remote pane.
+- A link to a file that is not Markdown does nothing. A video that does not play in the text shows only its file name.
 
 ## Edit the file
 
 Click **Edit** at the top-right of the pane, or press <kbd>⌘</kbd><kbd>E</kbd>. The file opens in your terminal editor, in a new split or a new tab as **Open in** sets. See [Open files in your terminal editor](/docs/configuration#open-files-in-your-terminal-editor).
 
-When the file changes on disk, the pane loads it again and keeps the text on the screen in its position. So a preview pane beside your editor shows each save. If you delete the file, the pane keeps its last text.
+When a file on this Mac changes on disk, the pane loads it again and keeps the text on the screen in its position. So a Markdown pane beside your editor shows each save. If you delete the file, the pane keeps its last text.
 
 ## Keys
 
-The keys of Macterm (tabs, splits, focus, the command palette) work as in a terminal pane. These keys work while the preview pane has the focus:
+The keys of Macterm (tabs, splits, focus, the command palette) work as in a terminal pane. These keys work while the Markdown pane has the focus:
 
 | Keys | Effect |
 | --- | --- |
@@ -55,7 +67,7 @@ The keys of Macterm (tabs, splits, focus, the command palette) work as in a term
 | <kbd>↑</kbd>, <kbd>↓</kbd>, <kbd>Space</kbd>, <kbd>⇧</kbd><kbd>Space</kbd>, <kbd>Page Up</kbd>, <kbd>Page Down</kbd>, <kbd>Home</kbd>, <kbd>End</kbd> | Scroll. |
 | <kbd>Esc</kbd> | Close the find bar. It does not close the pane. |
 
-Right-click in the pane for **Back**, **Forward**, **Copy**, **Open in Editor**, **Open with Default App**, **Reload**, the split items and **Zoom Pane**.
+Right-click in the pane for **Back**, **Forward**, **Copy**, **Open in Editor**, **Open with Default App** (only for a file on this Mac), **Reload**, the split items and **Zoom Pane**.
 
 Find does not search the text of a closed section (`<details>`). Open the section first.
 
@@ -99,7 +111,7 @@ How a video plays:
 
 ## From the CLI
 
-`macterm preview open <file>` shows a file in a preview pane. A relative path starts at the current folder. The command takes the target options of `pane split`:
+`macterm preview open <file>` shows a file in a Markdown pane. A relative path starts at the current folder. The command takes the target options of `pane split`:
 
 ```sh
 macterm preview open README.md
@@ -117,7 +129,7 @@ The command prints the row of the pane, as `pane list` does. If a pane of the ta
 
 The file must be on this Mac. The command gives an error for a remote project or a remote pane.
 
-In `pane list`, a preview pane shows its file name in place of the process, `-` for its session, and no state. In `--json`, it has its path in `markdown`, and no `session`, `process` or `state`. `pane run`, `pane key`, `pane dump` and `pane inspect` exit with `1` on a preview pane:
+In `pane list`, a Markdown pane shows its file name in place of the process, `-` for its session, and no state. In `--json`, it has its path in `markdown`, and no `session`, `process` or `state`. `pane run`, `pane key`, `pane dump` and `pane inspect` exit with `1` on a Markdown pane:
 
 ```console
 macterm: that pane shows a Markdown file, so it has no terminal
