@@ -8,19 +8,21 @@ description: Point Macterm at your Ghostty config and manage the settings of Mac
 
 # Configuration
 
-Macterm reads your existing Ghostty config. It uses the same file in the same places, and you do not convert anything. Your palette and keybinds carry over. The theme, the font and the window padding are settings of Macterm (see [Theme, font and padding](#theme-font-and-padding)). Every key is in the [Ghostty option reference](https://ghostty.org/docs/config/reference).
+Macterm reads your existing Ghostty config. It uses the same files in the same places, and you do not convert anything. Your palette and keybinds carry over. The theme, the font and the window padding are settings of Macterm (see [Theme, font and padding](#theme-font-and-padding)). Every key is in the [Ghostty option reference](https://ghostty.org/docs/config/reference).
 
 ```ini title="~/.config/ghostty/config"
 cursor-style = bar
 mouse-hide-while-typing = true
 ```
 
-Macterm reads each of these files that exists, in this order. A later file overrides an earlier file:
+A later file overrides an earlier file. While **Load Ghostty's default config files** is on in **Settings → General → Ghostty Config** (the default), Macterm reads each of these files that exists, in this order:
 
 1. `~/.config/ghostty/config`
 2. `~/.config/ghostty/config.ghostty`
 3. `~/Library/Application Support/com.mitchellh.ghostty/config`
 4. `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`
+
+If you set `XDG_CONFIG_HOME`, the first two files are in `$XDG_CONFIG_HOME/ghostty/`.
 
 If you have no config, Macterm uses `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`. If your config is in another place, set the path in **Settings → General → Ghostty Config**. To apply an edit with no restart, run **Reload Ghostty Config** from the command palette.
 
