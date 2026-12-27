@@ -15,6 +15,13 @@ cursor-style = bar
 mouse-hide-while-typing = true
 ```
 
+Macterm reads each of these files that exists, in this order. A later file overrides an earlier file:
+
+1. `~/.config/ghostty/config`
+2. `~/.config/ghostty/config.ghostty`
+3. `~/Library/Application Support/com.mitchellh.ghostty/config`
+4. `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`
+
 If you have no config, Macterm uses `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`. If your config is in another place, set the path in **Settings → General → Ghostty Config**. To apply an edit with no restart, run **Reload Ghostty Config** from the command palette.
 
 ## Settings for Macterm only
