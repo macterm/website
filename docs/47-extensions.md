@@ -178,7 +178,7 @@ nodes:
 
 A stats card shows each row as a number with a label. The `detail:` of the row is the number, in large type. The `title:` of the row is the label under it. A `title:` that is the same as the name of the card shows no label. The `state:` dot of the row shows after the label. The node of a stats card must have `detail:`.
 
-When a run gives a new number for a row with the same `title:`, the number rolls to its new value. A row with a new title is a new stat, and its number does not roll. Thus do not put the count in the title.
+When a run gives a new number for a row with the same `title:`, the number rolls to its new value. A number with a sign or a unit rolls only when its unit and its count of digits stay the same (`47 %` to `52 %`). If not, it changes at once (`99 %` to `100 %`). A row with a new title is a new stat, and its number does not roll. Thus do not put the count in the title.
 
 The command gives the number. Macterm does not count the rows. Thus the number must be exact: a count of a list that the command cuts is wrong (`gh pr list` lists 30 pull requests by default).
 
