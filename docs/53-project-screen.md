@@ -16,6 +16,19 @@ When you click a project row in the sidebar, Macterm shows the project screen of
 
 There is one arrangement of cards for all projects. A remote project and a project with no folder show no extension cards.
 
+## CPU, Memory and Network
+
+You can add the **CPU**, **Memory** and **Network** cards from the card gallery. In a local project, they show this Mac. In a [remote project](/docs/remote-projects), they show the host: the load of all its cores, its used and total memory, and the bytes that its network interfaces receive and send. On a Linux host, used memory is the total less the memory that the kernel says is available. In a container or a virtual machine, the cards show what the kernel shows there.
+
+The values come from Macterm's server on the host, one time each 2 seconds, over the connection that Macterm has already. This is approximately 15 kB each minute for each host. While one of these cards is on the screen, Macterm reads each connected host, so the charts have their last 2 minutes when you look. The cards never open a connection and never ask you to log in.
+
+A card with no value from the host shows the reason:
+
+- **No server**: the host has no Macterm server, or Macterm is not connected to it. The values stay on the card for 2 minutes after a lost connection.
+- **Old server**: the server on the host is older than the app. Macterm updates it at the next connection.
+
+In a remote project, a preview in the card gallery shows the host when its server answers, else this Mac with the mark **This Mac**.
+
 ## The grid
 
 The grid has at most 4 columns. A small card is one column wide, a medium or a large card is two columns wide, and the Project and Shortcuts cards are four columns wide. The grid is in the center of the screen. A wider window does not add columns.
