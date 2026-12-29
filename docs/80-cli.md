@@ -131,7 +131,7 @@ Pane commands find their target in this order:
 
 1. `--session <name>`: the session name. **It is stable across restarts.** Pane UUIDs change at every start, and session names do not. The CLI finds the session in the project that holds it, unless `--project` names a project.
 2. `--pane <uuid|index>`.
-3. `MACTERM_SESSION`: inside a pane. A bare `macterm pane split` therefore splits the pane that you are in. An explicit `--tab` turns this off.
+3. `MACTERM_SESSION`: inside a pane. A bare `macterm pane split` therefore splits the pane that you are in. An explicit `--project`, `--tab` or `--pane` turns this off. So `macterm pane run --project api ls` types into the active tab of `api`, not into the pane that you are in.
 4. In all other cases, the focused pane of the active tab.
 
 The pane of a [desktop widget](/docs/desktop-widgets) belongs to no project. `pane dump`, `pane inspect`, `pane run` and `pane key` reach it with `--session` only. Inside the widget, they also reach it with `MACTERM_SESSION`.
