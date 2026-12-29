@@ -95,6 +95,8 @@ Each entry of `cards:` has these keys:
 | `node` | The node of the palette that lists the rows. It must have `list:`. The default is the root of the palette. |
 | `every` | How often the command runs again, in seconds (`60s`) or minutes (`5m`). The default is `60s`. The shortest is `15s`. |
 | `template` | How the card shows the rows: `list` (each row as in the palette) or `stats` (each row as a number with a label). The default is `list`. See [Stats](#stats). |
+| `at` | What the card shows at a size, when that is different. See [A card with another view at a size](#a-card-with-another-view-at-a-size). |
+| `replaces` | The older cards that this card takes the place of. See [Rename a card](#rename-a-card). |
 
 A card runs its node alone. It gets no `export:` of a node above it. If a node uses a variable that a parent node exports, make a node for the card that works alone.
 
@@ -210,6 +212,39 @@ nodes:
     action: { copy: .count }
 ```
 
+### A card with another view at a size
+
+A card can show one listing when it is small and another when it is larger. Then a user needs only one card for a list and its count. Give the node and the template of the size in `at:`:
+
+```yaml
+cards:
+  - name: Pull Requests
+    palette: pull-requests
+    node: open
+    at:
+      small: { node: count, template: stats }
+```
+
+This card shows the count at small, and the list at medium and large. The sizes are `small`, `medium` and `large`. Each one can have `node`, `template` or both. A key that you leave out has the value of the card.
+
+When you change the size of the card, it shows the other node at once. Only the node that shows runs.
+
+### Rename a card
+
+The arrangement of the cards holds each card by the id of its extension and its name. If you change the name, Macterm sees a new card, and the place of the old one is lost. To keep the place, name the old card in `replaces:`:
+
+```yaml
+cards:
+  - name: Pull Requests
+    palette: pull-requests
+    replaces:
+      - { card: github/Open PRs, size: small }
+```
+
+`card` is the id of the old card, `<extension id>/<name>`. `size` is the size that the new card gets in its place. When you leave it out, the size does not change.
+
+If the arrangement has the two cards, the new card stays where it is and the old card goes. If the user removed the old card and does not have the new one, Macterm does not add the new card. Macterm ignores the entry while the old card still exists. It also ignores the entry while the extension of the old card is not installed.
+
 ### Card errors
 
 An error in `cards:` is a problem of the extension. Settings → Extensions shows it on the extension. The palettes of the extension still work. An extension in the Macterm repository with one of these errors cannot be installed.
@@ -221,6 +256,9 @@ An error in `cards:` is a problem of the extension. Settings → Extensions show
 | `extension.yaml: cards[0]: node "worktrees" has no list:` | The node has only written `items:`. A card needs a listing. |
 | `extension.yaml: cards[0]: node "counts" has no detail: for the number of a stat` | A stats card needs `detail:` on its node. The `detail:` of a row is the number of its stat. |
 | `extension.yaml: cards[0]: template: must be list or stats` | Macterm knows only these two templates. |
+| `extension.yaml: cards[0]: at: small: node "count" is not in palette "worktrees"` | An error at one size has the size before it. |
+| `extension.yaml: cards[0]: at: wide: must be small, medium or large` | A card has only these three sizes. |
+| `extension.yaml: cards[0]: replaces[0]: card: Old is not <extension id>/<name>` | An old card needs its whole id, for example `github/Open PRs`. |
 | `extension.yaml: cards[0]: every: 5s is shorter than 15s` | The interval is too short. |
 | `extension.yaml: cards[0]: every: 1h is not a time such as 60s or 5m` | The interval must be a whole number of seconds (`s`) or minutes (`m`). |
 | `extension.yaml: cards[0]: name: is empty` | The card has no title. |
