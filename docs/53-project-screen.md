@@ -35,7 +35,7 @@ While you edit, each card has an outline, and its buttons and rows do not run. E
 - **Remove a card.** Click the remove button (−) at the top-left corner of the card. You can also use **Remove Card** in the context menu of the card.
 - **Add a card.** Click the add button (+) at the bottom right. The card gallery opens. Its sidebar shows **Macterm** and each extension that has cards for the project screen. Each card that is not on the screen shows as a preview, with a size menu and **Add**. This includes a card that you removed. A new card goes to the first free cell, from the top left. For a remote project and a project with no folder, the gallery shows only the cards of Macterm.
 
-The context menu of a card is the same when you do not edit: its sizes, the four moves and **Remove Card**. Then Macterm saves the change at once, and the edit does not start. Only a card has a context menu: a right-click next to the cards opens no menu.
+The context menu of a card is the same when you do not edit: its sizes, the four moves and **Remove Card**. When you do not edit, Macterm saves the change at once, and the edit does not start. Only a card has a context menu: a right-click next to the cards opens no menu.
 
 You cannot drag a card that is wider than the window, and a dragged card does not push it aside. When the window has space for fewer than 2 columns, you cannot drag or move any card.
 
