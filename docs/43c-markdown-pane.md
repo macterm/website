@@ -19,7 +19,7 @@ You use a Markdown pane as you use a terminal pane. It splits, resizes, zooms, m
 | **Open Markdown Pane…** (<kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd>), from the command palette or the **File** menu | Select a file in the open panel. The panel starts in the folder of the focused pane. |
 | A double-click in Finder, **Open With → Macterm** or `open -a Macterm README.md` | A Markdown pane in the project that contains the file, if **Open Markdown files in a Markdown pane** is on (the default). If it is off, your editor. See [Open Markdown files in a Markdown pane](/docs/configuration#open-markdown-files-in-a-markdown-pane). |
 | **Files** in the command palette | A Markdown pane (see where it opens below), if **Open Markdown files in a Markdown pane** is on. If it is off, your editor. Hold <kbd>⌥</kbd> to open the file with its default app. |
-| `macterm preview open README.md` | A Markdown pane. See [From the CLI](#from-the-cli). |
+| `macterm open README.md` | A Markdown pane, if **Open Markdown files in a Markdown pane** is on. If it is off, your editor. See [From the CLI](#from-the-cli). |
 | A link to another Markdown file in a Markdown pane | The same pane shows the file. |
 | A <kbd>⌘</kbd>-click on the path of a Markdown file in a local terminal pane | A Markdown pane beside it, if **Open Markdown files in a Markdown pane** is on. If it is off, the file opens as every other path does. See [Open files in your terminal editor](/docs/configuration#open-files-in-your-terminal-editor). |
 | A <kbd>⌘</kbd>-click on the path of a Markdown file in a [remote pane](/docs/remote-projects) | A Markdown pane beside it, with the file of the host. See [Files on an ssh host](#files-on-an-ssh-host). |
@@ -112,11 +112,13 @@ How a video plays:
 
 ## From the CLI
 
-`macterm preview open <file>` shows a file in a Markdown pane. A relative path starts at the current folder. The command takes the target options of `pane split`:
+`macterm open <file>` opens a text file in a new pane. If **Open Markdown files in a Markdown pane** is on, a Markdown file shows in a Markdown pane. If it is off, the file opens in your editor. Each other text file always opens in [your editor](/docs/configuration#open-files-in-your-terminal-editor).
+
+A relative path starts at the current folder. The command takes the target options of `pane split`:
 
 ```sh
-macterm preview open README.md
-macterm preview open docs/plan.md --direction down --no-focus
+macterm open README.md
+macterm open docs/plan.md --direction down --no-focus
 ```
 
 | Option | Effect |
@@ -126,9 +128,9 @@ macterm preview open docs/plan.md --direction down --no-focus
 | `--project`, `--tab`, `--pane`, `--session` | The pane to split. The default is the pane that runs the command, else the focused pane. |
 | `--json` | Print JSON in place of a table. |
 
-The command prints the row of the pane, as `pane list` does. If a pane of the tab shows the file already, that pane gets the focus, and the command adds no pane.
+The command prints the row of the pane, as `pane list` does. If a Markdown pane of the tab shows the file already, that pane gets the focus, and the command adds no pane. A project with no tab gets a new tab.
 
-The file must be on this Mac. The command gives an error for a remote project or a remote pane.
+The file must be on this Mac. The command gives an error for a remote project, a remote pane, a folder, a missing file and a file that is not text.
 
 In `pane list`, a Markdown pane shows its file name in place of the process, `-` for its session, and no state. In `--json`, it has its path in `markdown`, and no `session`, `process` or `state`. `pane run`, `pane key`, `pane dump` and `pane inspect` exit with `1` on a Markdown pane:
 
