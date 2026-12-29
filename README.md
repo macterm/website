@@ -11,7 +11,7 @@ A feature and its docs are two pull requests: the feature in macterm/macterm, th
 ```
 public/            Static files that Caddy serves
   index.html       Landing page (written by hand)
-  site.js          Shared behavior (copy buttons, docs menu, demo reel)
+  site.js          Shared behavior (copy buttons, docs menu, demo clips)
   assets/          Copy of macterm/assets (icons, hero, schemas) and assets/demo ── copied, do not edit ──
   schemas/         The *.schema.json files of macterm/assets ── copied, do not edit ──
   docs/            One HTML file for each docs page ── generated, do not edit ──
@@ -85,7 +85,9 @@ The site uses the **eyesclosed** design system and has no stylesheet of its own.
 
 ### Landing page
 
-The landing page plays one clip for each feature from `assets/demo/` in this repository. `scripts/record-demos/record-demos.sh` in macterm/macterm records the clips and encodes them for the web (see its AGENTS.md). Its `web` step writes into a checkout of this repository. `index.html` sets their order. The comments in `site.js` explain the scrolling and the playback.
+The landing page plays one clip for each feature from `assets/demo/` in this repository. `scripts/record-demos/record-demos.sh` in macterm/macterm records the clips and encodes them for the web (see its AGENTS.md). Its `web` step writes into a checkout of this repository. The comments in `site.js` explain the playback.
+
+To add a feature, add a `section` to the `ec-mosaic` list in `index.html`. Its place in the list sets the width of its clip, in a pattern of five: one across, wide and narrow, narrow and wide. A narrow clip loses more than a third of its width, so give that place to a clip whose action stays in one part of the picture, and name that part with `--ec-focus` (`left`, `50% 30%`; the default is the center).
 
 The text of a feature names the action, never the keys. A user can change every keybind.
 
