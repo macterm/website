@@ -227,7 +227,7 @@ cards:
 
 This card shows the count at small, and the list at medium and large. The sizes are `small`, `medium` and `large`. Each one can have `node`, `template` or both. A key that you leave out has the value of the card.
 
-When you change the size of the card, it shows the other node at once. Only the node that shows runs. [Project Insights](/docs/project-insights) has no sizes, so there the card shows its own `node` and `template`.
+When you change the size of the card, it shows the other node at once. Only the node that shows runs.
 
 ### Rename a card
 
