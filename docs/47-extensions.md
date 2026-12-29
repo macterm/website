@@ -243,7 +243,7 @@ cards:
 
 `card` is the id of the old card, `<extension id>/<name>`. `size` is the size that the new card gets in its place. When you leave it out, the size does not change.
 
-If the arrangement has the two cards, the new card stays where it is and the old card goes. If the user removed the old card, the new card stays removed. Macterm ignores the entry while the old card still exists. It also ignores the entry while the extension of the old card is not installed.
+If the arrangement has the two cards, the new card stays where it is and the old card goes. If the user removed the old card and does not have the new one, Macterm does not add the new card. Macterm ignores the entry while the old card still exists. It also ignores the entry while the extension of the old card is not installed.
 
 ### Card errors
 
