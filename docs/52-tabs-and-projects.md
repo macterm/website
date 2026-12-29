@@ -24,8 +24,6 @@ Hold the mouse button down on the plus button. Move the pointer to an item. Then
 
 The three items are also commands in the command palette. To set a keybind for an item, go to **Settings → Keymaps**.
 
-To hide the button, go to **Settings → Appearance → Sidebar**. Then turn off **Show plus button**. It is on by default.
-
 ## The actions
 
 | To do this | On a tab | On a project |
