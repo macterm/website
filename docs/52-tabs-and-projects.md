@@ -105,6 +105,7 @@ When the target is more than one row, the title of an action says the count: **C
 - A project or a set of rows follows the same rule. A question about a project gives the number of tabs and nested projects that go.
 - Macterm asks one question for a set. The title gives the number of selected rows. The message gives the number of tabs and nested projects that go. Macterm counts each tab and project only one time.
 - A pinned tab only closes. Its row and its saved layout stay. See [pinned tabs](/docs/pinned-tabs).
+- When the last scratch tab or the last running pinned tab closes, the window shows again what it showed before: a tab, or a project screen. Pinned and Scratch Tabs have no project screen.
 
 Remove Project ends the sessions of the project and of the projects inside it. It does not change your files.
 
