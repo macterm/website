@@ -87,6 +87,16 @@ The site uses the **eyesclosed** design system and has no stylesheet of its own.
 
 The landing page plays one clip for each feature from `assets/demo/` in this repository. `scripts/record-demos/record-demos.sh` in macterm/macterm records the clips and encodes them for the web (see its AGENTS.md). Its `web` step writes into a checkout of this repository. The comments in `site.js` explain the playback.
 
+The clips in `assets/demo/whats-new/` are copies of the clips of the What's New page of the app (`Macterm/WhatsNew/clips/` in macterm/macterm). Do not edit or record them here. When a clip changes there, copy it here too, and make its poster again from the frame at 0.2 s:
+
+```sh
+cp ../macterm/Macterm/WhatsNew/clips/*.mp4 assets/demo/whats-new/
+for clip in assets/demo/whats-new/*.mp4; do
+  ffmpeg -loglevel error -y -ss 0.2 -i "$clip" -frames:v 1 /tmp/poster.png
+  cwebp -quiet -q 78 /tmp/poster.png -o "${clip%.mp4}.webp"
+done
+```
+
 To add a feature, add a `section` to the `ec-mosaic` list in `index.html`. Its place in the list sets the width of its clip, in a pattern of five: one across, wide and narrow, narrow and wide. A narrow clip loses more than a third of its width, so give that place to a clip whose action stays in one part of the picture, and name that part with `--ec-focus` (`left`, `50% 30%`; the default is the center).
 
 The text of a feature names the action, never the keys. A user can change every keybind.
