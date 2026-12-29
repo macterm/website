@@ -245,7 +245,7 @@ a.ec-entry-title:hover { text-decoration: underline; text-decoration-thickness: 
 .ec-docs-brand img, .ec-docs-brand svg { width: 40px; height: 40px; display: block; border-radius: var(--radius-sm); }
 .ec-docs-nav { display: flex; flex-direction: column; gap: var(--space-6); }
 .ec-sidebar-group { display: flex; flex-direction: column; gap: var(--space-1); }
-/* Group labels in haze (3.8:1, below 4.5 by choice; the links carry the meaning). */
+/* Group labels in haze (3.6:1, below 4.5 by choice; the links carry the meaning). */
 .ec-sidebar-label { color: var(--haze); margin-bottom: var(--space-2); }
 .ec-chevron {
   width: 14px; height: 14px; flex: none; display: block;
@@ -447,6 +447,40 @@ a.ec-entry-title:hover { text-decoration: underline; text-decoration-thickness: 
   .ec-reel .ec-section, .ec-reel .ec-section:last-child { margin-bottom: var(--space-28); }
   .ec-reel [data-lap] { display: flex; }
 }
+
+/* ── Mosaic: features as clips of three widths ───────────────────────
+   A page of unlabelled feature Sections, each a clip with its name and line
+   under it. From 768px they fall into rows by their place in the list: one
+   across, then wide and narrow, then narrow and wide, and again. A feature
+   left alone in the last row goes across, so no count leaves a hole. A paired
+   clip fills its frame around --ec-focus, the part of the clip to keep. */
+.ec-page--mosaic { max-width: calc(var(--width-mosaic) + 2 * var(--space-6)); margin-inline: auto; }
+@media (min-width: 640px) { .ec-page--mosaic { max-width: calc(var(--width-mosaic) + 2 * var(--space-10)); } }
+@media (min-width: 1024px) { .ec-page--mosaic { max-width: calc(var(--width-mosaic) + 2 * var(--space-16)); } }
+.ec-page--mosaic > .ec-mosaic, .ec-page--mosaic > .ec-section { max-width: none; }
+.ec-mosaic { display: grid; align-items: start; gap: var(--space-16) var(--space-10); }
+.ec-mosaic > .ec-section { margin: 0; min-width: 0; }
+.ec-mosaic > .ec-section > .ec-figure { order: -1; }
+.ec-mosaic > .ec-section > p { max-width: 460px; color: var(--fg-muted); }
+.ec-mosaic video { pointer-events: none; }
+.ec-mosaic + .ec-section { margin-top: var(--space-28); }
+@media (min-width: 768px) {
+  .ec-mosaic { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: var(--space-28); }
+  .ec-mosaic > .ec-section { grid-column: 1 / -1; }
+  .ec-mosaic > :is(:nth-child(5n+2):not(:last-child), :nth-child(5n)) { grid-column: span 7; }
+  .ec-mosaic > :is(:nth-child(5n+3), :nth-child(5n+4):not(:last-child)) { grid-column: span 5; }
+  .ec-mosaic > :is(:nth-child(5n+2):not(:last-child), :nth-child(5n+3), :nth-child(5n+4):not(:last-child), :nth-child(5n)) .ec-figure > :is(img, video, svg) {
+    height: clamp(260px, 34vw, 460px); object-fit: cover; object-position: var(--ec-focus, center);
+  }
+}
+@media (min-width: 1024px) {
+  .ec-mosaic { row-gap: calc(var(--space-28) + var(--space-14)); }
+  .ec-mosaic + .ec-section { margin-top: var(--space-50); }
+}
+/* Entries side by side, for the features with no clip. */
+.ec-entries--columns { gap: var(--space-10); }
+.ec-entries--columns .ec-entry-desc { color: var(--fg-muted); }
+@media (min-width: 640px) { .ec-entries--columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-14) var(--space-10); } }
 
 /* ── SiteFooter ──────────────────────────────────────────────────────── */
 .ec-footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-6); margin-top: var(--space-28); padding-bottom: var(--space-14); font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0; color: var(--fg-muted); }

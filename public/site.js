@@ -70,168 +70,6 @@
   });
 })();
 
-// --- Landing pane: smooth scrolling and edge fades. ---
-//
-// On desktops (1024px and up) the landing's features scroll in a pane at the
-// right (Split). Every wheel and scrolling key, over the pane or anywhere
-// else on the page, moves a target, and the pane eases toward
-// it on each frame: a fixed share of the distance that is left, scaled to the
-// frame time so a 120 Hz display glides at the same speed as a 60 Hz one. The
-// position is kept as a float, because a browser can round scrollTop to whole
-// pixels and the last steps of the ease are less than one. Reduce Motion
-// jumps straight to the target. Pinch (a wheel event with ctrlKey) and
-// sideways gestures, such as a wide code block, stay the browser's.
-//
-// It also marks where the reader is, for the fades: data-scrolled once the
-// pane leaves its start (`home`), data-end at its end. An `endless` pane (the
-// reel) never ends. Home goes back to the start; End, when there is one, to
-// the end. The returned shift() moves the glide with content that the caller
-// adds above the reader, and settle() adopts a scrollTop that the caller set.
-//
-// A `drift` pane (the reel) also scrolls down on its own, slowly
-// (`drift` pixels per second), so a visitor who does not scroll still sees
-// every feature. The reader always wins: a wheel, a scrolling key or a
-// scroll that the pane did not make (a scrollbar drag, a touch) stops the
-// drift, and it starts again only after IDLE ms with no such input. Reduce
-// Motion has no drift.
-const smoothPane = (pane, home, endless, drift = 0) => {
-  const pinned = window.matchMedia("(min-width: 1024px)");
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const EASE = 0.14; // share of the distance covered in a 60 Hz frame
-  let target = 0;
-  let at = 0;
-  let frame = 0;
-  let last = 0;
-  const limit = () => pane.scrollHeight - pane.clientHeight;
-
-  const IDLE = 2000; // ms of quiet before the drift starts again
-  const DELAY = 1500; // ms before the first drift, to show the first feature
-  let quietUntil = performance.now() + DELAY;
-  let driftFrame = 0;
-  let driftLast = 0;
-  const reader = () => {
-    quietUntil = performance.now() + IDLE;
-  };
-
-  const edge = () => {
-    pane.toggleAttribute("data-scrolled", pinned.matches && Math.abs(pane.scrollTop - home()) > 1);
-    pane.toggleAttribute("data-end", pinned.matches && !endless && pane.scrollTop >= limit() - 1);
-  };
-  pane.addEventListener("scroll", edge, { passive: true });
-  pinned.addEventListener("change", edge);
-  edge();
-
-  // A scroll that neither the glide nor the drift made is the reader's.
-  pane.addEventListener(
-    "scroll",
-    () => {
-      if (!frame && Math.abs(pane.scrollTop - at) > 2) {
-        at = target = pane.scrollTop;
-        reader();
-      }
-    },
-    { passive: true },
-  );
-
-  const drifting = (now) => {
-    if (!pinned.matches || still.matches) {
-      driftFrame = 0;
-      return;
-    }
-    const dt = Math.min(now - driftLast, 64);
-    driftLast = now;
-    if (!frame && now >= quietUntil) {
-      at = target = Math.min(at + (drift * dt) / 1000, limit());
-      pane.scrollTop = at;
-    }
-    driftFrame = requestAnimationFrame(drifting);
-  };
-  const wake = () => {
-    if (!drift || driftFrame || !pinned.matches || still.matches) return;
-    driftLast = performance.now();
-    driftFrame = requestAnimationFrame(drifting);
-  };
-  pinned.addEventListener("change", wake);
-  still.addEventListener("change", wake);
-
-  const glide = (now) => {
-    const dt = Math.min(now - last, 64);
-    last = now;
-    at += (target - at) * (1 - Math.pow(1 - EASE, dt / 16.67));
-    if (Math.abs(target - at) < 0.5) at = target;
-    pane.scrollTop = at;
-    frame = at === target ? 0 : requestAnimationFrame(glide);
-  };
-  const scrollTo = (y) => {
-    // Start from where the pane is, in case something else moved it (a jump
-    // to an anchor, or a focused element scrolled into view).
-    if (!frame) at = target = pane.scrollTop;
-    target = Math.max(0, Math.min(y, limit()));
-    if (still.matches) {
-      at = target;
-      pane.scrollTop = target;
-    } else if (!frame) {
-      last = performance.now();
-      frame = requestAnimationFrame(glide);
-    }
-  };
-  const scrollBy = (by) => scrollTo((frame ? target : pane.scrollTop) + by);
-
-  window.addEventListener(
-    "wheel",
-    (e) => {
-      if (!pinned.matches || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      // A left column taller than the window scrolls itself under the
-      // pointer.
-      const side = e.target.closest && e.target.closest(".ec-split-side");
-      if (side && side.scrollHeight > side.clientHeight) return;
-      e.preventDefault();
-      reader();
-      const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? pane.clientHeight : 1;
-      scrollBy(e.deltaY * unit);
-    },
-    { passive: false },
-  );
-  document.addEventListener("keydown", (e) => {
-    if (!pinned.matches || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
-    const t = e.target;
-    if (t.closest("input, textarea, select, [contenteditable]")) return;
-    // Space on a focused button or link presses it.
-    if (e.key === " " && t.closest("a, button")) return;
-    if (e.key === "Home" || (e.key === "End" && !endless)) {
-      e.preventDefault();
-      reader();
-      scrollTo(e.key === "Home" ? home() : limit());
-      return;
-    }
-    const page = pane.clientHeight * 0.9;
-    const by = {
-      ArrowDown: 80,
-      ArrowUp: -80,
-      PageDown: page,
-      PageUp: -page,
-      " ": e.shiftKey ? -page : page,
-    }[e.key];
-    if (by === undefined) return;
-    e.preventDefault();
-    reader();
-    scrollBy(by);
-  });
-
-  wake();
-
-  return {
-    edge,
-    shift(dy) {
-      at += dy;
-      target += dy;
-    },
-    settle() {
-      at = target = pane.scrollTop;
-    },
-  };
-};
-
 // --- Docs fades: mark where the reader is on the page and in the index. ---
 // The window scrolls natively. DocsLayout shows the top band once the page
 // leaves the top (data-scrolled on <html>) and hides the bottom band at the
@@ -489,138 +327,43 @@ const smoothPane = (pane, home, endless, drift = 0) => {
   mark();
 })();
 
-// --- Landing feature reel. ---
+// --- Landing clips (Mosaic). ---
 //
-// The features scroll in the landing's pane, and the pane has no end in either
-// direction: it keeps a few pane heights of features above and below the
-// reader, and adds another lap of the list where the reader runs short. A lap
-// is a copy of the list taken before any clip loads, so its clips also start
-// at preload="none". It is hidden from assistive tech, which reads the list
-// once. Below 1024px the CSS hides every lap and the list reads once.
-//
-// A lap added above pushes everything down, so the script moves scrollTop down
-// by the same distance, measured as how far the real list moved. Setting
-// scrollTop stops native momentum in Safari, but on desktops smoothPane drives
-// every wheel and key scroll itself, so there is no native momentum to stop.
-// The CSS turns off the browser's own scroll anchoring, which would move
-// scrollTop a second time.
-//
-// The clips are illustrations, not media: no controls, no click to pause. The
+// The clips are illustrations, not media: no controls, nothing to click. The
 // markup ships with a poster frame and preload="none", so a feature is
 // complete, indexable and free before this runs; without JS, or when a
 // browser refuses autoplay (Low Power Mode, Reduce Motion), the poster stays.
 //
-// A clip plays only while a reader can see it: inside the pane on desktops,
-// on screen below 1024px. Many looping videos decoding at once on a laptop is
-// a fan the page has no business spinning up. `muted` and `playsinline` in
-// the markup are what make autoplay permissible at all — Safari and Chrome
-// both refuse a play() that would make noise. A refused play() is ignored: a
-// pause() during a fast scroll rejects the pending play() too, so a rejection
-// says nothing about whether autoplay works.
-(function reel() {
-  const panel = document.querySelector(".ec-reel");
-  const list = panel && panel.querySelector(".ec-reel-list");
-  const end = panel && panel.querySelector(".ec-reel-end");
-  if (!list || !end || !("IntersectionObserver" in window)) return;
-
-  const pinned = window.matchMedia("(min-width: 1024px)");
+// A clip plays only while a reader can see it. Many looping videos decoding at
+// once on a laptop is a fan the page has no business spinning up. `muted` and
+// `playsinline` in the markup are what make autoplay permissible at all —
+// Safari and Chrome both refuse a play() that would make noise. A refused
+// play() is ignored: a pause() during a fast scroll rejects the pending play()
+// too, so a rejection says nothing about whether autoplay works.
+(function mosaic() {
+  const clips = [...document.querySelectorAll(".ec-mosaic [data-demo]")];
+  if (!clips.length || !("IntersectionObserver" in window)) return;
   // Reduce Motion means "do not move on your own", so the poster stays.
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const lap = list.cloneNode(true);
-  lap.dataset.lap = "";
-  lap.setAttribute("aria-hidden", "true");
-  lap.inert = true;
-
-  const clips = () => panel.querySelectorAll("[data-demo]");
   const shown = new Set();
-  const start = (v) => {
-    if (v.preload !== "auto") v.preload = "auto";
-    const started = v.play();
-    if (started && started.catch) started.catch(() => {});
-  };
   const sync = () => {
-    clips().forEach((v) => {
+    clips.forEach((v) => {
       const play = shown.has(v) && !still.matches && document.visibilityState === "visible";
-      if (play && v.paused) start(v);
-      else if (!play && !v.paused) v.pause();
+      if (play && v.paused) {
+        v.preload = "auto";
+        const started = v.play();
+        if (started && started.catch) started.catch(() => {});
+      } else if (!play && !v.paused) v.pause();
     });
   };
-
-  // The pane scrolls on desktops and the window below 1024px, so the
-  // observer's root follows the layout.
-  let watch = null;
-  const observe = () => {
-    if (watch) watch.disconnect();
-    shown.clear();
-    watch = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => (e.isIntersecting ? shown.add(e.target) : shown.delete(e.target)));
-        sync();
-      },
-      { root: pinned.matches ? panel : null, threshold: 0.35 },
-    );
-    clips().forEach((v) => watch.observe(v));
-    sync();
-  };
-
-  // The reel's start: the scrollTop that centers the first feature in the
-  // pane, in the band that the fades leave clear.
-  const home = () => {
-    const first = list.firstElementChild;
-    return list.offsetTop + first.offsetHeight / 2 - panel.clientHeight / 2;
-  };
-  const smooth = smoothPane(panel, home, true, 24);
-
-  // Keep at least three pane heights of features on each side of the
-  // reader. One lap is many times that, so this adds one lap at a time.
-  const fill = () => {
-    if (!pinned.matches) return;
-    const room = 3 * panel.clientHeight;
-    for (let i = 0; i < 4; i++) {
-      if (panel.scrollHeight - panel.scrollTop - panel.clientHeight > room) break;
-      const next = lap.cloneNode(true);
-      panel.insertBefore(next, end);
-      next.querySelectorAll("[data-demo]").forEach((v) => watch.observe(v));
-    }
-    for (let i = 0; i < 4; i++) {
-      if (panel.scrollTop > room) break;
-      const before = list.offsetTop;
-      const next = lap.cloneNode(true);
-      panel.insertBefore(next, panel.firstElementChild);
-      next.querySelectorAll("[data-demo]").forEach((v) => watch.observe(v));
-      const dy = list.offsetTop - before;
-      panel.scrollTop += dy;
-      smooth.shift(dy);
-    }
-  };
-  panel.addEventListener("scroll", fill, { passive: true });
-
-  // Where the script last put the reader. The web fonts can arrive after the
-  // first layout and re-flow the laps above, which moves the list down; if
-  // the reader has not moved since, the list goes back to its start.
-  let placedAt = -1;
-  const place = () => {
-    // The start can need a lap above it, so place the list again once fill()
-    // adds one.
-    panel.scrollTop = home();
-    fill();
-    panel.scrollTop = home();
-    placedAt = panel.scrollTop;
-    smooth.settle();
-    smooth.edge();
-  };
-  const layout = () => {
-    observe();
-    // Laps that were hidden below 1024px are back above the list.
-    if (pinned.matches) place();
-  };
-  layout();
-  pinned.addEventListener("change", layout);
-  if (document.fonts) {
-    document.fonts.ready.then(() => {
-      if (pinned.matches && panel.scrollTop === placedAt) place();
-    });
-  }
+  const watch = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => (e.isIntersecting ? shown.add(e.target) : shown.delete(e.target)));
+      sync();
+    },
+    { threshold: 0.35 },
+  );
+  clips.forEach((v) => watch.observe(v));
   still.addEventListener("change", sync);
   // A tab opened in the background rejects every play(); start the visible
   // clips when the visitor comes to it.
