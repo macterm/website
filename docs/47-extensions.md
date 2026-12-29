@@ -82,7 +82,7 @@ If the file is missing or has a different size, Macterm shows the default icon. 
 
 A card names one listing of a palette and an interval. It is for the rows that you want to see without opening the palette.
 
-Macterm shows each card on the [project screen](/docs/project-screen). There you can move, resize, remove and add cards.
+Add a card to the [project screen](/docs/project-screen) from the card gallery. Macterm does not add a card to the screen when you install or update an extension. On the screen you can move, resize and remove cards.
 
 A click on a row of a card does what the row does in the palette. When the row opens a screen, Back goes to the list of the card, then to the first screen of the palette. A click on the title of a card opens its palette at the root, where you can search all of the palette.
 

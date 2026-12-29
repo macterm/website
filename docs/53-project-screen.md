@@ -8,11 +8,12 @@ description: The project screen shows the cards of a project in a grid. Add, mov
 
 # The project screen
 
-When you click a project row in the sidebar, Macterm shows the project screen of that project. The screen shows cards in a grid:
+When you click a project row in the sidebar, Macterm shows the project screen of that project. The screen shows cards in a grid. By default, it has two cards:
 
 - **Project**: the name of the project, and its folder.
 - **Shortcuts**: the keybinds for a new tab, a new project, the command palette and the sidebar.
-- The cards of your [extensions](/docs/extensions#cards), for example the Docker containers, or the Git branches and worktrees of the project.
+
+To add more cards, use the card gallery (see [Edit the cards](#edit-the-cards)): the cards of Macterm, and the cards of your [extensions](/docs/extensions#cards), for example the Docker containers, or the Git branches and worktrees of the project. When you install an extension, Macterm does not add its cards to the screen. The gallery shows them.
 
 There is one arrangement of cards for all projects. A remote project and a project with no folder show no extension cards.
 
@@ -72,7 +73,7 @@ seen:
 | `size` | `small`, `medium` or `large` for a card of an extension. `wide` for the Project and Shortcuts cards. If a card does not have the size, it gets its own size. |
 | `column`, `row` | The grid cell of the top-left corner of the card, from 0. `column` is 0 to 3. `row` is 0 to 999. A row is half a column high, so a small card is 2 rows high. |
 | `insights` | The cards of [Project Insights](/docs/project-insights), in order. |
-| `seen` | The cards that Macterm already added, its own cards too. Macterm adds a card that is not in `seen` one time, at the first free cell. This occurs, for example, when you install an extension. If you remove a card, it does not come back. |
+| `seen` | The cards that Macterm already knows, its own cards too. A card that is not in `seen` goes to the end of `insights` one time, if it is a card for Project Insights. Only the Project and Shortcuts cards go on the screen this way, at the first free cell. If you remove a card, it does not come back. |
 
 A file of an earlier version can have a card in column 4 or 5. Macterm reads the file, and shows that card at the first free cell. A column of 6 or more is an error.
 
