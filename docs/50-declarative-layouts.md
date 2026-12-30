@@ -58,7 +58,8 @@ When you select a project or start Macterm again, Macterm restores your last ses
 Macterm cannot write these:
 
 - A pipe or a redirect in a shell of the second kind.
-- A list of commands, such as `make && ./app`, and a loop. A `cd` before the command is not a problem, because the file has the folder.
+- A list of commands, such as `make && ./app` or `cd web && npm test`, and a loop.
+- A command with a variable before it, such as `PORT=3000 npm start`, or with a redirect to a file.
 - A pipe in a remote pane that started before an update of Macterm. Restart the session of that pane.
 
 Macterm then saves the layout without that line and shows which command it left out. If the file has a `run:` or a `shell:` line, Macterm does not change the file. Quit the command and save again, or add the line to the file yourself.
