@@ -8,11 +8,11 @@ description: Point Macterm at your Ghostty config and manage the settings of Mac
 
 # Configuration
 
-Macterm reads your existing Ghostty config. It uses the same files in the same places, and you do not convert anything. Your palette and keybinds carry over. The theme, the font and the window padding are settings of Macterm (see [Theme, font and padding](#theme-font-and-padding)). Every key is in the [Ghostty option reference](https://ghostty.org/docs/config/reference).
+Macterm reads your existing Ghostty config. It uses the same files in the same places, and you do not convert anything. Your palette and keybinds carry over. The theme, the font, the window padding, the cursor, the Option key, the bell and the dim of unfocused splits are settings of Macterm (see [Theme, font and padding](#theme-font-and-padding) and [Cursor, keyboard, bell and splits](#cursor-keyboard-bell-and-splits)). Every key is in the [Ghostty option reference](https://ghostty.org/docs/config/reference).
 
 ```ini title="~/.config/ghostty/config"
-cursor-style = bar
 mouse-hide-while-typing = true
+link-url = true
 ```
 
 A later file overrides an earlier file. While **Load Ghostty's default config files** is on in **Settings → General → Ghostty Config** (the default), Macterm reads each of these files that exists, in this order:
@@ -28,10 +28,10 @@ If you have no config, Macterm uses `~/Library/Application Support/com.mitchellh
 
 ## Settings for Macterm only
 
-Macterm also has a config file of its own, `~/.config/macterm/config.ghostty`. Macterm writes it the first time that it starts, and adds it to the config files in **Settings → General → Ghostty Config**, after your Ghostty config. A later file overrides an earlier file, so a key in it wins over the same key in your Ghostty config. Ghostty does not read the file. Use it for a setting that you want in Macterm and not in Ghostty, for example another cursor:
+Macterm also has a config file of its own, `~/.config/macterm/config.ghostty`. Macterm writes it the first time that it starts, and adds it to the config files in **Settings → General → Ghostty Config**, after your Ghostty config. A later file overrides an earlier file, so a key in it wins over the same key in your Ghostty config. Ghostty does not read the file. Use it for a setting that you want in Macterm and not in Ghostty, for example another scrollback limit:
 
 ```ini title="~/.config/macterm/config.ghostty"
-cursor-style = block
+scrollback-limit-bytes = 1000000000
 ```
 
 The file lists each default of Macterm as a comment, with a note that says what the key does. To change a value, remove the `#` at the start of its line and edit the value. To open the file in your terminal editor, run **Open Ghostty Config** from the command palette. The file is a config file like any other. You can move it or remove it in Settings. Macterm adds it one time only. If you delete the file, Macterm writes it again only when you run **Open Ghostty Config**.
@@ -58,13 +58,30 @@ Set it in **Settings → General → Closing → Ask before closing**. It wins o
 
 It applies to local and remote panes, to the restart of an Outdated session, and to the [`busy` error](/docs/cli#when-a-close-answers-busy) of the CLI. The first time that you start this version, Macterm copies the `confirm-close-surface` line of your Ghostty config into this setting, so a close still asks if you set it to. Macterm does not copy a line from a file that a `config-file` line includes.
 
+## Cursor, keyboard, bell and splits
+
+These settings win over your Ghostty config, as the theme and the font do. A `cursor-style`, `cursor-style-blink`, `macos-option-as-alt` or `unfocused-split-opacity` line in a config file does nothing in Macterm. In `bell-features`, the `attention` and `system` flags do nothing.
+
+- **Settings → Appearance → Cursor → Shape**: Default, Block, Bar or Underline. With Default, the prompt of zsh, bash, fish and elvish shows a bar, and a program shows a block. With another shape, the prompt shows that shape too. A shell or a program can set its own shape, for example the `cursor_shape` of nushell or the vi mode of a shell.
+- **Settings → Appearance → Cursor → Blink**: Default, On or Off. With Default, the cursor blinks, and a program can stop or start the blink. With On or Off, a program can still change the blink with a cursor shape sequence (`CSI q`), but not with DEC mode 12.
+- A shell that is open keeps the shape and the blink of its prompt until it starts again. Open a new tab or pane to see a change at the prompt.
+- **Settings → Appearance → Terminal → Dim unfocused splits**: on by default. It dims each pane of a split that does not have the focus. The color of the dim is still your `unfocused-split-fill`.
+- **Settings → General → Keyboard → Option as Alt**: Both (the default), Left, Right or Off. An Option key that does not send Alt types the special characters of your keyboard layout.
+- **Settings → General → Bell → Show in the Dock**: on by default. A bell bounces the Dock icon while Macterm is not active, and the icon shows the number of tabs with a bell. This is Ghostty's `bell-features = attention`.
+- **Settings → General → Bell → Play a sound**: off by default. A bell plays the alert sound of macOS. This is Ghostty's `bell-features = system`. The other flags of your `bell-features` line, such as `audio`, still apply.
+
+The first time that you start this version, Macterm copies these keys of your Ghostty config into the settings, so nothing changes. Three values change:
+
+- If your config has `cursor-style = underline` and the prompt showed a bar, the prompt now shows an underline too.
+- `cursor-style = block_hollow` becomes a solid block.
+- An `unfocused-split-opacity` other than 1 becomes the dim of Macterm (0.7).
+
 ## Defaults that differ from Ghostty
 
 Macterm has its own defaults for a few keys. Macterm loads them before your config, so a key that you set always wins. The same keys are the commented lines in `~/.config/macterm/config.ghostty`.
 
 | Key | Macterm default |
 | --- | --- |
-| `macos-option-as-alt` | `true` |
 | `tab-inherit-working-directory` | `false`. New tabs start at the project root. |
 | `macos-secure-input-indication` | `false`. The password bubble marks a password prompt instead. |
 | `background-opacity-cells` | `true`. The backgrounds that a program paints follow the window opacity. |
@@ -83,6 +100,10 @@ Macterm draws the window chrome itself. It ignores or forces these keys:
 | --- | --- |
 | `theme`, `font-family` (and its bold and italic keys), `font-size`, `window-padding-x`, `window-padding-y` | Settings → Appearance → Terminal |
 | `confirm-close-surface` | Settings → General → Closing → [Ask before closing](#ask-before-closing) |
+| `cursor-style`, `cursor-style-blink` | Settings → Appearance → [Cursor](#cursor-keyboard-bell-and-splits) |
+| `unfocused-split-opacity` | Settings → Appearance → Terminal → [Dim unfocused splits](#cursor-keyboard-bell-and-splits) |
+| `macos-option-as-alt` | Settings → General → Keyboard → [Option as Alt](#cursor-keyboard-bell-and-splits) |
+| `bell-features = attention`, `system` | Settings → General → [Bell](#cursor-keyboard-bell-and-splits) |
 | `background-opacity` | Settings → Appearance → Window opacity |
 | `background-blur` | Settings → Appearance → Blur |
 | titlebar, window-decoration, split-divider and quick-terminal keys | Settings |
@@ -90,7 +111,7 @@ Macterm draws the window chrome itself. It ignores or forces these keys:
 | `macos-non-native-fullscreen` | Not implemented. Full screen is always native. |
 | `macos-icon`, `macos-custom-icon` | Not implemented. The Dock shows the icon of its [color theme](/docs/finder-and-dock#app-icon). |
 
-`background-opacity-cells` works as in Ghostty (Macterm sets it to `true` by default). All other keys work as the upstream docs describe them. This includes `bell-features = system`, `audio` and `attention` (`attention` puts a badge on the Dock icon with the number of tabs that wait for you), `mouse-scroll-multiplier` and `custom-shader`.
+`background-opacity-cells` works as in Ghostty (Macterm sets it to `true` by default). All other keys work as the upstream docs describe them. This includes `bell-features = audio`, `mouse-scroll-multiplier` and `custom-shader`.
 
 ## Keys with no Settings equivalent
 
@@ -296,7 +317,7 @@ Go to **Settings → Animations**. Smooth scrolling, snap to whole row and split
 The Scrolling group and the Cursor group each have a live preview under their toggles. A change of a toggle applies to the preview at once.
 
 - **Scrolling**: scroll the numbered rows with the wheel or the trackpad.
-- **Cursor**: click anywhere in the text to move the cursor. The cursor has the shape and the blink of your ghostty config (`cursor-style`, `cursor-style-blink`).
+- **Cursor**: click anywhere in the text to move the cursor. The cursor has the shape and the blink of **Settings → Appearance → Cursor**.
 
 ## Running without a Dock icon
 
