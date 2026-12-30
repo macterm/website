@@ -8,7 +8,7 @@ description: Point Macterm at your Ghostty config and manage the settings of Mac
 
 # Configuration
 
-Macterm reads your existing Ghostty config. It uses the same files in the same places, and you do not convert anything. Your palette and keybinds carry over. The theme, the font, the window padding, the cursor, the Option key, the bell and the dim of unfocused splits are settings of Macterm (see [Theme, font and padding](#theme-font-and-padding) and [Cursor, keyboard, bell and splits](#cursor-keyboard-bell-and-splits)). Every key is in the [Ghostty option reference](https://ghostty.org/docs/config/reference).
+Macterm reads your existing Ghostty config. It uses the same files in the same places, and you do not convert anything. Your palette and keybinds carry over. The theme, the font, the window padding, the cursor, the Option key, the bell, the dim of unfocused splits, the folders of new tabs and splits, the mouse, the line height, the ligatures and the color space are settings of Macterm (see [Theme, font and padding](#theme-font-and-padding), [Cursor, keyboard, bell and splits](#cursor-keyboard-bell-and-splits) and [Folders, mouse and text](#folders-mouse-and-text)). Every key is in the [Ghostty option reference](https://ghostty.org/docs/config/reference).
 
 ```ini title="~/.config/ghostty/config"
 mouse-hide-while-typing = true
@@ -48,6 +48,25 @@ Set these in **Settings → Appearance → Terminal**. They win over your Ghostt
 
 The default of each theme is `eyesclosed`, the font is JetBrains Mono, the font size is 16 and the padding is 12. The first time that you start this version, Macterm copies the theme, the first font family, the font size and the padding of your Ghostty config into these settings, so the look stays the same. Macterm does not copy a font family, a font size or a padding from a file that a `config-file` line includes, or a padding with two values (`window-padding-x = 2,8`). Other color keys of your config, such as `background` or `palette`, still apply over the theme.
 
+## Folders, mouse and text
+
+These settings also win over your Ghostty config. A `tab-inherit-working-directory`, `split-inherit-working-directory`, `copy-on-select`, `mouse-scroll-multiplier`, `adjust-cell-height`, `focus-follows-mouse` or `window-colorspace` line in a config file does nothing in Macterm. A `font-feature` line still applies, but the Font ligatures setting wins for `calt` and `liga`.
+
+- **Settings → General → New Tabs and Splits → New tab folder**: Project folder (the default) or Folder of the current pane.
+- **Settings → General → New Tabs and Splits → New split folder**: Folder of the current pane (the default) or Project folder.
+- **Settings → General → Mouse and Trackpad → Copy on select**: off by default. When it is on, selected text goes to the clipboard. When it is off, selected text goes only to the selection pasteboard of Ghostty, and <kbd>⌘</kbd><kbd>⇧</kbd><kbd>V</kbd> pastes it.
+- **Settings → General → Mouse and Trackpad → Focus follows mouse**: off by default. When it is on, the pane under the pointer in the active window gets the focus, as a click on the pane does. It never takes the focus from the command palette, the search bar or a rename field.
+- **Settings → General → Mouse and Trackpad → Trackpad speed** and **Mouse wheel speed**: 1× and 3× by default, the speeds of Ghostty. The trackpad speed is also for a Magic Mouse. The mouse wheel speed is the number of lines for each click of a wheel.
+- **Settings → Appearance → Terminal → Line height**: 80% to 200% of the height of the font, 100% by default.
+- **Settings → Appearance → Terminal → Font ligatures**: on by default. When it is off, Macterm turns off the `calt`, `liga` and `dlig` features of the font.
+- **Settings → Appearance → Terminal → Display P3 colors**: off by default. When it is on, Macterm reads the colors of the theme and of programs as Display P3. The colors are more saturated on a wide-color display.
+
+The first time that you start this version, Macterm copies these keys of your Ghostty config into the settings, so nothing changes. These values change:
+
+- An `adjust-cell-height` in pixels, for example `adjust-cell-height = 4`, is not copied. The lines get the height of the font.
+- A scroll speed out of the range of its slider becomes the nearest limit: 0.1 to 5 for the trackpad, 1 to 10 for the wheel.
+- `copy-on-select = none` becomes off, so <kbd>⌘</kbd><kbd>⇧</kbd><kbd>V</kbd> pastes the last selection.
+
 ## Ask before closing
 
 Set it in **Settings → General → Closing → Ask before closing**. It wins over your Ghostty config, so a `confirm-close-surface` line in a config file does nothing in Macterm.
@@ -82,7 +101,6 @@ Macterm has its own defaults for a few keys. Macterm loads them before your conf
 
 | Key | Macterm default |
 | --- | --- |
-| `tab-inherit-working-directory` | `false`. New tabs start at the project root. |
 | `macos-secure-input-indication` | `false`. The password bubble marks a password prompt instead. |
 | `background-opacity-cells` | `true`. The backgrounds that a program paints follow the window opacity. |
 | `notify-on-command-finish` | `unfocused`. A finished command shows a notification when its pane is not focused. See [Notifications](#notifications). |
@@ -104,6 +122,9 @@ Macterm draws the window chrome itself. It ignores or forces these keys:
 | `unfocused-split-opacity` | Settings → Appearance → Terminal → [Dim unfocused splits](#cursor-keyboard-bell-and-splits) |
 | `macos-option-as-alt` | Settings → General → Keyboard → [Option as Alt](#cursor-keyboard-bell-and-splits) |
 | `bell-features = attention`, `system` | Settings → General → [Bell](#cursor-keyboard-bell-and-splits) |
+| `tab-inherit-working-directory`, `split-inherit-working-directory` | Settings → General → [New Tabs and Splits](#folders-mouse-and-text) |
+| `copy-on-select`, `focus-follows-mouse`, `mouse-scroll-multiplier` | Settings → General → [Mouse and Trackpad](#folders-mouse-and-text) |
+| `adjust-cell-height`, `font-feature = calt`, `liga`, `window-colorspace` | Settings → Appearance → [Terminal](#folders-mouse-and-text) |
 | `background-opacity` | Settings → Appearance → Window opacity |
 | `background-blur` | Settings → Appearance → Blur |
 | titlebar, window-decoration, split-divider and quick-terminal keys | Settings |
@@ -111,15 +132,12 @@ Macterm draws the window chrome itself. It ignores or forces these keys:
 | `macos-non-native-fullscreen` | Not implemented. Full screen is always native. |
 | `macos-icon`, `macos-custom-icon` | Not implemented. The Dock shows the icon of its [color theme](/docs/finder-and-dock#app-icon). |
 
-`background-opacity-cells` works as in Ghostty (Macterm sets it to `true` by default). All other keys work as the upstream docs describe them. This includes `bell-features = audio`, `mouse-scroll-multiplier` and `custom-shader`.
+`background-opacity-cells` works as in Ghostty (Macterm sets it to `true` by default). All other keys work as the upstream docs describe them. This includes `bell-features = audio` and `custom-shader`.
 
 ## Keys with no Settings equivalent
 
 | Key | Effect |
 | --- | --- |
-| `tab-inherit-working-directory` | `false` (the Macterm default) starts new tabs at the project root. `true` uses the directory of the focused pane. |
-| `split-inherit-working-directory` | The same, for splits. |
-| `focus-follows-mouse` | `true` focuses the pane under the pointer in the active window, as a click on the pane does. It never takes focus from the command palette, the search bar or a rename field. |
 | `macos-shortcuts` | Controls access to [Shortcuts](/docs/shortcuts): `ask` (default), `allow` or `deny`. |
 | `macos-hidden = always` | Runs Macterm with no Dock icon, no menu bar, and no <kbd>⌘</kbd><kbd>⇥</kbd> entry. See below. |
 
