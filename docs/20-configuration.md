@@ -43,13 +43,16 @@ terminal:
   font-size: 14
   padding-x: "8,4"
   bell: [attention, sound]
+keys:
+  split_right: cmd+shift+d
+  passthrough-programs: [nvim, hx]
 ```
 
 - The file has only the settings that you changed. Each other setting has its default. To go back to a default, remove the line.
 - Macterm changes only the lines of the setting that you change. Your comments and the order of the lines stay.
 - The [schema](https://macterm.thdxg.dev/schemas/settings.schema.json) has each key with its values, its limits and its default. An editor that understands `yaml-language-server` completes the keys from it.
 - Some values are only in the file. `font-family` can have more than one font: Macterm uses the next one for a character that the first one does not have. `font-family-bold`, `font-family-italic` and `font-family-bold-italic` set the font of a style. `padding-x` can be `"left,right"`, and `padding-y` can be `"top,bottom"`.
-- You can sync the file to another Mac, also with a symlink. Keybinds, passwords, the hosts that you trust, the update channel and the sizes of windows are not in it.
+- You can sync the file to another Mac, also with a symlink. Passwords, the hosts that you trust, the update channel and the sizes of windows are not in it.
 - If the file has an error, Macterm uses the last good settings and does not write the file. Settings shows the line with the error, and you cannot change those settings until you correct the file.
 - **Settings → General → Settings File** lists each key that Macterm does not know, each value that is not correct, and a theme or a font that this Mac does not have.
 
@@ -212,6 +215,22 @@ Each row has a **⋯** menu with two options. The options are available only whe
 
 - **Pass to TUI** gives the keys to the program in the focused pane. The action does not run. List the programs under **Passthrough Programs** at the top of the tab. Separate them with commas. Use the name that the tab shows.
 - **Global** registers the keys for the whole system, so the action runs when another app is in front. Macterm does not need the Accessibility permission. If another app already uses the keys, the row says so.
+
+The keybinds that you changed are in the `keys` group of [the settings file](#the-settings-file):
+
+```yaml title="~/.config/macterm/settings.yaml"
+keys:
+  split_right: cmd+shift+d
+  close_tab: none
+  "palette:git/branches": cmd+opt+b
+  passthrough-programs: [nvim, hx]
+  passthrough: [focus_pane_left, focus_pane_right]
+  global: [new_tab]
+```
+
+- Write the modifiers `cmd`, `ctrl`, `shift` and `opt`, then the key, with `+` between them. A keybind needs at least one modifier. `none` clears the keybind.
+- The [schema](https://macterm.thdxg.dev/schemas/settings.schema.json) has the name of each action. The name for a palette of an extension is `palette:` and its id.
+- `passthrough` and `global` list the actions that have Pass to TUI and Global.
 
 **Copy Mode** (<kbd>⌘</kbd><kbd>⇧</kbd><kbd>Space</kbd>) is one of the rows. It starts a keyboard selection over the scrollback with the keys of Vim, or of Helix. See [Copy Mode](/docs/copy-mode).
 
