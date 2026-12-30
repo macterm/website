@@ -87,7 +87,7 @@ The site uses the **eyesclosed** design system and has no stylesheet of its own.
 
 The landing page plays one clip for each feature from `assets/demo/` in this repository. `scripts/record-demos/record-demos.sh` in macterm/macterm records the clips and encodes them for the web (see its AGENTS.md). Its `web` step writes into a checkout of this repository. The comments in `site.js` explain the playback.
 
-The clips in `assets/demo/whats-new/` are copies of the clips of the What's New page of the app (`Macterm/WhatsNew/clips/` in macterm/macterm). Do not edit or record them here. When a clip changes there, copy it here too, and make its poster again from the frame at 0.2 s. The commands use a full checkout of macterm/macterm next to this repository, because the checkout of `bun run fetch` does not have the clips:
+The clips in `assets/demo/whats-new/` are copies of the clips of the What's New page of the app (`Macterm/WhatsNew/clips/` in macterm/macterm). Do not edit or record them here. Each clip there has a section on the landing page. When a clip is added there, add its clip, its poster and a section here. When a clip changes there, copy it here too, and make its poster again from the frame at 0.2 s. The commands use a full checkout of macterm/macterm next to this repository, because the checkout of `bun run fetch` does not have the clips:
 
 ```sh
 cp ../macterm/Macterm/WhatsNew/clips/*.mp4 assets/demo/whats-new/
