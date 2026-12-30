@@ -48,6 +48,23 @@ When you select a project or start Macterm again, Macterm restores your last ses
 
 **Apply layout** and **Save layout** are also in the right-click menu of a project in the sidebar. There, they act on that project, also when a different project is open. **Apply layout** is gray when no file matches the project, or when the file has no tabs.
 
+## What a save keeps
+
+**Save layout** writes a `run:` line only when the line runs the same again.
+
+- In zsh, bash 4 or later, fish and nushell, the line is the command that you typed, with its quotes and pipes: `tail -f notes.md | grep clover`.
+- In other shells, Macterm writes one command from its arguments and quotes them: `sh loop.sh 'two words'`. This applies to `/bin/bash` on macOS, to a shell that you started in a shell and to an `ssh` that you typed.
+
+Macterm cannot write these:
+
+- A pipe or a redirect in a shell of the second kind.
+- A list of commands, such as `make && ./app`, and a loop. A `cd` before the command is not a problem, because the file has the folder.
+- A pipe in a remote pane that started before an update of Macterm. Restart the session of that pane.
+
+Macterm then saves the layout without that line and shows which command it left out. If the file has a `run:` or a `shell:` line, Macterm does not change the file. Quit the command and save again, or add the line to the file yourself.
+
+An alias or a function that runs one command can be saved as the command that it runs.
+
 ## The list of layout files
 
 **Settings → General → Layouts** shows each file in the folder. A file can have no project, for example after you remove the project. To make a project from such a file, open the menu of the file and select **Create Project**. To delete a file, select **Remove**. The project stays.
