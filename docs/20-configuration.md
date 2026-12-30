@@ -50,22 +50,21 @@ The default of each theme is `eyesclosed`, the font is JetBrains Mono, the font 
 
 ## Folders, mouse and text
 
-These settings also win over your Ghostty config. A `tab-inherit-working-directory`, `split-inherit-working-directory`, `copy-on-select`, `mouse-scroll-multiplier`, `adjust-cell-height`, `focus-follows-mouse` or `window-colorspace` line in a config file does nothing in Macterm. A `font-feature` line still applies, but the Font ligatures setting wins for `calt` and `liga`.
+These settings also win over your Ghostty config. A `tab-inherit-working-directory`, `split-inherit-working-directory`, `copy-on-select`, `mouse-scroll-multiplier`, `adjust-cell-height`, `focus-follows-mouse` or `window-colorspace` line in a config file does nothing in Macterm. A `font-feature` line still applies, but the Font ligatures setting wins for `calt`.
 
 - **Settings → General → New Tabs and Splits → New tab folder**: Project folder (the default) or Folder of the current pane.
 - **Settings → General → New Tabs and Splits → New split folder**: Folder of the current pane (the default) or Project folder.
-- **Settings → General → Mouse and Trackpad → Copy on select**: off by default. When it is on, selected text goes to the clipboard. When it is off, selected text goes only to the selection pasteboard of Ghostty, and <kbd>⌘</kbd><kbd>⇧</kbd><kbd>V</kbd> pastes it.
+- **Settings → General → Mouse and Trackpad → Copy on select**: on by default. When it is on, selected text goes to the clipboard.
 - **Settings → General → Mouse and Trackpad → Focus follows mouse**: off by default. When it is on, the pane under the pointer in the active window gets the focus, as a click on the pane does. It never takes the focus from the command palette, the search bar or a rename field.
-- **Settings → General → Mouse and Trackpad → Trackpad speed** and **Mouse wheel speed**: 1× and 3× by default, the speeds of Ghostty. The trackpad speed is also for a Magic Mouse. The mouse wheel speed is the number of lines for each click of a wheel.
+- **Settings → General → Mouse and Trackpad → Trackpad speed** and **Mouse wheel speed**: 1× and 3× by default, the speeds of Ghostty, each from 0.1× to 10×. The trackpad speed is also for a Magic Mouse. The mouse wheel speed is the number of lines for each click of a wheel.
 - **Settings → Appearance → Terminal → Line height**: 80% to 200% of the height of the font, 100% by default.
-- **Settings → Appearance → Terminal → Font ligatures**: on by default. When it is off, Macterm turns off the `calt`, `liga` and `dlig` features of the font.
+- **Settings → Appearance → Terminal → Font ligatures**: on by default. When it is off, Macterm turns off the `calt` feature of the font, which gives the programming ligatures. Your other `font-feature` lines, for example `-liga`, still apply.
 - **Settings → Appearance → Terminal → Display P3 colors**: off by default. When it is on, Macterm reads the colors of the theme and of programs as Display P3. The colors are more saturated on a wide-color display.
 
 The first time that you start this version, Macterm copies these keys of your Ghostty config into the settings, so nothing changes. These values change:
 
 - An `adjust-cell-height` in pixels, for example `adjust-cell-height = 4`, is not copied. The lines get the height of the font.
-- A scroll speed out of the range of its slider becomes the nearest limit: 0.1 to 5 for the trackpad, 1 to 10 for the wheel.
-- `copy-on-select = none` becomes off, so <kbd>⌘</kbd><kbd>⇧</kbd><kbd>V</kbd> pastes the last selection.
+- A scroll speed out of the range of its slider, 0.1 to 10, becomes the nearest limit.
 
 ## Ask before closing
 
@@ -124,7 +123,7 @@ Macterm draws the window chrome itself. It ignores or forces these keys:
 | `bell-features = attention`, `system` | Settings → General → [Bell](#cursor-keyboard-bell-and-splits) |
 | `tab-inherit-working-directory`, `split-inherit-working-directory` | Settings → General → [New Tabs and Splits](#folders-mouse-and-text) |
 | `copy-on-select`, `focus-follows-mouse`, `mouse-scroll-multiplier` | Settings → General → [Mouse and Trackpad](#folders-mouse-and-text) |
-| `adjust-cell-height`, `font-feature = calt`, `liga`, `window-colorspace` | Settings → Appearance → [Terminal](#folders-mouse-and-text) |
+| `adjust-cell-height`, `font-feature = calt`, `window-colorspace` | Settings → Appearance → [Terminal](#folders-mouse-and-text) |
 | `background-opacity` | Settings → Appearance → Window opacity |
 | `background-blur` | Settings → Appearance → Blur |
 | titlebar, window-decoration, split-divider and quick-terminal keys | Settings |
