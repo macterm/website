@@ -34,15 +34,15 @@ In a remote project, a preview in the card gallery shows the host when its serve
 
 You can add the **Ports** card from the card gallery. It lists the TCP ports that the programs in the project's panes listen on, with the name of each program. The list changes as programs start and stop, one time each 5 seconds. Click a port to open it in your browser.
 
-In a [remote project](/docs/remote-projects), the card lists the ports of the panes on the host. Macterm's server on the host reads them. A click opens `http://<address>:<port>`, where the address is the `HostName` that your ssh configuration gives for the host. This Mac must be able to reach that address and port. A firewall or a jump host can block it.
+In a [remote project](/docs/remote-projects), the card lists the ports of the panes on the host. Macterm's server on the host reads them. The title of the card has the name of the host. A click opens `http://<address>:<port>`, where the address is the `HostName` that your ssh configuration gives for the host. This Mac must be able to reach that address and port. A firewall or a jump host can block it.
 
-A port that listens only on the loopback address of the host (`127.0.0.1` or `::1`) has no click, because this Mac cannot reach it. Its help text says so. Macterm does not forward ports. To reach such a port, forward it with ssh yourself:
+A port that listens only on the loopback address of the host (`127.0.0.1` or `::1`) is dimmed and has no click, because this Mac cannot reach it. Its help text says why. Macterm does not forward ports. To reach such a port, forward it with ssh yourself:
 
 ```bash
 ssh -N -L 3000:localhost:3000 <host>
 ```
 
-A port of a program that another user runs, for example with `sudo`, does not show. With no value from the host, the card shows **No server** or **Old server**, as the CPU card does.
+A port of a program that another user runs, for example with `sudo`, does not show. When Macterm has no connection to the host, the card shows **No connection** and no port. It shows **No server** for a host with no Macterm server, and **Old server** for an older one.
 
 ## The grid
 
