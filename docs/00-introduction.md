@@ -11,7 +11,7 @@ description: A feature-rich macOS terminal built to be pleasant, native, and lig
 
 A feature-rich macOS terminal built to be pleasant, native, and lightweight. Macterm uses [libghostty](https://ghostty.org).
 
-Macterm needs macOS 14 or later. It has an MIT license.
+Macterm 2 needs a Mac with Apple silicon and macOS 14 or later. On an Intel Mac, use [Macterm 1](/docs/install#intel-macs). Macterm has an MIT license.
 
 1. [Install](/docs/install) Macterm.
 2. Use your [Ghostty config](/docs/configuration) with Macterm.
