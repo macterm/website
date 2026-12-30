@@ -36,7 +36,7 @@ After that, Sparkle installs updates. You do not need `xattr` again.
 
 - Macterm 1 keeps running. Its updater does not offer version 2 on an Intel Mac. If you check for updates by hand, it can say "Your Mac is too old".
 - If you installed Macterm with Homebrew, `brew upgrade` keeps your version. It shows an error for Macterm, because the cask needs Apple silicon.
-- A [remote project](/docs/remote-projects) can be on an Intel Mac or on a Linux host.
+- The host of a [remote project](/docs/remote-projects) can still be an Intel Mac.
 
 ## Updates
 
