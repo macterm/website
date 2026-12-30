@@ -3,12 +3,12 @@ slug: extensions
 title: Extensions
 nav: Extensions
 group: Extensions
-description: Add screens to the command palette and cards to the project screen with extensions. Install them from the Macterm repository or write your own in YAML. The output of a command becomes rows that you can search. Each row opens another screen or runs a command.
+description: Add screens to the command palette and cards for the project screen with extensions. Install them from the Macterm repository or write your own in YAML. The output of a command becomes rows that you can search. Each row opens another screen or runs a command.
 -->
 
 # Extensions
 
-An extension adds to what Macterm can do. Today, an extension adds screens to the [command palette](/docs/command-palette): Git branches and worktrees, Docker containers, SSH hosts, Kubernetes pods, and anything that a command can list. It can also add [cards](#cards) to the project screen, which show the rows of a list without the palette. Install an extension from **Settings → Extensions** (see [sharing an extension](#sharing-an-extension)), or write your own. Each extension brings one or more palettes. Each palette appears in the **Palettes** section of the command palette, with a chevron. When you select it, its screen opens in the same place.
+An extension adds to what Macterm can do. Today, an extension adds screens to the [command palette](/docs/command-palette): Git branches and worktrees, Docker containers, SSH hosts, Kubernetes pods, and anything that a command can list. It can also have [cards](#cards) for the project screen, which show the rows of a list without the palette. You add them with Customize. Install an extension from **Settings → Extensions** (see [sharing an extension](#sharing-an-extension)), or write your own. Each extension brings one or more palettes. Each palette appears in the **Palettes** section of the command palette, with a chevron. When you select it, its screen opens in the same place.
 
 An extension is a folder in `~/.config/macterm/extensions/`. The folder has an `extension.yaml` file and a `palettes/` folder with one YAML file for each palette. Macterm reads the folder again each time that the palette opens. When you save a file, that is all that you do. You do not reload or restart anything.
 
@@ -82,7 +82,7 @@ If the file is missing or has a different size, Macterm shows the default icon. 
 
 A card names one listing of a palette and an interval. It is for the rows that you want to see without opening the palette.
 
-Macterm shows each card on the [project screen](/docs/project-screen). There you can move, resize, remove and add cards.
+Add a card to the [project screen](/docs/project-screen) from the card gallery. Macterm does not add a card to the screen when you install or update an extension. On the screen you can move, resize and remove cards.
 
 A click on a row of a card does what the row does in the palette. When the row opens a screen, Back goes to the list of the card, then to the first screen of the palette. A click on the title of a card opens its palette at the root, where you can search all of the palette.
 
@@ -94,7 +94,7 @@ Each entry of `cards:` has these keys:
 | `palette` | Required. The palette that has the listing: the name of its file in `palettes/`, without `.yaml`. |
 | `node` | The node of the palette that lists the rows. It must have `list:`. The default is the root of the palette. |
 | `every` | How often the command runs again, in seconds (`60s`) or minutes (`5m`). The default is `60s`. The shortest is `15s`. |
-| `size` | The size that the card gets when Macterm adds it to the project screen: `small`, `medium` or `large`. The default is `medium`. |
+| `size` | The size that the card gallery selects first for the card: `small`, `medium` or `large`. The default is `medium`. |
 | `sizes` | The sizes that the card can have, for example `[small, medium]`. The default is all three. The size in `size` must be one of them. |
 | `template` | How the card shows the rows: `list` (each row as in the palette) or `stats` (each row as a number with a label). The default is `list`. See [Stats](#stats). |
 | `at` | What the card shows at a size, when that is different. See [A card with another view at a size](#a-card-with-another-view-at-a-size). |
