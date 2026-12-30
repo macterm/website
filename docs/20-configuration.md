@@ -62,7 +62,7 @@ It applies to local and remote panes, to the restart of an Outdated session, and
 
 These settings win over your Ghostty config, as the theme and the font do. A `cursor-style`, `cursor-style-blink`, `macos-option-as-alt` or `unfocused-split-opacity` line in a config file does nothing in Macterm. In `bell-features`, the `attention` and `system` flags do nothing.
 
-- **Settings → Appearance → Cursor → Shape**: Default, Block, Bar or Underline. With Default, the prompt shows a bar and a program shows a block. With another shape, the prompt shows that shape too. A shell or a program can set its own shape, for example the `cursor_shape` of nushell or the vi mode of a shell.
+- **Settings → Appearance → Cursor → Shape**: Default, Block, Bar or Underline. With Default, the prompt of zsh, bash, fish and elvish shows a bar, and a program shows a block. With another shape, the prompt shows that shape too. A shell or a program can set its own shape, for example the `cursor_shape` of nushell or the vi mode of a shell.
 - **Settings → Appearance → Cursor → Blink**: Default, On or Off. With Default, the cursor blinks, and a program can stop or start the blink. With On or Off, a program can still change the blink with a cursor shape sequence (`CSI q`), but not with DEC mode 12.
 - A shell that is open keeps the shape and the blink of its prompt until it starts again. Open a new tab or pane to see a change at the prompt.
 - **Settings → Appearance → Terminal → Dim unfocused splits**: on by default. It dims each pane of a split that does not have the focus. The color of the dim is still your `unfocused-split-fill`.
@@ -70,7 +70,11 @@ These settings win over your Ghostty config, as the theme and the font do. A `cu
 - **Settings → General → Bell → Show in the Dock**: on by default. A bell bounces the Dock icon while Macterm is not active, and the icon shows the number of tabs with a bell. This is Ghostty's `bell-features = attention`.
 - **Settings → General → Bell → Play a sound**: off by default. A bell plays the alert sound of macOS. This is Ghostty's `bell-features = system`. The other flags of your `bell-features` line, such as `audio`, still apply.
 
-The first time that you start this version, Macterm copies these keys of your Ghostty config into the settings, so nothing changes. If your config has `cursor-style = underline` and the prompt showed a bar, the prompt now shows an underline too.
+The first time that you start this version, Macterm copies these keys of your Ghostty config into the settings, so nothing changes. Three values change:
+
+- If your config has `cursor-style = underline` and the prompt showed a bar, the prompt now shows an underline too.
+- `cursor-style = block_hollow` becomes a solid block.
+- An `unfocused-split-opacity` other than 1 becomes the dim of Macterm (0.7).
 
 ## Defaults that differ from Ghostty
 
