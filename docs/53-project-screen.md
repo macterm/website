@@ -13,7 +13,7 @@ When you click a project row in the sidebar, Macterm shows the project screen of
 - **Project**: the name of the project, and its folder.
 - **Shortcuts**: the keybinds for a new tab, a new project, the command palette and the sidebar.
 
-To add more cards, use the card gallery (see [Edit the cards](#edit-the-cards)): the cards of Macterm (**CPU**, **Memory**, **Network**, **Disk** and **Ports**), and the cards of your [extensions](/docs/extensions#cards), for example the running Docker containers. The **Git** extension has three cards: **Status** (the branch, the commits ahead and behind, and the count of changed files), **Branches** and **Worktrees**. Macterm does not add these cards to the screen, also when you install an extension. The gallery shows them.
+To add more cards, use the card gallery (see [Edit the cards](#edit-the-cards)): the cards of Macterm (**CPU**, **Memory**, **Network**, **Disk** and **Ports**), and the cards of your [extensions](/docs/extensions#cards), for example the running Docker containers. The **Git** extension has three cards: **Status** (the branch, the commits ahead and behind, and the count of changed files), **Branches** and **Worktrees**. None of these cards is on the screen at first. Macterm does not add a card when you install an extension.
 
 There is one arrangement of cards for all projects. A remote project and a project with no folder show no extension cards.
 
@@ -27,9 +27,9 @@ You can add the **CPU**, **Memory** and **Network** cards from the card gallery.
 | **Memory** | The used memory, with "of <total>" under it, and a chart of the used memory in percent. | Small, medium, large |
 | **Network** | The rate that the network interfaces receive (↓) and send (↑), with a line for each rate. The receive line is solid, and the send line is dashed. | Small, medium |
 
-A small card shows the chart under the values, and a medium card shows it next to them. A large card has a larger chart with a scale of 0, 50 and 100 %. When a value changes, its number rolls to the new value.
+A small card shows the chart under the values, and a medium card shows it next to them. A large card has a larger chart with a scale of 0, 50 and 100 %.
 
-Macterm reads the values one time each 2 seconds while one of these cards is on the project screen, also when no window shows the screen. Thus the chart is complete when you look. After a pause, for example when the Mac sleeps, the chart starts again from the right. When none of the three cards is on the screen, Macterm does not read the values.
+Macterm reads the values one time each 2 seconds while one of these cards is on the project screen, also when no window shows the screen. After a pause, for example when the Mac sleeps, the chart starts again from the right. When none of the three cards is on the screen and no preview in the card gallery shows one, Macterm does not read the values.
 
 In a local project, the cards show this Mac. In a [remote project](/docs/remote-projects), they show the host: the load of all its cores, its used and total memory, and the bytes that its network interfaces receive and send. On a Linux host, used memory is the total less the memory that the kernel says is available. In a container or a virtual machine, the cards show what the kernel shows there.
 
@@ -46,7 +46,7 @@ In a remote project, a preview in the card gallery shows the host when its serve
 
 You can add the **Disk** card from the card gallery. It shows the free space of the volume of the project's folder, with "free of <total>" under it, and a bar of the used space. A medium card also shows the name of the volume. The sizes are small and medium.
 
-Macterm reads the space one time each 30 seconds, and only while the card can run: the project screen shows it, Macterm is the active app and the window is on the screen, as for an [extension card](/docs/extensions#when-a-card-runs). In a [remote project](/docs/remote-projects), the card shows the volume of the folder on the host. Macterm's server on the host reads it. When the host does not answer, the card keeps the last value for 2 minutes. In the card gallery, a preview shows a volume of this Mac: the volume of the project's folder, or of your home folder for a remote project.
+Macterm reads the space one time each 30 seconds, and only while the card can run: the project screen shows it, Macterm is the active app and the window is on the screen, as for an [extension card](/docs/extensions#when-a-card-runs). In a [remote project](/docs/remote-projects), the card shows the volume of the folder on the host. Macterm's server on the host reads it. When the host does not answer, the card keeps the last value for 2 minutes. In the card gallery, a preview shows a volume of this Mac: the volume of the project's folder, or of your home folder for a remote project or a project with no folder.
 
 A card with no value shows the reason in one short line. Its help text has all of the reason:
 
@@ -56,7 +56,7 @@ A card with no value shows the reason in one short line. Its help text has all o
 
 ## Ports
 
-You can add the **Ports** card from the card gallery. It lists the TCP ports that the programs in the project's panes listen on, with the name of each program. The list changes as programs start and stop. Macterm reads it one time each 5 seconds, and only while the card can run, as the Disk card. The card shows as many ports as its size has space for. Click a port to open it in your browser.
+You can add the **Ports** card from the card gallery. It lists the TCP ports that the programs in the project's panes listen on. A medium or a large card also shows the name of each program. The list changes as programs start and stop. Macterm reads it one time each 5 seconds, and only while the card can run, as the Disk card. The sizes are small, medium and large. The card shows as many ports as its size has space for, at most 10. Click a port to open it in your browser.
 
 In a [remote project](/docs/remote-projects), the card lists the ports of the panes on the host. Macterm's server on the host reads them. The title of the card has the name of the host. A click opens `http://<address>:<port>`, where the address is the `HostName` that your ssh configuration gives for the host. This Mac must be able to reach that address and port. A firewall or a jump host can block it.
 

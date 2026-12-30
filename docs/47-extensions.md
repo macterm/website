@@ -218,7 +218,7 @@ nodes:
 
 #### Battery and Load average
 
-These two examples show the result of one command of macOS. They are examples for extension authors, not cards of Macterm. A card that needs a history of values, or that reads data of Macterm, is a card of Macterm: for example the CPU card, with its 2-minute chart. A card that shows the result of one command is an extension.
+These two examples are for extension authors. They are not cards of Macterm. A card that keeps a history of values, as the CPU card with its 2-minute chart, is a card of Macterm. A card that shows the result of one command is an extension. Both examples work on macOS only, and extension cards run only on this Mac.
 
 The **Battery** card shows the charge of the battery, with the state as its label, for example `charging`, `discharging` or `charged`. It reads `pmset -g batt`, which is on every Mac. A Mac with no battery, for example a Mac mini, has no `InternalBattery` line, and the card shows **No battery**:
 
@@ -250,7 +250,7 @@ nodes:
     action: { copy: .charge }
 ```
 
-The **Load Average** card shows the load average of this Mac over 1 minute and over 5 minutes, side by side at medium. It reads `sysctl -n vm.loadavg`, which gives `{ 1.52 1.73 1.80 }` on macOS. Linux has no `vm.loadavg`. `uptime` shows the same three values on macOS and on Linux, but in a longer line. Extension cards run only on this Mac, so `sysctl` is sufficient:
+The **Load Average** card shows the load average of this Mac over 1 minute and over 5 minutes, side by side. It reads `sysctl -n vm.loadavg`, which gives `{ 1.52 1.73 1.80 }`. A small card shows only the first value, so the card starts at medium:
 
 ```yaml title="~/.config/macterm/extensions/load/extension.yaml"
 # yaml-language-server: $schema=https://macterm.thdxg.dev/schemas/extension.schema.json
@@ -261,6 +261,8 @@ cards:
   - name: Load Average
     palette: load
     template: stats
+    size: medium
+    sizes: [medium, large]
 ```
 
 ```yaml title="~/.config/macterm/extensions/load/palettes/load.yaml"
