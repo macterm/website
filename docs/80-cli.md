@@ -74,7 +74,7 @@ The grammar is `macterm <noun> <verb> [options]`. A noun with no verb means `lis
 | `pane zoom [target]` | Turns zoom on or off for a pane. |
 | `pane resize-split --axis horizontal\|vertical --ratio R [target]` | Sets the ratio (0.15 to 0.85) of the nearest split on that axis. |
 | `grid <RxC> [--run CMD] [target]` | Splits a pane into an equal grid of R×C panes (16 cells at most). `--run` starts CMD in every new pane. |
-| `preview open <file> [--direction right\|left\|down\|up\|auto] [--no-focus] [target]` | Shows a Markdown file of this Mac in a Markdown pane beside the target pane, and prints the row of the pane. If a pane of the tab shows the file already, that pane gets the focus. See [Markdown Pane](/docs/markdown-pane#from-the-cli). |
+| `open <file> [--direction right\|left\|down\|up\|auto] [--no-focus] [target]` | Opens a text file of this Mac beside the target pane, and prints the row of the pane. The setting **Open Markdown files in a Markdown pane** decides if a Markdown file shows in a Markdown pane or in your editor. Each other text file opens in your editor. If a Markdown pane of the tab shows the file already, that pane gets the focus. A desktop widget and a remote pane cannot be the target. See [Markdown Pane](/docs/markdown-pane#from-the-cli). |
 | `session list` / `session info <name>` | Lists sessions and shows which pane is connected to each one. |
 | `session kill <name>` | Kills a session. The shell of a connected pane exits. |
 | `layout apply [--project P] [--force]` | Changes the workspace to match the [layout file](/docs/declarative-layouts) of the project. Returns `busy` instead of closing panes. |
@@ -131,7 +131,7 @@ Pane commands find their target in this order:
 
 1. `--session <name>`: the session name. **It is stable across restarts.** Pane UUIDs change at every start, and session names do not. The CLI finds the session in the project that holds it, unless `--project` names a project.
 2. `--pane <uuid|index>`.
-3. `MACTERM_SESSION`: inside a pane. A bare `macterm pane split` therefore splits the pane that you are in. An explicit `--tab` turns this off.
+3. `MACTERM_SESSION`: inside a pane. A bare `macterm pane split` therefore splits the pane that you are in. An explicit `--project`, `--tab` or `--pane` turns this off. So `macterm pane run --project api ls` types into the active tab of `api`, not into the pane that you are in.
 4. In all other cases, the focused pane of the active tab.
 
 The pane of a [desktop widget](/docs/desktop-widgets) belongs to no project. `pane dump`, `pane inspect`, `pane run` and `pane key` reach it with `--session` only. Inside the widget, they also reach it with `MACTERM_SESSION`.

@@ -3,12 +3,12 @@ slug: extensions
 title: Extensions
 nav: Extensions
 group: Extensions
-description: Add screens to the command palette and cards to the project screen with extensions. Install them from the Macterm repository or write your own in YAML. The output of a command becomes rows that you can search. Each row opens another screen or runs a command.
+description: Add screens to the command palette and cards for the project screen with extensions. Install them from the Macterm repository or write your own in YAML. The output of a command becomes rows that you can search. Each row opens another screen or runs a command.
 -->
 
 # Extensions
 
-An extension adds to what Macterm can do. Today, an extension adds screens to the [command palette](/docs/command-palette): Git branches and worktrees, Docker containers, SSH hosts, Kubernetes pods, and anything that a command can list. It can also add [cards](#cards) to the project screen, which show the rows of a list without the palette. Install an extension from **Settings → Extensions** (see [sharing an extension](#sharing-an-extension)), or write your own. Each extension brings one or more palettes. Each palette appears in the **Palettes** section of the command palette, with a chevron. When you select it, its screen opens in the same place.
+An extension adds to what Macterm can do. Today, an extension adds screens to the [command palette](/docs/command-palette): Git branches and worktrees, Docker containers, SSH hosts, Kubernetes pods, and anything that a command can list. It can also have [cards](#cards) for the project screen, which show the rows of a list without the palette. You add them with Customize. Install an extension from **Settings → Extensions** (see [sharing an extension](#sharing-an-extension)), or write your own. Each extension brings one or more palettes. Each palette appears in the **Palettes** section of the command palette, with a chevron. When you select it, its screen opens in the same place.
 
 An extension is a folder in `~/.config/macterm/extensions/`. The folder has an `extension.yaml` file and a `palettes/` folder with one YAML file for each palette. Macterm reads the folder again each time that the palette opens. When you save a file, that is all that you do. You do not reload or restart anything.
 
@@ -82,7 +82,7 @@ If the file is missing or has a different size, Macterm shows the default icon. 
 
 A card names one listing of a palette and an interval. It is for the rows that you want to see without opening the palette.
 
-Macterm shows each card on the [project screen](/docs/project-screen). There you can move, resize, remove and add cards.
+Add a card to the [project screen](/docs/project-screen) from the card gallery. Macterm does not add a card to the screen when you install or update an extension. On the screen you can move, resize and remove cards.
 
 A click on a row of a card does what the row does in the palette. When the row opens a screen, Back goes to the list of the card, then to the first screen of the palette. A click on the title of a card opens its palette at the root, where you can search all of the palette.
 
@@ -94,7 +94,11 @@ Each entry of `cards:` has these keys:
 | `palette` | Required. The palette that has the listing: the name of its file in `palettes/`, without `.yaml`. |
 | `node` | The node of the palette that lists the rows. It must have `list:`. The default is the root of the palette. |
 | `every` | How often the command runs again, in seconds (`60s`) or minutes (`5m`). The default is `60s`. The shortest is `15s`. |
+| `size` | The size that the card gallery selects first for the card: `small`, `medium` or `large`. The default is `medium`. |
+| `sizes` | The sizes that the card can have, for example `[small, medium]`. The default is all three. The size in `size` must be one of them. |
 | `template` | How the card shows the rows: `list` (each row as in the palette) or `stats` (each row as a number with a label). The default is `list`. See [Stats](#stats). |
+| `at` | What the card shows at a size, when that is different. See [A card with another view at a size](#a-card-with-another-view-at-a-size). |
+| `replaces` | The older cards that this card takes the place of. See [Rename a card](#rename-a-card). |
 
 A card runs its node alone. It gets no `export:` of a node above it. If a node uses a variable that a parent node exports, make a node for the card that works alone.
 
@@ -176,6 +180,8 @@ nodes:
 
 A stats card shows each row as a number with a label. The `detail:` of the row is the number, in large type. The `title:` of the row is the label under it. A `title:` that is the same as the name of the card shows no label. The `state:` dot of the row shows after the label. The node of a stats card must have `detail:`.
 
+When a run gives a new number for a row with the same `title:`, the number rolls to its new value. A number with a sign or a unit rolls only when its unit and its count of digits stay the same (`47 %` to `52 %`). If not, it changes at once (`99 %` to `100 %`). A row with a new title is a new stat, and its number does not roll. Thus do not put the count in the title.
+
 The command gives the number. Macterm does not count the rows. Thus the number must be exact: a count of a list that the command cuts is wrong (`gh pr list` lists 30 pull requests by default).
 
 A small card shows the first stat. A medium or a large card shows the first two, side by side. When the window is narrow and the cards are one under the other, a small card also shows two. A row with no `detail:` value shows no stat. A card with no stat shows **Nothing to show**, or the error of its last run. A click on a stat does what its row does in the palette.
@@ -210,6 +216,39 @@ nodes:
     action: { copy: .count }
 ```
 
+### A card with another view at a size
+
+A card can show one listing when it is small and another when it is larger. Then a user needs only one card for a list and its count. Give the node and the template of the size in `at:`:
+
+```yaml
+cards:
+  - name: Pull Requests
+    palette: pull-requests
+    node: open
+    at:
+      small: { node: count, template: stats }
+```
+
+This card shows the count at small, and the list at medium and large. The sizes are `small`, `medium` and `large`. Each one can have `node`, `template` or both. A key that you leave out has the value of the card.
+
+When you change the size of the card, it shows the other node at once. Only the node that shows runs.
+
+### Rename a card
+
+The arrangement of the cards holds each card by the id of its extension and its name. If you change the name, Macterm sees a new card, and the place of the old one is lost. To keep the place, name the old card in `replaces:`:
+
+```yaml
+cards:
+  - name: Pull Requests
+    palette: pull-requests
+    replaces:
+      - { card: github/Open PRs, size: small }
+```
+
+`card` is the id of the old card, `<extension id>/<name>`. `size` is the size that the new card gets in its place. When you leave it out, the size does not change.
+
+If the arrangement has the two cards, the new card stays where it is and the old card goes. If the user removed the old card and does not have the new one, Macterm does not add the new card. Macterm ignores the entry while the old card still exists. It also ignores the entry while the extension of the old card is not installed.
+
 ### Card errors
 
 An error in `cards:` is a problem of the extension. Settings → Extensions shows it on the extension. The palettes of the extension still work. An extension in the Macterm repository with one of these errors cannot be installed.
@@ -221,6 +260,10 @@ An error in `cards:` is a problem of the extension. Settings → Extensions show
 | `extension.yaml: cards[0]: node "worktrees" has no list:` | The node has only written `items:`. A card needs a listing. |
 | `extension.yaml: cards[0]: node "counts" has no detail: for the number of a stat` | A stats card needs `detail:` on its node. The `detail:` of a row is the number of its stat. |
 | `extension.yaml: cards[0]: template: must be list or stats` | Macterm knows only these two templates. |
+| `extension.yaml: cards[0]: size: medium is not in sizes:` | The card starts at a size that `sizes` does not have. Without `size`, a card starts at medium. |
+| `extension.yaml: cards[0]: at: small: node "count" is not in palette "worktrees"` | An error at one size has the size before it. |
+| `extension.yaml: cards[0]: at: wide: must be small, medium or large` | A card has only these three sizes. |
+| `extension.yaml: cards[0]: replaces[0]: card: Old is not <extension id>/<name>` | An old card needs its whole id, for example `github/Open PRs`. |
 | `extension.yaml: cards[0]: every: 5s is shorter than 15s` | The interval is too short. |
 | `extension.yaml: cards[0]: every: 1h is not a time such as 60s or 5m` | The interval must be a whole number of seconds (`s`) or minutes (`m`). |
 | `extension.yaml: cards[0]: name: is empty` | The card has no title. |
