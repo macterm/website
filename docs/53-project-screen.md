@@ -12,7 +12,7 @@ When you click a project row in the sidebar, Macterm shows the project screen of
 
 - **Project**: the name of the project, and its folder.
 - **Shortcuts**: the keybinds for a new tab, a new project, the command palette and the sidebar.
-- The cards of your [extensions](/docs/extensions#cards), for example the Docker containers, or the Git branches and worktrees of the project.
+- The cards of your [extensions](/docs/extensions#cards), for example the running Docker containers. The **Git** extension has three cards: **Status** (the branch, the commits ahead and behind, and the count of changed files), **Branches** and **Worktrees**.
 
 There is one arrangement of cards for all projects. A remote project and a project with no folder show no extension cards.
 
@@ -79,5 +79,7 @@ seen:
 A file of an earlier version can have a card in column 4 or 5. Macterm reads the file, and shows that card at the first free cell. A column of 6 or more is an error.
 
 If the file has an error, Macterm does not change it, and you cannot edit the cards until you correct the error.
+
+An earlier version had a Git card of its own, `macterm/git`, on the project screen. If your file has it there, the **Status** card of the Git extension shows in its place. If the Git extension is not installed, no card shows there. Project Insights keeps `macterm/git`.
 
 Earlier versions saved the arrangement in `panels.yaml`, with `panel:` in place of `card:`. Macterm moves that file to `cards.yaml` one time, so your arrangement stays. If `cards.yaml` is already there, Macterm does not change either file.
