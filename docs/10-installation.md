@@ -8,6 +8,8 @@ description: Install Macterm with Homebrew or a direct .dmg download.
 
 # Installation
 
+Macterm 2 needs a Mac with Apple silicon and macOS 14 or later. For an Intel Mac, see [Intel Macs](#intel-macs).
+
 ## Homebrew
 
 This is the recommended way. The cask clears the Gatekeeper quarantine for you.
@@ -27,6 +29,14 @@ xattr -cr /Applications/Macterm.app
 ```
 
 After that, Sparkle installs updates. You do not need `xattr` again.
+
+## Intel Macs
+
+[Macterm 1.33.2](https://github.com/macterm/macterm/releases/tag/v1.33.2) is the last version for Intel Macs. Download its `.dmg`, drag Macterm to Applications and clear the quarantine flag as above.
+
+- Macterm 1 keeps running. Its updater does not offer version 2 on an Intel Mac. If you check for updates by hand, it can say "Your Mac is too old".
+- If you installed Macterm with Homebrew, `brew upgrade` keeps your version. It shows an error for Macterm, because the cask needs Apple silicon.
+- The host of a [remote project](/docs/remote-projects) can still be an Intel Mac.
 
 ## Updates
 
