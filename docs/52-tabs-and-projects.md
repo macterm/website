@@ -43,7 +43,7 @@ Two keys work on the selected rows of the sidebar, when the sidebar has the focu
 - <kbd>↩</kbd> renames the selected tab or project. It does nothing when more than one row is selected.
 - <kbd>⌘⌫</kbd> removes the selected rows, as **Close Tab**, **Remove Project** or **Remove 3 Items** in the right-click menu does.
 
-While you type a name in the sidebar, <kbd>↩</kbd> or a click in another place keeps the new name. <kbd>Esc</kbd> keeps the old name.
+While you type a name in the sidebar, <kbd>↩</kbd> or a click on another row or on a pane keeps the new name. <kbd>Esc</kbd> keeps the old name.
 
 The menu bar has some of them:
 
