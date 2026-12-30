@@ -125,7 +125,7 @@ macterm open docs/plan.md --direction down --no-focus
 | --- | --- |
 | `--direction right\|left\|down\|up\|auto` | The side of the new pane. `auto` (the default) selects the longer axis. |
 | `--no-focus` | Do not change the focus or the zoom. |
-| `--project`, `--tab`, `--pane`, `--session` | The pane to split. The default is the pane that runs the command, else the focused pane. |
+| `--project`, `--tab`, `--pane`, `--session` | The pane to split. The default is the pane that runs the command, else the focused pane. `--project` alone is the focused pane of the active tab of that project. |
 | `--json` | Print JSON in place of a table. |
 
 The command prints the row of the pane, as `pane list` does. If a Markdown pane of the tab shows the file already, that pane gets the focus, and the command adds no pane. A project with no tab gets a new tab.
