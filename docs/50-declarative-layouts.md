@@ -52,17 +52,22 @@ When you select a project or start Macterm again, Macterm restores your last ses
 
 **Save layout** writes a `run:` line only when the line runs the same again.
 
-- In zsh, bash 4 or later, fish and nushell, the line is the command that you typed, with its quotes and pipes: `tail -f notes.md | grep clover`.
-- In other shells, Macterm writes one command from its arguments and quotes them: `sh loop.sh 'two words'`. This applies to `/bin/bash` on macOS, to a shell that you started in a shell and to an `ssh` that you typed.
+- In zsh, bash 4 or later, fish and nushell, Macterm writes the command that you typed, with its quotes and pipes: `tail -f notes.md | grep clover`. It does this when it can show that your words are what runs. It can show this for `~`, for `$HOME` and, in a local pane, for a pattern such as `*.md` that still names the same files.
+- When it cannot show this, and in other shells, Macterm writes one command from its arguments and quotes them: `sh loop.sh 'two words'`. A variable or a pattern is then its value: `tail -f $LOG` is saved as `tail -f app.log`. Other shells are `/bin/bash` on macOS, a shell that you started in a shell and an `ssh` that you typed.
+
+**The file can contain the value of a variable.** `curl -H "X: $TOKEN" …` can put your token in the file. Read the file before you share it.
 
 Macterm cannot write these:
 
 - A pipe or a redirect in a shell of the second kind.
+- A pipe with a backtick, `$(…)`, a variable other than `$HOME`, braces such as `{a,b}` or `**`.
+- A pipe with a pattern in a remote pane, or with a pattern whose files changed.
+- A nushell pipe with a word in backticks or a raw string (`r#'…'#`).
 - A list of commands, such as `make && ./app` or `cd web && npm test`, and a loop.
 - A command with a variable before it, such as `PORT=3000 npm start`, or with a redirect to a file.
 - A pipe in a remote pane that started before an update of Macterm. Restart the session of that pane.
 
-Macterm then saves the layout without that line and shows which command it left out. If the file has a `run:` or a `shell:` line, Macterm does not change the file. Quit the command and save again, or add the line to the file yourself.
+Macterm then saves the layout without that line. It shows each command that it left out, with its tab. If the file has a `run:` or a `shell:` line, Macterm does not change the file. Quit the command and save again, or add the line to the file yourself.
 
 An alias or a function that runs one command can be saved as the command that it runs.
 
