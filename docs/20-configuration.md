@@ -26,6 +26,35 @@ If you set `XDG_CONFIG_HOME`, the first two files are in `$XDG_CONFIG_HOME/ghost
 
 If you have no config, Macterm uses `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`. If your config is in another place, set the path in **Settings → General → Ghostty Config**. To apply an edit with no restart, run **Reload Ghostty Config** from the command palette.
 
+## The settings file
+
+Macterm keeps its settings in `~/.config/macterm/settings.yaml`. You can change a setting in **Settings** or in the file. A change in Settings shows in the file, and an edit of the file applies when you save it. To open the file in your terminal editor, run **Open Settings File** from the command palette, or click **Open** in **Settings → General → Settings File**.
+
+```yaml title="~/.config/macterm/settings.yaml"
+# yaml-language-server: $schema=https://macterm.thdxg.dev/schemas/settings.schema.json
+version: 1
+general:
+  confirm-close: when-running
+appearance:
+  window-opacity: 0.9
+terminal:
+  dark-theme: Dracula
+  font-family: [Menlo, Apple SD Gothic Neo]
+  font-size: 14
+  padding-x: "8,4"
+  bell: [attention, sound]
+```
+
+- The file has only the settings that you changed. Each other setting has its default. To go back to a default, remove the line.
+- Macterm changes only the lines of the setting that you change. Your comments and the order of the lines stay.
+- The [schema](https://macterm.thdxg.dev/schemas/settings.schema.json) has each key with its values, its limits and its default. An editor that understands `yaml-language-server` completes the keys from it.
+- Some values are only in the file. `font-family` can have more than one font: Macterm uses the next one for a character that the first one does not have. `font-family-bold`, `font-family-italic` and `font-family-bold-italic` set the font of a style. `padding-x` can be `"left,right"`, and `padding-y` can be `"top,bottom"`.
+- You can sync the file to another Mac, also with a symlink. Keybinds, passwords, the hosts that you trust, the update channel and the sizes of windows are not in it.
+- If the file has an error, Macterm uses the last good settings and does not write the file. Settings shows the line with the error, and you cannot change those settings until you correct the file.
+- **Settings → General → Settings File** lists each key that Macterm does not know, each value that is not correct, and a theme or a font that this Mac does not have.
+
+The first time that you start this version, Macterm copies your settings into the file. If the file is already there, for example from another Mac, the file wins and Macterm copies nothing.
+
 ## Settings for Macterm only
 
 Macterm also has a config file of its own, `~/.config/macterm/config.ghostty`. Macterm writes it the first time that it starts, and adds it to the config files in **Settings → General → Ghostty Config**, after your Ghostty config. A later file overrides an earlier file, so a key in it wins over the same key in your Ghostty config. Ghostty does not read the file. Use it for a setting that you want in Macterm and not in Ghostty, for example another scrollback limit:
