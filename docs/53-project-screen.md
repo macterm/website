@@ -37,7 +37,8 @@ The values come from Macterm's server on the host, one time each 2 seconds, over
 
 A card with no value from the host shows the reason:
 
-- **No server**: the host has no Macterm server, or Macterm is not connected to it. The values stay on the card for 2 minutes after a lost connection.
+- **No connection**: Macterm has no connection to the host. The values stay on the card for 2 minutes after a lost connection.
+- **No server**: the host has no Macterm server. You chose **Continue Without Server**, or Macterm has no server for the system of the host.
 - **Old server**: the server on the host is older than the app. Macterm updates it at the next connection.
 
 In a remote project, a preview in the card gallery shows the host when its server answers, else this Mac with the mark **This Mac**. A small card shows a Mac symbol in place of the words.
@@ -52,7 +53,8 @@ A card with no value shows the reason in one short line. Its help text has all o
 
 - **No folder**: the project has no folder, for example Scratch Tabs.
 - **Not available**: Macterm cannot read the disk of the project's folder.
-- **No server**: Macterm has no connection to a Macterm server on the host.
+- **No connection**: Macterm has no connection to the host.
+- **No server**: the host has no Macterm server.
 
 ## Ports
 
