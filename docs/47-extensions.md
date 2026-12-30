@@ -216,6 +216,69 @@ nodes:
     action: { copy: .count }
 ```
 
+#### Battery and Load average
+
+These two examples are for extension authors. They are not cards of Macterm. A card that keeps a history of values, as the CPU card with its 2-minute chart, is a card of Macterm. A card that shows the result of one command is an extension. Both examples work on macOS only, and extension cards run only on this Mac.
+
+The **Battery** card shows the charge of the battery, with the state as its label, for example `charging`, `discharging` or `charged`. It reads `pmset -g batt`, which is on every Mac. A Mac with no battery, for example a Mac mini, has no `InternalBattery` line, and the card shows **No battery**:
+
+```yaml title="~/.config/macterm/extensions/battery/extension.yaml"
+# yaml-language-server: $schema=https://macterm.thdxg.dev/schemas/extension.schema.json
+name: Battery
+description: Show the charge of the battery
+icon: battery.75percent
+cards:
+  - name: Battery
+    palette: battery
+    template: stats
+    size: small
+    sizes: [small]
+```
+
+```yaml title="~/.config/macterm/extensions/battery/palettes/battery.yaml"
+# yaml-language-server: $schema=https://macterm.thdxg.dev/schemas/palette.schema.json
+name: Battery
+description: Show the charge of the battery
+when: { run: pmset -g batt | grep -q InternalBattery, unavailable: No battery }
+root: charge
+nodes:
+  charge:
+    list: |
+      pmset -g batt | awk -F'\t' '/InternalBattery/ { split($2, f, "; "); printf "{\"label\":\"%s\",\"charge\":\"%s\"}\n", f[2], f[1] }'
+    title: .label
+    detail: .charge
+    action: { copy: .charge }
+```
+
+The **Load Average** card shows the load average of this Mac over 1 minute and over 5 minutes, side by side. It reads `sysctl -n vm.loadavg`, which gives `{ 1.52 1.73 1.80 }`. A small card shows only the first value, so the card starts at medium:
+
+```yaml title="~/.config/macterm/extensions/load/extension.yaml"
+# yaml-language-server: $schema=https://macterm.thdxg.dev/schemas/extension.schema.json
+name: Load Average
+description: Show the load average of this Mac
+icon: gauge.medium
+cards:
+  - name: Load Average
+    palette: load
+    template: stats
+    size: medium
+    sizes: [medium, large]
+```
+
+```yaml title="~/.config/macterm/extensions/load/palettes/load.yaml"
+# yaml-language-server: $schema=https://macterm.thdxg.dev/schemas/palette.schema.json
+name: Load Average
+description: Show the load average of this Mac
+root: load
+nodes:
+  load:
+    list: |
+      sysctl -n vm.loadavg | awk '{ printf "{\"label\":\"1 min\",\"load\":\"%s\"}\n{\"label\":\"5 min\",\"load\":\"%s\"}\n", $2, $3 }'
+    title: .label
+    detail: .load
+    action: { copy: .load }
+```
+
 ### A card with another view at a size
 
 A card can show one listing when it is small and another when it is larger. Then a user needs only one card for a list and its count. Give the node and the template of the size in `at:`:
