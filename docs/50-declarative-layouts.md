@@ -63,11 +63,12 @@ Macterm cannot write these:
 - A pipe with a backtick, `$(…)`, a variable other than `$HOME`, braces such as `{a,b}` or `**`.
 - A pipe with a pattern in a remote pane, or with a pattern whose files changed.
 - A nushell pipe with a word in backticks or a raw string (`r#'…'#`).
+- A pipe with a word that has a line break.
 - A list of commands, such as `make && ./app` or `cd web && npm test`, and a loop.
 - A command with a variable before it, such as `PORT=3000 npm start`, or with a redirect to a file.
 - A pipe in a remote pane that started before an update of Macterm. Restart the session of that pane.
 
-Macterm then saves the layout without that line. It shows each command that it left out, with its tab. If the file has a `run:` or a `shell:` line, Macterm does not change the file. Quit the command and save again, or add the line to the file yourself.
+Macterm then saves the layout without that line. It shows the command that it left out, with its tab. For two or more commands, it shows their count and a **Show Commands** button with the list. If the file has a `run:` or a `shell:` line, Macterm does not change the file. Quit the command and save again, or add the line to the file yourself.
 
 An alias or a function that runs one command can be saved as the command that it runs.
 
