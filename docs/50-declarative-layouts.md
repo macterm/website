@@ -46,6 +46,12 @@ tabs:
 
 When you select a project or start Macterm again, Macterm restores your last session. It does not read the file. The file has an effect only when you run **Apply layout**.
 
+**Apply layout** and **Save layout** are also in the right-click menu of a project in the sidebar. There, they act on that project, also when a different project is open. **Apply layout** is gray when no file matches the project, or when the file has no tabs.
+
+## The list of layout files
+
+**Settings → General → Layouts** shows each file in the folder. A file can have no project, for example after you remove the project. To make a project from such a file, open the menu of the file and select **Create Project**. To delete a file, select **Remove**. The project stays.
+
 ## Remote projects
 
 Set `path` to a remote spec. The tabs then start on that host. Add `zmxPath` only if Macterm cannot find zmx by itself.
