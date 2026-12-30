@@ -57,7 +57,7 @@ Each palette row shows the tab or project that it changes. A project shows as it
 
 A project name cannot contain `>`. It can contain a slash. `Pinned`, `Scratch Tabs` and `scratch` are reserved names, in uppercase or lowercase. Macterm refuses a name that you type with one of these problems.
 
-When Macterm shows a project as text, it shows the path of names from the top level, with `›` between the names: `Work › api`. The palette rows, the project screen, the Project Insights header, the **Remove Project** question and the quit list show this path. A palette row of a nested project shows its name, and the path of its parent under the name. The sidebar and Settings → Projects show the name only, because the tree shows the parents.
+When Macterm shows a project as text, it shows the path of names from the top level, with `›` between the names: `Work › api`. The palette rows, the project screen, the Project Insights header, the **Remove Project** question and the quit list show this path. A palette row of a nested project shows its name, and the path of its parent under the name. The sidebar shows the name only, because the tree shows the parents.
 
 To type a path in the palette or in the [CLI](/docs/cli), use `>`. `Work>api` and `Work > api` are the same path. A palette search finds `Work › api` from `work>api`, `work api` or `workapi`. The CLI prints the path with `>`.
 

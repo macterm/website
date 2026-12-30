@@ -216,7 +216,7 @@ Macterm does not take a file type that another kind of app opens: HTML (a browse
 
 ## Project colors
 
-Set a color from the sidebar context menu of a project (**Color**) or in **Settings → Projects**. The color tints the sidebar icon of the project and the icons of its tabs. **Settings → Appearance → Auto-assign project colors** (off by default) gives each new project a color by itself.
+Set a color from the sidebar context menu of a project (**Color**). The color tints the sidebar icon of the project and the icons of its tabs. **Settings → Appearance → Auto-assign project colors** (off by default) gives each new project a color by itself.
 
 ## Tab and pane status
 
