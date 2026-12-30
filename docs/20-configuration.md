@@ -243,7 +243,7 @@ Set a color from the sidebar context menu of a project (**Color**). The color ti
 
 | Choice | Result |
 | --- | --- |
-| **System** (the default) | The icons have the accent color of macOS. |
+| **System** (the default) | The icons have the accent color of macOS. They are gray while the window is not active. |
 | **Random** | Each new project gets a color of its own, the color that the fewest projects have. The icons of projects with no color have the accent color of macOS. |
 | A color | The icons have that color. |
 
