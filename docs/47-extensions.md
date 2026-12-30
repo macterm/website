@@ -94,6 +94,8 @@ Each entry of `cards:` has these keys:
 | `palette` | Required. The palette that has the listing: the name of its file in `palettes/`, without `.yaml`. |
 | `node` | The node of the palette that lists the rows. It must have `list:`. The default is the root of the palette. |
 | `every` | How often the command runs again, in seconds (`60s`) or minutes (`5m`). The default is `60s`. The shortest is `15s`. |
+| `size` | The size that the card gallery selects first for the card: `small`, `medium` or `large`. The default is `medium`. |
+| `sizes` | The sizes that the card can have, for example `[small, medium]`. The default is all three. The size in `size` must be one of them. |
 | `template` | How the card shows the rows: `list` (each row as in the palette) or `stats` (each row as a number with a label). The default is `list`. See [Stats](#stats). |
 | `at` | What the card shows at a size, when that is different. See [A card with another view at a size](#a-card-with-another-view-at-a-size). |
 | `replaces` | The older cards that this card takes the place of. See [Rename a card](#rename-a-card). |
@@ -256,6 +258,7 @@ An error in `cards:` is a problem of the extension. Settings → Extensions show
 | `extension.yaml: cards[0]: node "worktrees" has no list:` | The node has only written `items:`. A card needs a listing. |
 | `extension.yaml: cards[0]: node "counts" has no detail: for the number of a stat` | A stats card needs `detail:` on its node. The `detail:` of a row is the number of its stat. |
 | `extension.yaml: cards[0]: template: must be list or stats` | Macterm knows only these two templates. |
+| `extension.yaml: cards[0]: size: medium is not in sizes:` | The card starts at a size that `sizes` does not have. Without `size`, a card starts at medium. |
 | `extension.yaml: cards[0]: at: small: node "count" is not in palette "worktrees"` | An error at one size has the size before it. |
 | `extension.yaml: cards[0]: at: wide: must be small, medium or large` | A card has only these three sizes. |
 | `extension.yaml: cards[0]: replaces[0]: card: Old is not <extension id>/<name>` | An old card needs its whole id, for example `github/Open PRs`. |

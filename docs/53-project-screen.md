@@ -13,9 +13,22 @@ When you click a project row in the sidebar, Macterm shows the project screen of
 - **Project**: the name of the project, and its folder.
 - **Shortcuts**: the keybinds for a new tab, a new project, the command palette and the sidebar.
 
-To add more cards, use the card gallery (see [Edit the cards](#edit-the-cards)): the cards of Macterm, and the cards of your [extensions](/docs/extensions#cards), for example the Docker containers, or the Git branches and worktrees of the project. When you install an extension, Macterm does not add its cards to the screen. The gallery shows them.
+To add more cards, use the card gallery (see [Edit the cards](#edit-the-cards)): the cards of Macterm, and the cards of your [extensions](/docs/extensions#cards), for example the running Docker containers. The **Git** extension has three cards: **Status** (the branch, the commits ahead and behind, and the count of changed files), **Branches** and **Worktrees**. When you install an extension, Macterm does not add its cards to the screen. The gallery shows them.
 
 There is one arrangement of cards for all projects. A remote project and a project with no folder show no extension cards.
+
+## CPU, Memory and Network
+
+You can add the **CPU**, **Memory** and **Network** cards from the card gallery. In a local project, they show this Mac. In a [remote project](/docs/remote-projects), they show the host: the load of all its cores, its used and total memory, and the bytes that its network interfaces receive and send. On a Linux host, used memory is the total less the memory that the kernel says is available. In a container or a virtual machine, the cards show what the kernel shows there.
+
+The values come from Macterm's server on the host, one time each 2 seconds, over the connection that Macterm has already. This is approximately 15 kB each minute for each host. While one of these cards is on the screen, Macterm reads each connected host, so the charts have their last 2 minutes when you look. The cards never open a connection and never ask you to log in.
+
+A card with no value from the host shows the reason:
+
+- **No server**: the host has no Macterm server, or Macterm is not connected to it. The values stay on the card for 2 minutes after a lost connection.
+- **Old server**: the server on the host is older than the app. Macterm updates it at the next connection.
+
+In a remote project, a preview in the card gallery shows the host when its server answers, else this Mac with the mark **This Mac**.
 
 ## The grid
 
@@ -27,14 +40,16 @@ A row with no card does not show. When you remove the last card of a row, the ro
 
 ## Edit the cards
 
-To start, click **Customize** at the bottom right of the project screen. You can also use **Edit Cards** in the command palette, in the **View** menu, or in the context menu of the screen or of a card. If the screen has no cards, click **Edit Cards** under "No Cards".
+To start, click **Customize** at the bottom right of the project screen. You can also use **Edit Cards** in the command palette or in the **View** menu. If the screen has no cards, click **Edit Cards** under "No Cards".
 
 While you edit, each card has an outline, and its buttons and rows do not run. Each free cell of the grid has a thin outline, so you can see how many columns the window has and where a card can go. You can:
 
 - **Move a card.** Drag it to a different cell. The card goes to the cell under the pointer. Each card that is in its way moves to the place that your card left, if it fits there, so two cards of the same size change places. Else it moves to the nearest free cell. Two cards never overlap. While you drag, the card snaps from cell to cell, and the cards that are in its way move aside. They move back when the card leaves them. You can also use **Move Up**, **Move Down**, **Move Left** or **Move Right** in the context menu of the card.
-- **Resize a card.** Select a size in the context menu of the card: **Small**, **Medium** or **Large**. The menu shows only the sizes that the card has and that fit in the window. If the new size does not fit at the cell of the card, the card moves to the nearest free cell.
-- **Remove a card.** Click the remove button (−) at the top-left corner of the card. You can also use **Remove Card** in the context menu of the card. When you do not edit, **Remove Card** saves the change at once.
+- **Resize a card.** Select a size in the context menu of the card: **Small**, **Medium** or **Large**. The menu shows only the sizes that the card has and that fit in the window. If the new size does not fit at the cell of the card, the card moves to the nearest free cell. If that cell is below the visible area, the screen scrolls to the card.
+- **Remove a card.** Click the remove button (−) at the top-left corner of the card. You can also use **Remove Card** in the context menu of the card.
 - **Add a card.** Click the add button (+) at the bottom right. The card gallery opens. Its sidebar shows **Macterm** and each extension that has cards for the project screen. Each card that is not on the screen shows as a preview, with a size menu and **Add**. This includes a card that you removed. A new card goes to the first free cell, from the top left. For a remote project and a project with no folder, the gallery shows only the cards of Macterm.
+
+The context menu of a card is the same when you do not edit: its sizes, the four moves and **Remove Card**. When you do not edit, Macterm saves the change at once, and the edit does not start. Only a card has a context menu: a right-click next to the cards opens no menu.
 
 You cannot drag a card that is wider than the window, and a dragged card does not push it aside. When the window has space for fewer than 2 columns, you cannot drag or move any card.
 
@@ -78,5 +93,7 @@ seen:
 A file of an earlier version can have a card in column 4 or 5. Macterm reads the file, and shows that card at the first free cell. A column of 6 or more is an error.
 
 If the file has an error, Macterm does not change it, and you cannot edit the cards until you correct the error.
+
+An earlier version had a Git card of its own, `macterm/git`, on the project screen. If your file has it there, the **Status** card of the Git extension shows in its place. If the Git extension is not installed, no card shows there. Project Insights keeps `macterm/git`.
 
 Earlier versions saved the arrangement in `panels.yaml`, with `panel:` in place of `card:`. Macterm moves that file to `cards.yaml` one time, so your arrangement stays. If `cards.yaml` is already there, Macterm does not change either file.
