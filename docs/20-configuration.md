@@ -46,7 +46,7 @@ The first time that you start Macterm 2, it copies the settings of your earlier 
 
 The first time that you start Macterm 2, it copies your Ghostty config into its own settings. It does this one time. After that, a change of the Ghostty config does nothing in Macterm. Macterm only reads the Ghostty files and never changes them, so Ghostty works as before.
 
-Macterm reads these files, with the files that their `config-file` lines include. A later file wins:
+Macterm reads these files. A later file wins, and a file that a `config-file` line includes wins over all of them:
 
 1. `~/.config/ghostty/config`
 2. `~/.config/ghostty/config.ghostty`
@@ -57,7 +57,7 @@ If you set `XDG_CONFIG_HOME`, the first two files are in `$XDG_CONFIG_HOME/ghost
 
 After the copy, a sheet lists each line that Macterm did not copy, or copied only in part, with the reason. To see the list again, click **Show List** in **Settings → General → Settings File**. The list does not show a value that can be a secret, for example the value of an `env` line.
 
-A setting that is in `settings.yaml` already stays. If the file came from another Mac, Macterm copies nothing from the Ghostty config.
+A setting that is in `settings.yaml` already stays, with two exceptions. Your color lines make a new theme, which replaces the theme there. If you come from Macterm 1, an animation that your Ghostty config turns on stays on. If the file came from another Mac, Macterm copies nothing from the Ghostty config.
 
 ### What Macterm copies
 
@@ -67,7 +67,7 @@ A setting that is in `settings.yaml` already stays. If the file came from anothe
 | `background`, `foreground`, `palette`, `cursor-color`, `selection-background` and the other color keys | A new theme with the name of your theme and `(my colors)`. Macterm selects it. |
 | `font-family` with its fallback fonts, `font-family-bold`, `font-family-italic`, `font-family-bold-italic`, `font-size` | The font and its size, from 4 to 128 |
 | `window-padding-x`, `window-padding-y` | The padding, from 0 to 40, also with two values |
-| `cursor-style`, `cursor-style-blink` | The shape and the blink of the cursor. `block_hollow` becomes a solid block. |
+| `cursor-style`, `cursor-style-blink` | The shape and the blink of the cursor. `block_hollow` becomes a solid block. If your prompt showed a bar, `underline` now applies at the prompt too. |
 | `macos-option-as-alt` | **Option as Alt** |
 | `bell-features` | `attention` and `system` only |
 | `unfocused-split-opacity` | **Dim unfocused splits**, on or off. Macterm has one amount of dim. |
@@ -78,16 +78,20 @@ A setting that is in `settings.yaml` already stays. If the file came from anothe
 | `font-feature` | **Font ligatures**, for `calt` only |
 | `window-colorspace` | **Display P3 colors** |
 | `confirm-close-surface` | **Ask before closing** |
+| `smooth-scroll`, `smooth-scroll-rows`, `smooth-cursor`, `cursor-morph`, `cursor-trail` | The settings in **Settings → Animations**. A line with `true` turns the animation on. |
 
-In light mode, a `background` line does not always apply. If your `theme` line has a light and a dark theme (`theme = light:X,dark:Y`), Macterm 1 started in light mode with the background of the light theme. Macterm 2 keeps this look: only the new dark theme has your `background`.
+In light mode, a `background` line does not always apply. If your `theme` line has a light and a dark theme (`theme = light:X,dark:Y`), and the light theme is one that Macterm bundles, Macterm 1 started in light mode with the background of the light theme. Macterm 2 keeps this look: only the new dark theme has your `background`.
 
 ### What no longer works
 
 - **`keybind` lines.** Set the keybinds of Macterm in **Settings → Keymaps** (see [Keybinds](#keybinds)). Settings → Keymaps has no keybind that types a text or sends an escape sequence, so `text:`, `csi:` and `esc:` have no replacement. The default keybinds of the terminal, such as <kbd>⌘</kbd><kbd>+</kbd> for a larger font, still work, and you cannot change them.
 - **`command`, `env` and `shell-integration` lines.** A new pane starts your login shell. Set environment variables in the config of your shell. The shell integration is always on.
+- **`shell-integration-features` lines.** The `sudo`, `ssh-env`, `ssh-terminfo` and `no-title` flags have no effect. For ssh, run [`macterm ssh`](/docs/cli).
+- **Other `font-feature` lines**, for example `-liga`.
 - **`custom-shader` and `background-image` lines.** Macterm has no setting for them. For a smooth cursor and a cursor trail, see [Animations](#animations).
 - **`macos-hidden` and `macos-shortcuts` lines.** Macterm always has its Dock icon and its menu bar. [Shortcuts](/docs/shortcuts#permission) always asks one time in each run of Macterm.
 - **Lines for the clipboard, the notifications and the scrollback.** See [Fixed behavior](#fixed-behavior).
+- **Other keys**, for example `window-theme`, `minimum-contrast`, `font-thicken` and `mouse-hide-while-typing`. The list shows each line of yours that worked before and has no effect now.
 - The commands **Reload Ghostty Config** and **Open Ghostty Config**. A change in Settings or in `settings.yaml` applies at once. A keybind that you gave to one of them does nothing.
 
 ## Theme, font and padding
@@ -142,7 +146,7 @@ It applies to local and remote panes, to the restart of an Outdated session, and
 - **Settings → Appearance → Cursor → Shape**: Default, Block, Bar or Underline. With Default, the prompt of zsh, bash, fish and elvish shows a bar, and a program shows a block. With another shape, the prompt shows that shape too. A shell or a program can set its own shape, for example the `cursor_shape` of nushell or the vi mode of a shell.
 - **Settings → Appearance → Cursor → Blink**: Default, On or Off. With Default, the cursor blinks, and a program can stop or start the blink. With On or Off, a program can still change the blink with a cursor shape sequence (`CSI q`), but not with DEC mode 12.
 - A shell that is open keeps the shape and the blink of its prompt until it starts again. Open a new tab or pane to see a change at the prompt.
-- **Settings → Appearance → Terminal → Dim unfocused splits**: on by default. It dims each pane of a split that does not have the focus. The color of the dim is the background of the theme. An `unfocused-split-fill` line in a [theme file](#your-own-themes) sets another color.
+- **Settings → Appearance → Terminal → Dim unfocused splits**: on by default. It dims each pane of a split that does not have the focus. The color of the dim is the background of the theme. An `unfocused-split-fill` line in the [theme file](#your-own-themes) of your **Light theme** sets another color, for light and dark mode.
 - **Settings → General → Keyboard → Option as Alt**: Both (the default), Left, Right or Off. An Option key that does not send Alt types the special characters of your keyboard layout.
 - **Settings → General → Bell → Show in the Dock**: on by default. A bell bounces the Dock icon while Macterm is not active, and the icon shows the number of tabs with a bell.
 - **Settings → General → Bell → Play a sound**: off by default. A bell plays the alert sound of macOS.
