@@ -179,7 +179,7 @@ read-only           false
 
 `pane dump` and `pane inspect` read the session, not a window. They work for a pane that no window shows. The app gives the cell size, the surface size, the content scale and `read-only`. If the app does not run, or no window shows the pane, `pane inspect` shows `-` for these four.
 
-`read-only` is `true` while the pane is [read-only](/docs/configuration#read-only-panes). While Macterm runs, `pane run` and `pane key` then return `read_only` and type nothing. `pane key` refuses every key, also a key that is a Ghostty keybind.
+`read-only` is `true` while the pane is [read-only](/docs/configuration#read-only-panes). While Macterm runs, `pane run` and `pane key` then return `read_only` and type nothing. `pane key` refuses every key, also a key that is a keybind of the terminal.
 
 ## MCP server
 

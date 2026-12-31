@@ -3,28 +3,12 @@ slug: configuration
 title: Configuration
 nav: Configuration
 group: Getting started
-description: Point Macterm at your Ghostty config and manage the settings of Macterm.
+description: Change the settings of Macterm, sync them in one file, and see what comes from your Ghostty config.
 -->
 
 # Configuration
 
-Macterm reads your existing Ghostty config. It uses the same files in the same places, and you do not convert anything. Your palette and keybinds carry over. The theme, the font, the window padding, the cursor, the Option key, the bell, the dim of unfocused splits, the folders of new tabs and splits, the mouse, the line height, the ligatures and the color space are settings of Macterm (see [Theme, font and padding](#theme-font-and-padding), [Cursor, keyboard, bell and splits](#cursor-keyboard-bell-and-splits) and [Folders, mouse and text](#folders-mouse-and-text)). Every key is in the [Ghostty option reference](https://ghostty.org/docs/config/reference).
-
-```ini title="~/.config/ghostty/config"
-mouse-hide-while-typing = true
-link-url = true
-```
-
-A later file overrides an earlier file. While **Load Ghostty's default config files** is on in **Settings → General → Ghostty Config** (the default), Macterm reads each of these files that exists, in this order:
-
-1. `~/.config/ghostty/config`
-2. `~/.config/ghostty/config.ghostty`
-3. `~/Library/Application Support/com.mitchellh.ghostty/config`
-4. `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`
-
-If you set `XDG_CONFIG_HOME`, the first two files are in `$XDG_CONFIG_HOME/ghostty/`.
-
-If you have no config, Macterm uses `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`. If your config is in another place, set the path in **Settings → General → Ghostty Config**. To apply an edit with no restart, run **Reload Ghostty Config** from the command palette.
+Change the settings in **Macterm → Settings**, or edit one file, `~/.config/macterm/settings.yaml`. Macterm does not read the Ghostty config. At its first start, Macterm 2 copies the settings of your Ghostty config one time (see [Your Ghostty config](#your-ghostty-config)).
 
 ## The settings file
 
@@ -56,33 +40,83 @@ keys:
 - If the file has an error, Macterm uses the last good settings and does not write the file. Settings shows the line with the error, and you cannot change those settings until you correct the file.
 - **Settings → General → Settings File** lists each key that Macterm does not know, each value that is not correct, and a theme or a font that this Mac does not have.
 
-The first time that you start this version, Macterm copies your settings into the file. If the file is already there, for example from another Mac, the file wins and Macterm copies nothing.
+The first time that you start Macterm 2, it copies the settings of your earlier version into the file. If the file is already there, for example from another Mac, the file wins and Macterm copies nothing.
 
-## Settings for Macterm only
+## Your Ghostty config
 
-Macterm also has a config file of its own, `~/.config/macterm/config.ghostty`. Macterm writes it the first time that it starts, and adds it to the config files in **Settings → General → Ghostty Config**, after your Ghostty config. A later file overrides an earlier file, so a key in it wins over the same key in your Ghostty config. Ghostty does not read the file. Use it for a setting that you want in Macterm and not in Ghostty, for example another scrollback limit:
+The first time that you start Macterm 2, it copies your Ghostty config into its own settings. It does this one time. After that, a change of the Ghostty config does nothing in Macterm. Macterm only reads the Ghostty files and never changes them, so Ghostty works as before.
 
-```ini title="~/.config/macterm/config.ghostty"
-scrollback-limit-bytes = 1000000000
-```
+Macterm reads these files, with the files that their `config-file` lines include. A later file wins:
 
-The file lists each default of Macterm as a comment, with a note that says what the key does. To change a value, remove the `#` at the start of its line and edit the value. To open the file in your terminal editor, run **Open Ghostty Config** from the command palette. The file is a config file like any other. You can move it or remove it in Settings. Macterm adds it one time only. If you delete the file, Macterm writes it again only when you run **Open Ghostty Config**.
+1. `~/.config/ghostty/config`
+2. `~/.config/ghostty/config.ghostty`
+3. `~/Library/Application Support/com.mitchellh.ghostty/config`
+4. `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`
+
+If you set `XDG_CONFIG_HOME`, the first two files are in `$XDG_CONFIG_HOME/ghostty/`. If you changed the list in **Settings → General → Ghostty Config** of an earlier version, Macterm uses that list. It also copies `~/.config/macterm/config.ghostty`, the old config file of Macterm, if it is in the list. That file has no effect after the copy.
+
+After the copy, a sheet lists each line that Macterm did not copy, or copied only in part, with the reason. To see the list again, click **Show List** in **Settings → General → Settings File**. The list does not show a value that can be a secret, for example the value of an `env` line.
+
+A setting that is in `settings.yaml` already stays. If the file came from another Mac, Macterm copies nothing from the Ghostty config.
+
+### What Macterm copies
+
+| Ghostty key | Setting of Macterm |
+| --- | --- |
+| `theme` | **Light theme** and **Dark theme**. A theme file of your own goes to `~/.config/macterm/themes/`. |
+| `background`, `foreground`, `palette`, `cursor-color`, `selection-background` and the other color keys | A new theme with the name of your theme and `(my colors)`. Macterm selects it. |
+| `font-family` with its fallback fonts, `font-family-bold`, `font-family-italic`, `font-family-bold-italic`, `font-size` | The font and its size, from 4 to 128 |
+| `window-padding-x`, `window-padding-y` | The padding, from 0 to 40, also with two values |
+| `cursor-style`, `cursor-style-blink` | The shape and the blink of the cursor. `block_hollow` becomes a solid block. |
+| `macos-option-as-alt` | **Option as Alt** |
+| `bell-features` | `attention` and `system` only |
+| `unfocused-split-opacity` | **Dim unfocused splits**, on or off. Macterm has one amount of dim. |
+| `tab-inherit-working-directory`, `split-inherit-working-directory` | The folder of a new tab and of a new split |
+| `copy-on-select`, `focus-follows-mouse` | The settings with the same names |
+| `mouse-scroll-multiplier` | The two scroll speeds, from 0.1 to 10 |
+| `adjust-cell-height` | **Line height**, for a value in percent only |
+| `font-feature` | **Font ligatures**, for `calt` only |
+| `window-colorspace` | **Display P3 colors** |
+| `confirm-close-surface` | **Ask before closing** |
+
+In light mode, a `background` line does not always apply. If your `theme` line has a light and a dark theme (`theme = light:X,dark:Y`), Macterm 1 started in light mode with the background of the light theme. Macterm 2 keeps this look: only the new dark theme has your `background`.
+
+### What no longer works
+
+- **`keybind` lines.** Set the keybinds of Macterm in **Settings → Keymaps** (see [Keybinds](#keybinds)). Settings → Keymaps has no keybind that types a text or sends an escape sequence, so `text:`, `csi:` and `esc:` have no replacement. The default keybinds of the terminal, such as <kbd>⌘</kbd><kbd>+</kbd> for a larger font, still work, and you cannot change them.
+- **`command`, `env` and `shell-integration` lines.** A new pane starts your login shell. Set environment variables in the config of your shell. The shell integration is always on.
+- **`custom-shader` and `background-image` lines.** Macterm has no setting for them. For a smooth cursor and a cursor trail, see [Animations](#animations).
+- **`macos-hidden` and `macos-shortcuts` lines.** Macterm always has its Dock icon and its menu bar. [Shortcuts](/docs/shortcuts#permission) always asks one time in each run of Macterm.
+- **Lines for the clipboard, the notifications and the scrollback.** See [Fixed behavior](#fixed-behavior).
+- The commands **Reload Ghostty Config** and **Open Ghostty Config**. A change in Settings or in `settings.yaml` applies at once. A keybind that you gave to one of them does nothing.
 
 ## Theme, font and padding
 
-Set these in **Settings → Appearance → Terminal**. They win over your Ghostty config, so a `theme`, `font-family`, `font-size`, `window-padding-x` or `window-padding-y` line in a config file does nothing in Macterm. This includes the fallback lines of `font-family` and the `font-family-bold`, `font-family-italic` and `font-family-bold-italic` lines.
+Set these in **Settings → Appearance → Terminal**.
 
-- **Light theme** and **Dark theme**: the theme when macOS is in light mode and in dark mode. Each menu lists the themes that Macterm bundles and the themes in `~/.config/ghostty/themes`. The themes of its own mode come first. Type a name to go to it.
+- **Light theme** and **Dark theme**: the theme when macOS is in light mode and in dark mode. Each menu lists the themes that Macterm bundles and [your own themes](#your-own-themes). The themes of its own mode come first. Type a name to go to it.
 - While you move through a theme menu with the pointer or the arrow keys, the panes and the window show the highlighted theme. Click a theme to keep it. When you move off the menu or close it with no choice, Macterm goes back to your theme.
-- **Font**: the monospaced fonts of your Mac, each in its own font, and JetBrains Mono, the font that Macterm has built in. A font that macOS does not mark as monospaced is not in the menu. The bold and italic styles come from the same font. A character that the font does not have, for example Korean, Japanese or Chinese text, comes from the fonts of macOS.
+- **Font**: the monospaced fonts of your Mac, each in its own font, and JetBrains Mono, the font that Macterm has built in. A font that macOS does not mark as monospaced is not in the menu. The bold and italic styles come from the same font. A character that the font does not have, for example Korean, Japanese or Chinese text, comes from the fonts of macOS. To set more than one font, or a font for each style, edit [the settings file](#the-settings-file).
 - **Font size**, in points. A pane whose font size you changed with a key (<kbd>⌘</kbd><kbd>+</kbd>) keeps that size.
-- **Horizontal padding** and **Vertical padding**: two sliders, from 0 to 40 points. A padding of more than 40, from an earlier version or from your Ghostty config, becomes 40. The panes change when you release the slider. A pane that is too narrow for the new padding keeps its columns, and its text is cut at the edges.
+- **Horizontal padding** and **Vertical padding**: two sliders, from 0 to 40 points. A padding of more than 40 from an earlier version becomes 40. The panes change when you release the slider. A pane that is too narrow for the new padding keeps its columns, and its text is cut at the edges.
 
-The default of each theme is `eyesclosed`, the font is JetBrains Mono, the font size is 16 and the padding is 12. The first time that you start this version, Macterm copies the theme, the first font family, the font size and the padding of your Ghostty config into these settings, so the look stays the same. Macterm does not copy a font family, a font size or a padding from a file that a `config-file` line includes, or a padding with two values (`window-padding-x = 2,8`). Other color keys of your config, such as `background` or `palette`, still apply over the theme.
+The default of each theme is `eyesclosed`, the font is JetBrains Mono, the font size is 16 and the padding is 12.
+
+### Your own themes
+
+Put a theme file in `~/.config/macterm/themes/`. The name of the file is the name of the theme in the menus. If a bundled theme has the same name, Macterm uses your file. The format is the format of a Ghostty theme:
+
+```ini title="~/.config/macterm/themes/My Theme"
+background = #1c1c24
+foreground = #e0e0e8
+cursor-color = #ffcc00
+palette = 1=#ff6c6b
+palette = 2=#98be65
+```
+
+Macterm reads only the color lines of the file. It ignores all other lines. After you edit the file of a theme that is in use, quit Macterm and start it again. Macterm does not look in `~/.config/ghostty/themes`. To use a theme from there, copy its file.
 
 ## Folders, mouse and text
-
-These settings also win over your Ghostty config. A `tab-inherit-working-directory`, `split-inherit-working-directory`, `copy-on-select`, `mouse-scroll-multiplier`, `adjust-cell-height`, `focus-follows-mouse` or `window-colorspace` line in a config file does nothing in Macterm. A `font-feature` line still applies, but the Font ligatures setting wins for `calt`.
 
 - **Settings → General → New Tabs and Splits → New tab folder**: Project folder (the default) or Folder of the current pane.
 - **Settings → General → New Tabs and Splits → New split folder**: Folder of the current pane (the default) or Project folder.
@@ -90,112 +124,49 @@ These settings also win over your Ghostty config. A `tab-inherit-working-directo
 - **Settings → General → Mouse and Trackpad → Focus follows mouse**: off by default. When it is on, the pane under the pointer in the active window gets the focus, as a click on the pane does. It never takes the focus from the command palette, the search bar or a rename field.
 - **Settings → General → Mouse and Trackpad → Trackpad speed** and **Mouse wheel speed**: 1× and 3× by default, the speeds of Ghostty, each from 0.1× to 10×. The trackpad speed is also for a Magic Mouse. The mouse wheel speed is the number of lines for each click of a wheel.
 - **Settings → Appearance → Terminal → Line height**: 80% to 200% of the height of the font, 100% by default.
-- **Settings → Appearance → Terminal → Font ligatures**: on by default. When it is off, Macterm turns off the `calt` feature of the font, which gives the programming ligatures. Your other `font-feature` lines, for example `-liga`, still apply.
+- **Settings → Appearance → Terminal → Font ligatures**: on by default. When it is off, Macterm turns off the `calt` feature of the font, which gives the programming ligatures.
 - **Settings → Appearance → Terminal → Display P3 colors**: off by default. When it is on, Macterm reads the colors of the theme and of programs as Display P3. The colors are more saturated on a wide-color display.
-
-The first time that you start this version, Macterm copies these keys of your Ghostty config into the settings, so nothing changes. These values change:
-
-- An `adjust-cell-height` in pixels, for example `adjust-cell-height = 4`, is not copied. The lines get the height of the font.
-- A scroll speed out of the range of its slider, 0.1 to 10, becomes the nearest limit.
 
 ## Ask before closing
 
-Set it in **Settings → General → Closing → Ask before closing**. It wins over your Ghostty config, so a `confirm-close-surface` line in a config file does nothing in Macterm.
+Set it in **Settings → General → Closing → Ask before closing**.
 
 - **Never** (the default): a close, a quit and a session restart end a running program with no question.
-- **When a program runs**: Macterm asks first when a program runs in a pane that closes. This is Ghostty's `confirm-close-surface = true`.
-- **Always**: Macterm asks at every close. This is Ghostty's `confirm-close-surface = always`.
+- **When a program runs**: Macterm asks first when a program runs in a pane that closes.
+- **Always**: Macterm asks at every close.
 
-It applies to local and remote panes, to the restart of an Outdated session, and to the [`busy` error](/docs/cli#when-a-close-answers-busy) of the CLI. The first time that you start this version, Macterm copies the `confirm-close-surface` line of your Ghostty config into this setting, so a close still asks if you set it to. Macterm does not copy a line from a file that a `config-file` line includes.
+It applies to local and remote panes, to the restart of an Outdated session, and to the [`busy` error](/docs/cli#when-a-close-answers-busy) of the CLI.
 
 ## Cursor, keyboard, bell and splits
-
-These settings win over your Ghostty config, as the theme and the font do. A `cursor-style`, `cursor-style-blink`, `macos-option-as-alt` or `unfocused-split-opacity` line in a config file does nothing in Macterm. In `bell-features`, the `attention` and `system` flags do nothing.
 
 - **Settings → Appearance → Cursor → Shape**: Default, Block, Bar or Underline. With Default, the prompt of zsh, bash, fish and elvish shows a bar, and a program shows a block. With another shape, the prompt shows that shape too. A shell or a program can set its own shape, for example the `cursor_shape` of nushell or the vi mode of a shell.
 - **Settings → Appearance → Cursor → Blink**: Default, On or Off. With Default, the cursor blinks, and a program can stop or start the blink. With On or Off, a program can still change the blink with a cursor shape sequence (`CSI q`), but not with DEC mode 12.
 - A shell that is open keeps the shape and the blink of its prompt until it starts again. Open a new tab or pane to see a change at the prompt.
-- **Settings → Appearance → Terminal → Dim unfocused splits**: on by default. It dims each pane of a split that does not have the focus. The color of the dim is still your `unfocused-split-fill`.
+- **Settings → Appearance → Terminal → Dim unfocused splits**: on by default. It dims each pane of a split that does not have the focus. The color of the dim is the background of the theme. An `unfocused-split-fill` line in a [theme file](#your-own-themes) sets another color.
 - **Settings → General → Keyboard → Option as Alt**: Both (the default), Left, Right or Off. An Option key that does not send Alt types the special characters of your keyboard layout.
-- **Settings → General → Bell → Show in the Dock**: on by default. A bell bounces the Dock icon while Macterm is not active, and the icon shows the number of tabs with a bell. This is Ghostty's `bell-features = attention`.
-- **Settings → General → Bell → Play a sound**: off by default. A bell plays the alert sound of macOS. This is Ghostty's `bell-features = system`. The other flags of your `bell-features` line, such as `audio`, still apply.
+- **Settings → General → Bell → Show in the Dock**: on by default. A bell bounces the Dock icon while Macterm is not active, and the icon shows the number of tabs with a bell.
+- **Settings → General → Bell → Play a sound**: off by default. A bell plays the alert sound of macOS.
 
-The first time that you start this version, Macterm copies these keys of your Ghostty config into the settings, so nothing changes. Three values change:
+## Fixed behavior
 
-- If your config has `cursor-style = underline` and the prompt showed a bar, the prompt now shows an underline too.
-- `cursor-style = block_hollow` becomes a solid block.
-- An `unfocused-split-opacity` other than 1 becomes the dim of Macterm (0.7).
+These parts of the terminal have no setting:
 
-## Defaults that differ from Ghostty
-
-Macterm has its own defaults for a few keys. Macterm loads them before your config, so a key that you set always wins. The same keys are the commented lines in `~/.config/macterm/config.ghostty`.
-
-| Key | Macterm default |
+| Part | What Macterm does |
 | --- | --- |
-| `macos-secure-input-indication` | `false`. The password bubble marks a password prompt instead. |
-| `background-opacity-cells` | `true`. The backgrounds that a program paints follow the window opacity. |
-| `notify-on-command-finish` | `unfocused`. A finished command shows a notification when its pane is not focused. See [Notifications](#notifications). |
-| `notify-on-command-finish-action` | `no-bell,notify`. A finished command rings no bell. |
-| `scrollback-limit-bytes` | `500000000`. A pane keeps at most 500 MB of scrollback. When it is full, the oldest lines are removed. Set `unlimited` to keep all output: a program that prints without pause can then fill the memory of the Mac. When you start Macterm again, a pane has the last 10,000 lines. |
-| `clipboard-paste-protection` | `false`. Macterm pastes text with no question. See [Clipboard](#clipboard). |
-
-The file also lists `desktop-notifications = true`, which is the Ghostty default. The full list is `defaults` in [`MactermConfig.swift`](https://github.com/macterm/macterm/blob/main/Macterm/Config/MactermConfig.swift).
-
-## Keys Macterm overrides
-
-Macterm draws the window chrome itself. It ignores or forces these keys:
-
-| Key | Set it here instead |
-| --- | --- |
-| `theme`, `font-family` (and its bold and italic keys), `font-size`, `window-padding-x`, `window-padding-y` | Settings → Appearance → Terminal |
-| `confirm-close-surface` | Settings → General → Closing → [Ask before closing](#ask-before-closing) |
-| `cursor-style`, `cursor-style-blink` | Settings → Appearance → [Cursor](#cursor-keyboard-bell-and-splits) |
-| `unfocused-split-opacity` | Settings → Appearance → Terminal → [Dim unfocused splits](#cursor-keyboard-bell-and-splits) |
-| `macos-option-as-alt` | Settings → General → Keyboard → [Option as Alt](#cursor-keyboard-bell-and-splits) |
-| `bell-features = attention`, `system` | Settings → General → [Bell](#cursor-keyboard-bell-and-splits) |
-| `tab-inherit-working-directory`, `split-inherit-working-directory` | Settings → General → [New Tabs and Splits](#folders-mouse-and-text) |
-| `copy-on-select`, `focus-follows-mouse`, `mouse-scroll-multiplier` | Settings → General → [Mouse and Trackpad](#folders-mouse-and-text) |
-| `adjust-cell-height`, `font-feature = calt`, `window-colorspace` | Settings → Appearance → [Terminal](#folders-mouse-and-text) |
-| `background-opacity` | Settings → Appearance → Window opacity |
-| `background-blur` | Settings → Appearance → Blur |
-| titlebar, window-decoration, split-divider and quick-terminal keys | Settings |
-| `bell-features = title`, `border` | Not implemented |
-| `macos-non-native-fullscreen` | Not implemented. Full screen is always native. |
-| `macos-icon`, `macos-custom-icon` | Not implemented. The Dock shows the icon of its [color theme](/docs/finder-and-dock#app-icon). |
-
-`background-opacity-cells` works as in Ghostty (Macterm sets it to `true` by default). All other keys work as the upstream docs describe them. This includes `bell-features = audio` and `custom-shader`.
-
-## Keys with no Settings equivalent
-
-| Key | Effect |
-| --- | --- |
-| `macos-shortcuts` | Controls access to [Shortcuts](/docs/shortcuts): `ask` (default), `allow` or `deny`. |
-| `macos-hidden = always` | Runs Macterm with no Dock icon, no menu bar, and no <kbd>⌘</kbd><kbd>⇥</kbd> entry. See below. |
-
-## Clipboard
-
-These Ghostty keys decide when Macterm asks you about the clipboard. The dialog shows the whole text.
-
-| Key | Effect |
-| --- | --- |
-| `clipboard-paste-protection` | `false` (the Macterm default) pastes text with no question. `true` asks before a paste that can run a command, for example a text with more than one line in a program that has no bracketed paste. |
-| `clipboard-read` | `ask` (default) asks when a program in a pane wants to read your clipboard (OSC 52 and the kitty clipboard protocol), also on a remote host. `allow` never asks. `deny` refuses each read. |
-| `clipboard-write` | `allow` (default) lets a program replace your clipboard. `ask` asks first. `deny` refuses each write. |
-
-While a dialog is open, Macterm refuses each other clipboard request.
+| Scrollback | A pane keeps at most 500 MB of scrollback. When it is full, the oldest lines are removed. When you start Macterm again, a pane has the last 10,000 lines. |
+| Paste | Macterm pastes text with no question. |
+| A program reads the clipboard | When a program in a pane wants to read your clipboard (OSC 52 and the kitty clipboard protocol), Macterm asks you. The dialog shows the whole text. This is also true on a remote host. While a dialog is open, Macterm refuses each other request. |
+| A program writes the clipboard | A program can replace your clipboard with no question. |
+| Program backgrounds | The backgrounds that a program paints follow the window opacity. |
 
 ## Notifications
 
-These Ghostty keys control the notifications of local and remote panes. Macterm applies a change when you reload the config.
+Macterm shows a notification in these cases, for local and remote panes:
 
-| Key | Effect |
-| --- | --- |
-| `desktop-notifications` | `true` (default) lets a program in a pane show a notification (OSC 9 and OSC 777). |
-| `notify-on-command-finish` | `unfocused` (the Macterm default) tells you when a command finishes in a pane that is not focused. `always` includes the focused pane. `never` tells you nothing. |
-| `notify-on-command-finish-action` | `notify` shows a notification. `bell` makes the sound of `bell-features`. Put `no-` before a name to turn it off. Ghostty has `bell` on by default, so write `no-bell,notify` (the Macterm default) to get only the notification. |
-| `notify-on-command-finish-after` | The shortest run time that counts. The default is `5s`. |
+- A program in a pane sends one (OSC 9 and OSC 777), and its pane is not focused.
+- A command that ran for 5 seconds or longer finishes in a pane that is not focused. The shell must have [shell integration](https://ghostty.org/docs/features/shell-integration). The notification makes no bell sound.
 
-Macterm does not show the notification of a program (OSC 9 and OSC 777) while its pane is focused. For finished commands, the shell must have [shell integration](https://ghostty.org/docs/features/shell-integration).
+To turn the notifications off, go to **System Settings → Notifications → Macterm**.
 
 ## Macterm settings
 
@@ -236,17 +207,13 @@ keys:
 
 **Toggle Toolbar** (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>T</kbd>) hides or shows the toolbar. **View → Hide Toolbar** does the same. A hidden toolbar removes the whole title bar, with the window buttons. You also cannot drag the window. To get the toolbar back, press the keys again.
 
-Macterm owns the splits, so Ghostty's split keybinds (`toggle_split_zoom`, `new_split`, `goto_split`, `resize_split` and `equalize_splits`) do nothing in Macterm. Bind the split commands under **Settings → Keymaps**.
-
 ## Read-only panes
 
 A read-only pane sends no input to its program. To turn the mode on or off for the focused pane, run **Read-Only Mode** from the command palette. It has no keybind by default. To add one, go to **Settings → Keymaps**.
 
-A Ghostty `toggle_readonly` keybind also works. Do not set both, because then two keybinds do the same thing.
-
 A read-only pane shows a **Read-Only** pill in its top-right corner, first in the row of pane pills. Click the pill to turn read-only off.
 
-The mode also stops password autofill. `macterm pane run` and `macterm pane key` return the error `read_only` and type nothing. This includes a key that is a Ghostty keybind. See [Reading a pane](/docs/cli#reading-a-pane).
+The mode also stops password autofill. `macterm pane run` and `macterm pane key` return the error `read_only` and type nothing. This includes a key that is a keybind of the terminal. See [Reading a pane](/docs/cli#reading-a-pane).
 
 ## Zoom the picture of a pane
 
@@ -384,16 +351,10 @@ Go to **Settings → Animations**. Smooth scrolling, snap to whole row and split
 | **Snap to whole row** | Works with smooth scrolling. Scrolling moves one whole row at a time, and each row slides into place, as `less` scrolls. It never stops between rows. On by default. |
 | **Animate splits** | Panes slide in and out of the split layout. It turns off by itself when Reduce Motion is on. |
 | **Smooth cursor** | The cursor glides between positions. The text that the cursor passes over has the cursor color, only as far as the cursor covers it. Programs that draw their own cursor (a second cursor in Helix, for example) still move it by cells. |
-| **Morph cursor while moving** | Works with smooth cursor. A block cursor becomes a comet while it moves: a round head where the cursor is, and a body that gets thinner behind it. A faster move makes a longer comet, up to 2.5 cell heights. The cursor lands as a block. A move of one cell height or less has no comet, so typing looks the same. A jump of a few columns or more gets a short comet. A bar, an underline or a hollow block cursor does not change. Off by default. |
-| **Cursor trail** | A fading streak follows the cursor on larger moves. It is under the text. If you use a community trail shader, turn it off. Otherwise you see two trails. |
+| **Morph cursor while moving** | Works with smooth cursor. A block cursor becomes a comet while it moves: a round head where the cursor is, and a body that gets thinner behind it. A faster move makes a longer comet, up to 2.5 cell heights. The cursor lands as a block. A move of one cell height or less has no comet, so typing looks the same. A jump of a few columns or more gets a short comet. A bar or an underline cursor does not change. Off by default. |
+| **Cursor trail** | A fading streak follows the cursor on larger moves. It is under the text. |
 
 The Scrolling group and the Cursor group each have a live preview under their toggles. A change of a toggle applies to the preview at once.
 
 - **Scrolling**: scroll the numbered rows with the wheel or the trackpad.
 - **Cursor**: click anywhere in the text to move the cursor. The cursor has the shape and the blink of **Settings → Appearance → Cursor**.
-
-## Running without a Dock icon
-
-Set `macos-hidden = always` to run Macterm as an accessory app. Use it to work from the [quick terminal](/docs/quick-terminal). The window, the sidebar, the sessions and every keybind keep working. `macterm window focus` still brings a window forward.
-
-> An accessory app has no menu bar. **Settings, Quit, About and Check for Updates lose their keyboard route.** Set your Macterm preferences before you turn this on. To go back, set `macos-hidden = never` and reload.

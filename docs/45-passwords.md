@@ -114,7 +114,7 @@ Your login password locks the login keychain. It unlocks when you log in. The ac
 
 Macterm is the terminal, so every key that you type already passes through it. At a password prompt, Macterm keeps a copy of the line in memory. It uses the copy to judge if the password worked. Macterm drops the copy when the verdict arrives, after 12 seconds at most. An exception is a save offer. The copy then stays in memory until you answer the offer, run another command, or 15 minutes pass. Macterm never writes the copy to disk unless you click **Save**.
 
-While a pane is at a password prompt, Macterm also turns on macOS **Secure Keyboard Entry**. Other apps then cannot read the keys that you type there. This follows the ghostty key `macos-auto-secure-input` (on by default).
+While a pane is at a password prompt, Macterm also turns on macOS **Secure Keyboard Entry**. Other apps then cannot read the keys that you type there.
 
 ## Touch ID and your other setups
 

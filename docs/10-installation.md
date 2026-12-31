@@ -47,4 +47,4 @@ Macterm checks for updates when it starts, if the last check was one day ago or 
 
 Macterm does not show release notes. Read them on the [changelog](/changelog).
 
-With no window open, use the menu item: while an update is ready, **Check for Updates…** is **Restart to Update**. An app with no menu bar (`macos-hidden = always`) installs the update when you quit it.
+With no window open, use the menu item: while an update is ready, **Check for Updates…** is **Restart to Update**.

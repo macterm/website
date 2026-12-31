@@ -14,7 +14,7 @@ A feature-rich macOS terminal built to be pleasant, native, and lightweight. Mac
 Macterm 2 needs a Mac with Apple silicon and macOS 14 or later. On an Intel Mac, use [Macterm 1](/docs/install#intel-macs). Macterm has an MIT license.
 
 1. [Install](/docs/install) Macterm.
-2. Use your [Ghostty config](/docs/configuration) with Macterm.
+2. Change the [settings](/docs/configuration). Macterm copies the settings of your Ghostty config at its first start.
 3. Automate Macterm with the [CLI](/docs/cli) or [Shortcuts](/docs/shortcuts).
 
 ## Everyday use
