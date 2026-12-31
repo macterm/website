@@ -40,7 +40,7 @@ A number before a motion repeats it: <kbd>5</kbd><kbd>j</kbd> moves down five ro
 | <kbd>Esc</kbd> | Leave visual mode, then leave copy mode |
 | <kbd>q</kbd> | Leave copy mode |
 
-A word is a run of letters, or a run of punctuation. Spaces and the end of a line separate words. The characters in the Ghostty key `selection-word-chars` count as punctuation.
+A word is a run of letters, or a run of punctuation. Spaces and the end of a line separate words.
 
 ## Helix keys
 

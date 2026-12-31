@@ -22,7 +22,3 @@ Go to **Settings → Quick Terminal**. The position and the size each have a mod
 | --- | --- | --- |
 | **Fixed** (default) | Sliders for X and Y | Sliders for width and height |
 | **Dynamic** | Drag the handle on the top edge of the panel. The panel opens again where you left it. | Drag the edges of the panel. The panel opens again at that size. |
-
-## Quick terminal only
-
-To run Macterm with no Dock icon and no menu bar, set `macos-hidden = always` in your Ghostty config. First read the trade-offs in [Configuration](/docs/configuration). You lose the keyboard route to Settings and Quit.

@@ -43,7 +43,7 @@ The explanation is in the language of Macterm (**Settings → General → Langua
 
 ## Change the keybind
 
-The keybind is <kbd>⌘</kbd><kbd>⇧</kbd><kbd>E</kbd>. To change it, go to **Settings → Keymaps**, find **Explain Output** in the Panes group, and record a chord. <kbd>⌘</kbd><kbd>E</kbd> stays the Ghostty keybind that searches for the selected text.
+The keybind is <kbd>⌘</kbd><kbd>⇧</kbd><kbd>E</kbd>. To change it, go to **Settings → Keymaps**, find **Explain Output** in the Panes group, and record a chord. <kbd>⌘</kbd><kbd>E</kbd> stays the keybind of the terminal that searches for the selected text.
 
 ## Long output
 

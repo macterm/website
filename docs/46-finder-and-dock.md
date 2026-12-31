@@ -41,7 +41,7 @@ Above the row, a preview shows the icon that the Dock shows now. When the Dock f
 
 ### From Your Theme
 
-The Dock icon shows the colors of your terminal theme. The icon keeps its Liquid Glass. When you change the theme and reload the config, or when macOS changes between light and dark, the icon changes too.
+The Dock icon shows the colors of your terminal theme. The icon keeps its Liquid Glass. When you change the theme, or when macOS changes between light and dark, the icon changes too.
 
 The frames keep their silver and dark colors in every theme. The cross, the characters and the screen get colors of the theme. The grays are `palette = 15`, `7`, `8` and `0`:
 
@@ -55,7 +55,7 @@ The icon was drawn in eyesclosed, the default theme of Macterm. With eyesclosed,
 
 To show the usual icon, select **Original**.
 
-A theme with a light and a dark side (`theme = light:…,dark:…`) shows only the icon of the side in use in the preview. When the theme has no gray to paint the icon with, the Dock shows Original, and a line under the row tells you why.
+If your **Light theme** and your **Dark theme** are different, the preview shows only the icon of the side in use. When the theme has no gray to paint the icon with, the Dock shows Original, and a line under the row tells you why.
 
 Macterm draws this icon with a part of macOS that Apple does not document. If a macOS update changes that part, Macterm shows Original and continues to work.
 
