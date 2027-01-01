@@ -70,7 +70,6 @@ A setting that is in `settings.yaml` already stays, with two exceptions. Your co
 | `cursor-style`, `cursor-style-blink` | The shape and the blink of the cursor. `block_hollow` becomes a solid block. If your prompt showed a bar, `underline` now applies at the prompt too. |
 | `macos-option-as-alt` | **Option as Alt** |
 | `bell-features` | `attention` and `system` only |
-| `unfocused-split-opacity` | **Dim unfocused splits**, on or off. Macterm has one amount of dim. |
 | `tab-inherit-working-directory`, `split-inherit-working-directory` | The folder of a new tab and of a new split |
 | `copy-on-select`, `focus-follows-mouse` | The settings with the same names |
 | `mouse-scroll-multiplier` | The two scroll speeds, from 0.1 to 10 |
@@ -87,6 +86,7 @@ In light mode, a `background` line does not always apply. If your `theme` line h
 - **`keybind` lines.** Set the keybinds of Macterm in **Settings → Keymaps** (see [Keybinds](#keybinds)). Settings → Keymaps has no keybind that types a text or sends an escape sequence, so `text:`, `csi:` and `esc:` have no replacement. The default keybinds of the terminal, such as <kbd>⌘</kbd><kbd>+</kbd> for a larger font, still work, and you cannot change them.
 - **`command`, `env` and `shell-integration` lines.** A new pane starts your login shell. Set environment variables in the config of your shell. The shell integration is always on.
 - **`shell-integration-features` lines.** The `sudo`, `ssh-env`, `ssh-terminfo` and `no-title` flags have no effect. For ssh, run [`macterm ssh`](/docs/cli).
+- **`unfocused-split-opacity` lines.** Macterm always dims unfocused splits, by its own amount.
 - **Other `font-feature` lines**, for example `-liga`.
 - **`custom-shader` and `background-image` lines.** Macterm has no setting for them. For a smooth cursor and a cursor trail, see [Animations](#animations).
 - **`macos-hidden` and `macos-shortcuts` lines.** Macterm always has its Dock icon and its menu bar. [Shortcuts](/docs/shortcuts#permission) always asks one time in each run of Macterm.
@@ -146,7 +146,7 @@ It applies to local and remote panes, to the restart of an Outdated session, and
 - **Settings → Appearance → Cursor → Shape**: Default, Block, Bar or Underline. With Default, the prompt of zsh, bash, fish and elvish shows a bar, and a program shows a block. With another shape, the prompt shows that shape too. A shell or a program can set its own shape, for example the `cursor_shape` of nushell or the vi mode of a shell.
 - **Settings → Appearance → Cursor → Blink**: Default, On or Off. With Default, the cursor blinks, and a program can stop or start the blink. With On or Off, a program can still change the blink with a cursor shape sequence (`CSI q`), but not with DEC mode 12.
 - A shell that is open keeps the shape and the blink of its prompt until it starts again. Open a new tab or pane to see a change at the prompt.
-- **Settings → Appearance → Terminal → Dim unfocused splits**: on by default. It dims each pane of a split that does not have the focus. The color of the dim is the background of the theme. An `unfocused-split-fill` line in a [theme file](#your-own-themes) sets another color for that theme.
+- Macterm dims each pane of a split that does not have the focus. The color of the dim is the background of the theme. An `unfocused-split-fill` line in a [theme file](#your-own-themes) sets another color for that theme.
 - **Settings → General → Keyboard → Option as Alt**: Both (the default), Left, Right or Off. An Option key that does not send Alt types the special characters of your keyboard layout.
 - **Settings → General → Bell → Show in the Dock**: on by default. A bell bounces the Dock icon while Macterm is not active, and the icon shows the number of tabs with a bell.
 - **Settings → General → Bell → Play a sound**: off by default. A bell plays the alert sound of macOS.
