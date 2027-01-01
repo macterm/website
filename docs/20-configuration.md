@@ -108,7 +108,7 @@ The default of each theme is `eyesclosed`, the font is JetBrains Mono, the font 
 
 ### Your own themes
 
-Put a theme file in `~/.config/macterm/themes/`. The name of the file is the name of the theme in the menus. If a bundled theme has the same name, Macterm uses your file. The format is the format of a Ghostty theme:
+Put a theme file in `~/.config/macterm/themes/`. The name of the file is the name of the theme in the menus. If a bundled theme has the same name, Macterm uses your file. Each line sets one color:
 
 ```ini title="~/.config/macterm/themes/My Theme"
 background = #1c1c24
@@ -118,15 +118,15 @@ palette = 1=#ff6c6b
 palette = 2=#98be65
 ```
 
-Macterm reads only the color lines of the file. It ignores all other lines. After you edit the file of a theme that is in use, quit Macterm and start it again. Macterm does not look in `~/.config/ghostty/themes`. To use a theme from there, copy its file.
+Macterm reads only the color lines of the file. It ignores all other lines. After you edit the file of a theme that is in use, quit Macterm and start it again.
 
 ## Folders, mouse and text
 
 - **Settings → General → New Tabs and Splits → New tab folder**: Project folder (the default) or Folder of the current pane.
 - **Settings → General → New Tabs and Splits → New split folder**: Folder of the current pane (the default) or Project folder.
-- **Settings → General → Mouse and Trackpad → Copy on select**: on by default. When it is on, selected text goes to the clipboard.
+- **Settings → General → Mouse and Trackpad → Copy on select**: off by default. When it is on, selected text goes to the clipboard. When it is off, <kbd>⌘</kbd><kbd>C</kbd> copies the selection.
 - **Settings → General → Mouse and Trackpad → Focus follows mouse**: off by default. When it is on, the pane under the pointer in the active window gets the focus, as a click on the pane does. It never takes the focus from the command palette, the search bar or a rename field.
-- **Settings → General → Mouse and Trackpad → Trackpad speed** and **Mouse wheel speed**: 1× and 3× by default, the speeds of Ghostty, each from 0.1× to 10×. The trackpad speed is also for a Magic Mouse. The mouse wheel speed is the number of lines for each click of a wheel.
+- **Settings → General → Mouse and Trackpad → Trackpad speed** and **Mouse wheel speed**: 1× and 3× by default, each from 0.1× to 10×. The trackpad speed is also for a Magic Mouse. The mouse wheel speed is the number of lines for each click of a wheel.
 - **Settings → Appearance → Terminal → Line height**: 80% to 200% of the height of the font, 100% by default.
 - **Settings → Appearance → Terminal → Font ligatures**: on by default. When it is off, Macterm turns off the `calt` feature of the font, which gives the programming ligatures.
 - **Settings → Appearance → Terminal → Display P3 colors**: off by default. When it is on, Macterm reads the colors of the theme and of programs as Display P3. The colors are more saturated on a wide-color display.
@@ -168,7 +168,7 @@ These parts of the terminal have no setting:
 Macterm shows a notification in these cases, for local and remote panes:
 
 - A program in a pane sends one (OSC 9 and OSC 777), and its pane is not focused.
-- A command that ran for 5 seconds or longer finishes in a pane that is not focused. The shell must have [shell integration](https://ghostty.org/docs/features/shell-integration). The notification makes no bell sound.
+- A command that ran for 5 seconds or longer finishes in a pane that is not focused. The shell must mark its prompts (OSC 133), as the shell integration of Macterm does. The notification makes no bell sound.
 
 To turn the notifications off, go to **System Settings → Notifications → Macterm**.
 
@@ -303,7 +303,7 @@ The check mark and the cross go away when you look at the pane: you select its t
 
 Each pane also shows its own badge as a pill in its top-right corner. Put the pointer on the pill to see its title. While a program runs or waits, the title is its message and its progress in percent. With no message, the title is the name of the status. The pill also opens for a short time when the status or the message changes, but not for a new percent. It opens when a program starts to wait for you. A command that runs and reports nothing shows the spinner on its tab only, with no pill.
 
-A program reports its status with OSC 7501 (see [Report the status of your program](#report-the-status-of-your-program)). Macterm also reads OSC 9;4, the progress sequence that Ghostty reads. The orange badges need OSC 7501. The cross needs OSC 7501, an OSC 9;4 error that ends the command, or an error code from the shell.
+A program reports its status with OSC 7501 (see [Report the status of your program](#report-the-status-of-your-program)). Macterm also reads OSC 9;4, a progress sequence. The orange badges need OSC 7501. The cross needs OSC 7501, an OSC 9;4 error that ends the command, or an error code from the shell.
 
 The shell sends the error code of a command in its prompt marks (OSC 133). A command that you stop with Ctrl-C, Ctrl-\ or Ctrl-Z is not an error: it gets the check mark. A builtin command of nushell is different, as the table shows.
 
