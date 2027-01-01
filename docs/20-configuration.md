@@ -145,6 +145,7 @@ It applies to local and remote panes, to the restart of an Outdated session, and
 
 - **Settings → Appearance → Cursor → Shape**: Default, Block, Bar or Underline. With Default, the prompt of zsh, bash, fish and elvish shows a bar, and a program shows a block. With another shape, the prompt shows that shape too. A shell or a program can set its own shape, for example the `cursor_shape` of nushell or the vi mode of a shell.
 - **Settings → Appearance → Cursor → Blink**: Default, On or Off. With Default, the cursor blinks, and a program can stop or start the blink. With On or Off, a program can still change the blink with a cursor shape sequence (`CSI q`), but not with DEC mode 12.
+- Above the two settings, a live preview shows the cursor at a prompt and in a program, with your theme and your font.
 - A shell that is open keeps the shape and the blink of its prompt until it starts again. Open a new tab or pane to see a change at the prompt.
 - **Settings → Appearance → Terminal → Dim unfocused splits**: on by default. It dims each pane of a split that does not have the focus. The color of the dim is the background of the theme. An `unfocused-split-fill` line in a [theme file](#your-own-themes) sets another color for that theme.
 - **Settings → General → Keyboard → Option as Alt**: Both (the default), Left, Right or Off. An Option key that does not send Alt types the special characters of your keyboard layout.
