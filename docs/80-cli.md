@@ -183,7 +183,7 @@ read-only           false
 
 ## MCP server
 
-`macterm mcp` is an [MCP](https://modelcontextprotocol.io) server for coding agents, for example Claude Code, Codex, Gemini CLI and OpenCode. The agent starts it and talks to it on stdin and stdout. It opens no network port.
+`macterm mcp` is an [MCP](https://modelcontextprotocol.io) server for coding agents, for example Claude Code, Codex, Antigravity and OpenCode. The agent starts it and talks to it on stdin and stdout. It opens no network port.
 
 Each tool is one method of [the server protocol](#the-server-protocol). The tools read and type into sessions, and change projects, tabs, panes, windows, widgets and layouts. The name of a tool is the name of its method with `_` in place of `.`: the tool `session_send` is the method `session.send`. `macterm api describe session.send` shows the arguments of the tool `session_send`.
 
@@ -193,7 +193,7 @@ To add the server to an agent, run the command for that agent:
 |---|---|
 | Claude Code | `claude mcp add --scope user macterm -- /Applications/Macterm.app/Contents/Resources/bin/macterm mcp` |
 | Codex | `codex mcp add macterm -- /Applications/Macterm.app/Contents/Resources/bin/macterm mcp` |
-| Gemini CLI | `gemini mcp add -s user macterm /Applications/Macterm.app/Contents/Resources/bin/macterm mcp` |
+| Antigravity CLI | `agy mcp add macterm /Applications/Macterm.app/Contents/Resources/bin/macterm mcp` |
 | OpenCode | Add `"mcp": {"macterm": {"type": "local", "command": ["/Applications/Macterm.app/Contents/Resources/bin/macterm", "mcp"]}}` to `opencode.json`. |
 
 For other agents (for example Cursor), add `/Applications/Macterm.app/Contents/Resources/bin/macterm mcp` to their MCP config as a stdio server. `macterm mcp --help` prints these commands.
