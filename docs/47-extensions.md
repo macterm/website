@@ -84,7 +84,7 @@ A card names one listing of a palette and an interval. It is for the rows that y
 
 Add a card to the [project screen](/docs/project-screen) from the card gallery. Macterm does not add a card to the screen when you install or update an extension. On the screen you can move, resize and remove cards.
 
-A click on a row of a card does what the row does in the palette. When the row opens a screen, Back goes to the list of the card, then to the first screen of the palette. A click on the title of a card opens its palette at the root, where you can search all of the palette.
+A click on a row of a card does what the row does in the palette. When the row opens a screen, Back goes to the first screen of the palette. If that screen does not list the items of the card, Back goes to the list of the card first. For example, this occurs when the palette starts with a menu. A click on the title of a card opens its palette at the root, where you can search all of the palette.
 
 Each entry of `cards:` has these keys:
 
