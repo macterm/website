@@ -80,7 +80,7 @@ The grammar is `macterm <noun> <verb> [options]`. A noun with no verb means `lis
 | `layout apply [--project P] [--force]` | Changes the workspace to match the [layout file](/docs/declarative-layouts) of the project. Returns `busy` instead of closing panes. |
 | `layout save [--project P]` | Writes the live workspace to `~/.config/macterm/projects/<slug>.yaml`. |
 | `tutor [project\|pinned]` | Prints a short tutorial with your own keybinds. It needs a running app. |
-| `ssh <ssh args…>` | Runs ssh with the terminal integration of Macterm. It needs no running app. The flags are the flags of `ghostty +ssh`: `--terminfo=false`, `--forward-env=false`, `--cache=false` and `--verbose`. |
+| `ssh <ssh args…>` | Runs ssh with the terminal integration of Macterm. It needs no running app. The flags are `--terminfo=false`, `--forward-env=false`, `--cache=false` and `--verbose`. |
 | `api list [--json]` | Lists the methods of the server protocol that the CLI can call, with the protocol level that added each one. It needs no running server. See [The server protocol](#the-server-protocol). |
 | `api describe <method>` | Prints one method as JSON, with its arguments and its result as JSON Schema. It needs no running server. |
 | `api call <method> [--args JSON]` | Sends one request to the server and prints its result as JSON. `--args` is a JSON object, or `-` to read it from stdin. The default is `{}`. |

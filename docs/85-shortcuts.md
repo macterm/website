@@ -76,7 +76,7 @@ Macterm remembers panes, tabs and projects with identifiers that stay the same a
 
 The first action in each run of Macterm asks you if Shortcuts can control Macterm. Your answer applies to all actions until Macterm quits. If you click **Don't Allow**, every action fails with an error. To get the question again, quit Macterm and start it again.
 
-There is no setting to always allow or always refuse. Macterm 2 ignores the `macos-shortcuts` key of the Ghostty config.
+There is no setting to always allow or always refuse.
 
 ## Cold starts
 
