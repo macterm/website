@@ -12,7 +12,7 @@ Change the settings in **Macterm → Settings**, or edit one file, `~/.config/ma
 
 ## Find a setting
 
-The search field at the top of the sidebar in **Settings** finds a pane, a section or a setting. It finds the words of a name or of a description. If Macterm is in another language, it also finds the English names.
+The search field at the top of the sidebar in **Settings** finds a pane, a section or a setting. It finds the words of a name or of a description, and common words for the same thing: `transparent` finds **Background opacity**. If Macterm is in another language, it also finds the English names.
 
 1. Press <kbd>⌘F</kbd> in the Settings window.
 2. Type a word, for example `opacity`.
