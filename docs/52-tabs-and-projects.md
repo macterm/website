@@ -36,7 +36,7 @@ The three items are also commands in the command palette. To set a keybind for a
 
 All of these actions are in the command palette (<kbd>⌘P</kbd>). The right-click menu of a sidebar row has the actions for that row.
 
-When you click a row of the sidebar, or move to a row with the arrow keys, the sidebar keeps the keyboard focus. The tab that you select shows, but it does not take the focus. To type in the tab, click its pane.
+When you click a row of the sidebar, or move to a row with the arrow keys, the sidebar keeps the keyboard focus. The tab that you select shows, but it does not take the focus. To work in the tab, start to type, or click its pane. The first character gives the focus to the pane. When a project row is selected, no terminal shows, so the text that you type goes nowhere.
 
 Two keys work on the selected rows of the sidebar, when the sidebar has the focus:
 
