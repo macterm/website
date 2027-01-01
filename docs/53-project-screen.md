@@ -72,7 +72,7 @@ A port of a program that another user runs, for example with `sudo`, does not sh
 
 ## The grid
 
-The grid has at most 4 columns. A small card is one column wide, a medium or a large card is two columns wide, and the Project and Shortcuts cards are four columns wide. The grid is in the center of the screen. A wider window does not add columns.
+The grid has at most 4 columns. A small card is one column wide, a medium or a large card is two columns wide, and the Project and Shortcuts cards are four columns wide. A small, a medium and a Project or Shortcuts card are one grid cell high, and a large card is two. The grid is in the center of the screen. A wider window does not add columns.
 
 Each card has a grid cell: the cell of its top-left corner. In a narrower window, the grid has fewer columns. A card that does not fit at its cell moves to the first free cell, from the top left. The arrangement keeps the cell of the card, so a wider window shows the card at its cell again. When the window has space for fewer than 2 columns, the cards show one under the other, each at the full width. The Shortcuts card then shows one keybind in each line.
 
@@ -103,8 +103,8 @@ Macterm saves the arrangement in `~/.config/macterm/cards.yaml`. Macterm writes 
 # yaml-language-server: $schema=https://macterm.thdxg.dev/schemas/cards.schema.json
 screen:
   - { card: macterm/project, size: wide, column: 0, row: 0 }
-  - { card: macterm/shortcuts, size: wide, column: 0, row: 1 }
-  - { card: docker/Containers, size: medium, column: 0, row: 2 }
+  - { card: macterm/shortcuts, size: wide, column: 0, row: 2 }
+  - { card: docker/Containers, size: medium, column: 0, row: 4 }
 insights:
   - card: macterm/summary
   - card: macterm/suggested
@@ -126,7 +126,7 @@ seen:
 | `screen` | The cards of the project screen. Each entry has `card`, `size`, `column` and `row`. |
 | `card` | `macterm/<name>` for a card of Macterm (for example `macterm/cpu`, `macterm/memory`, `macterm/network`, `macterm/disk` or `macterm/ports`), or `<extension id>/<name>` for a card of an extension. |
 | `size` | `small`, `medium` or `large` for a card of an extension and for the CPU, Memory, Network, Disk and Ports cards. `wide` for the Project and Shortcuts cards. If a card does not have the size, it gets its own size. |
-| `column`, `row` | The grid cell of the top-left corner of the card, from 0. `column` is 0 to 3. `row` is 0 to 999. A row is half a column high, so a small card is 2 rows high. |
+| `column`, `row` | The grid cell of the top-left corner of the card, from 0. `column` is 0 to 3. `row` is 0 to 999. A row is half a column high, so a small card is 2 rows high. Each card starts on an even row. Macterm reads a card on an odd row at the next even row, in the same order. |
 | `insights` | The cards of [Project Insights](/docs/project-insights), in order. |
 | `seen` | The cards that Macterm already knows, its own cards too. A card that is not in `seen` goes to the end of `insights` one time, if it is a card for Project Insights. Only the Project and Shortcuts cards go on the screen this way, at the first free cell. If you remove a card, it does not come back. |
 
