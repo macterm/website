@@ -72,7 +72,7 @@ A port of a program that another user runs, for example with `sudo`, does not sh
 
 ## The grid
 
-The grid has at most 4 columns. A small card is one column wide, a medium or a large card is two columns wide, and the Project and Shortcuts cards are four columns wide. A small, a medium and a Project or Shortcuts card are one grid cell high, and a large card is two. The grid is in the center of the screen. A wider window does not add columns.
+The grid has at most 4 columns. A small card is one column wide, a medium or a large card is two columns wide, and the Project and Shortcuts cards are four columns wide. A small card, a medium card and the Project and Shortcuts cards have the same height, and a large card is two times as high. The grid is in the center of the screen. A wider window does not add columns.
 
 Each card has a grid cell: the cell of its top-left corner. In a narrower window, the grid has fewer columns. A card that does not fit at its cell moves to the first free cell, from the top left. The arrangement keeps the cell of the card, so a wider window shows the card at its cell again. When the window has space for fewer than 2 columns, the cards show one under the other, each at the full width. The Shortcuts card then shows one keybind in each line.
 
