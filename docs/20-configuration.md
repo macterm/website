@@ -10,6 +10,18 @@ description: Change the settings of Macterm, sync them in one file, and see what
 
 Change the settings in **Macterm → Settings**, or edit one file, `~/.config/macterm/settings.yaml`. Macterm does not read the Ghostty config. At its first start, Macterm 2 copies the settings of your Ghostty config one time (see [Your Ghostty config](#your-ghostty-config)).
 
+## Find a setting
+
+The search field at the top of the sidebar in **Settings** finds a pane, a section or a setting. It finds the words of a name or of a description. If Macterm is in another language, it also finds the English names.
+
+1. Press <kbd>⌘F</kbd> in the Settings window.
+2. Type a word, for example `opacity`.
+3. Select a result with <kbd>↑</kbd> and <kbd>↓</kbd>, and press <kbd>↩</kbd>. Or click a result.
+
+Settings opens the pane, goes to the setting and marks it for a moment. <kbd>Esc</kbd> clears the search. Press it again to leave the field.
+
+The Keymaps, Password Manager and Extensions panes each have their own search field for a single keybind, password or extension.
+
 ## The settings file
 
 Macterm keeps its settings in `~/.config/macterm/settings.yaml`. You can change a setting in **Settings** or in the file. A change in Settings shows in the file, and an edit of the file applies when you save it. To open the file in your terminal editor, run **Open Settings File** from the command palette, or click **Open** in **Settings → General → Settings File**.
