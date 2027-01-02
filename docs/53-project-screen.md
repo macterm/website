@@ -11,7 +11,7 @@ description: The project screen shows the cards of a project in a grid. Add, mov
 When you click a project row in the sidebar, Macterm shows the project screen of that project. The screen shows cards in a grid. By default, it has two cards:
 
 - **Project**: the name of the project, and its folder.
-- **Shortcuts**: the keybinds for a new tab, a new project, the command palette and the sidebar.
+- **Shortcuts**: the keybinds for a new tab, a new project, the command palette, the sidebar, the quick terminal and **Recent Tab**.
 
 To add more cards, use the card gallery (see [Edit the cards](#edit-the-cards)): the cards of Macterm (**CPU**, **Memory**, **Network**, **Disk** and **Ports**), and the cards of your [extensions](/docs/extensions#cards), for example the running Docker containers. The **Git** extension has three cards: **Status** (the branch, the commits ahead and behind, and the count of changed files), **Branches** and **Worktrees**. None of these cards is on the screen at first. Macterm does not add a card when you install an extension.
 
